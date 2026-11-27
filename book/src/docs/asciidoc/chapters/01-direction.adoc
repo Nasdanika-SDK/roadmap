@@ -135,3 +135,4 @@ Then the model tower, the "business" models that build on each other floor by fl
 The runtime is released quarterly.
 The next release is planned for February 2027, tentatively.
 Its highest priority is documentation generated from views, of metamodels and of diagrams: <<next-transition>> says why and what it takes.
+<<opgraph>> comes after it and does not hold it up: in that release if it fits, and otherwise in the release of May 2027.

@@ -107,7 +107,7 @@ include::chapters/12-designed-and-waiting.adoc[]
 = Models
 
 [partintro]
-The models on the roadmap: the nano-models that are to join the core model, the models of the runtime itself, the model tower, the executable graph and mapping models to revisit, and the technology models to migrate.
+The models on the roadmap: the nano-models that are to join the core model, the models of the runtime itself, the model tower, the mapping model to revisit, OpGraph, which every language is compiled to and which succeeds the older design of executable graphs, and the technology models to migrate.
 
 include::chapters/13-core-nano-models.adoc[]
 
@@ -115,9 +115,11 @@ include::chapters/14-runtime-models.adoc[]
 
 include::chapters/15-model-tower.adoc[]
 
-include::chapters/16-opgraph-and-nsml.adoc[]
+include::chapters/16-nsml.adoc[]
 
-include::chapters/17-technology-models.adoc[]
+include::chapters/17-opgraph.adoc[]
+
+include::chapters/18-technology-models.adoc[]
 
 include::appendices/a-items.adoc[]
 

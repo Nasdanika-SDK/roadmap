@@ -1,0 +1,356 @@
+[#opgraph]
+== OpGraph
+
+[horizontal]
+Capability:: An environment in which agents work on models, and in which behavior is kept in models. Every language on the SDK is compiled to one small language, a graph of operators, run over objects that providers supply. What a program may see and do is decided once, under all languages. Every value it computes is traced and can be replayed, and a program can wait for days, for a person or a service, and continue in another JVM.
+Demonstration:: None yet. The first is a condition written in CEL and the same condition written in Java, compiled to the same graph and evaluated over an Ecore model and a Meta model, with a feature that a policy hides. Then a program that asks a person a question, stops, and continues when the answer comes.
+Status:: [.planned]#PLANNED#. The direction was decided on 2026-11-27. It comes after the documentation of the next release, which does not depend on it: in that release if it fits, and otherwise in the release of May 2027.
+Depends on:: The runtime's `Pump`, telemetry and capability framework, <<bindings>>, <<waypoints>>, the runtime's core model, and Meta.
+Value and effort:: High, and large: a language toolchain. It replaces a runtime and a sandbox per language with one of each. Each step in <<opgraph-order>> is useful on its own, so it arrives a step at a time.
+How to help:: Bring a program you would want an agent to write against a model, in any language, and say what it must not be able to do.
+
+[[metacode,OpGraph]]The name is that of an older design, OpGraph, a model of executable graphs, which this design succeeds.
+How the older design was superseded, and what it carries into this one, is in <<opgraph-superseded>>.
+For part of 2026-11-27 this design was called metacode.
+
+=== Goals
+
+The primary goal is to give agents an environment in which to work on models: to query them, to change them, and to do so only as far as they are allowed.
+The secondary goal is to keep behavior in models: processes, the code of their activities and transitions, and changes, as models that can be documented, reviewed and run.
+
+=== Why
+
+The languages of <<evaluator-languages>> were chosen for two reasons: each has a Java library, and agents know it.
+Both reasons have a cost that does not go away.
+A library brings dependencies that a mirror has to admit, such as the Guava and protobuf that CEL's library brings.
+And each runtime has to be secured on its own: SpEL by a restricted context, JavaScript by a sandbox policy, XPath by locking down its extension functions.
+Every language added would repeat both costs.
+
+So the SDK takes the road that the JVM and the .NET runtime took: an intermediate language that other languages are compiled to.
+A language then costs a compiler and nothing at run time, and what a program may do is decided in one place, under all of them.
+
+=== What it is
+
+It has three parts.
+
+*An object protocol.*
+A language works on objects through a service provider interface, as the runtime reaches files through volumes.
+A provider supplies objects and their classes, in the way that EObject and EClass do.
+An object has features and operations, and it refers to its class.
+A feature is an attribute or a reference.
+Java and JavaScript do not tell the two apart, and a language such as Cypher needs to, since for it a reference is a relationship.
+A feature with many values has operations of its own, such as add, remove and move, so a list is not an object of its own.
+
+Ecore and Meta are the providers that come with it.
+A provider can be wrapped in a filter, which is a policy: which features are visible, which are read-only, what value a hidden feature gets on a new object, and how the parameters of an operation are bound to values or expressions.
+
+*A graph of operators.*
+A program is a graph of operators.
+An operator has a key, which is a URI, and any number of operands.
+Reading a feature, setting it and invoking an operation are operators, and so are `+`, `-` and `*`.
+An operator is implemented by a provider, which may be synchronous or reactive.
+A synchronous one, as for `+`, is wrapped in a mapped binding, so that to the engine every operator is reactive.
+A compiler leaves markers on what it produces, so that an error, or a step of an execution, is traced to a line and a column of the source.
+
+*Engines.*
+An engine runs a graph over a provider of objects: in memory, recording telemetry, or saving its state at checkpoints, such as commits in Git.
+Engines are pluggable, as the runtime's other providers are.
+
+*Scopes are in waypoints.*
+The variables of a program are kept in <<waypoints>>, which can be persistent.
+A scope may inherit from more than one scope, as an anonymous class in Java sees both the members of its superclass and the variables of the scope that encloses it.
+
+=== Reactive
+
+OpGraph is a different point in a design space from Java bytecode.
+It gives up speed of execution for what bytecode does not give: security, auditability, and an execution that can stop, wait and move.
+
+Its operators are publishers or bindings of waypoints, so that every value has a record of how it was computed and can be replayed.
+The reasons:
+
+* *Agents and asynchronous work.* An operator that asks a language model or a remote service is an operator, as `+` is.
+* *Recomputation.* When an input changes, what depends on it is computed again.
+* *People.* A person is invoked as an operation is, and the answer may come days later.
+* *Saved state.* Scopes are in waypoints, which can be persistent.
+* *Processing goes to data.* A part of a program can run where the data is, as an expression can be run by the provider of a reactive graph.
+* *Computed features.* A query over features and operations, as in Cypher, can define a feature.
+* *No promises.* A language needs no futures, no `await` and no `using`. Waiting is the engine's.
+* *Parallel and in order.* Calls in a loop run at once when their arguments do not depend on each other, and their results are still collected in order.
+* *A budget.* An execution has one, and each operator spends from it.
+
+==== Waiting that survives the JVM
+
+A program that asks a person a question is written as a call.
+
+.A line of a program, not compiled
+[source,java]
+----
+String answer = human.ask("Tea or coffee?");
+----
+
+The call writes the invocation where a person will see it, and the pump settles, with no commands left to process.
+When the answer arrives, the execution continues from its waypoint, in the same JVM or in another, since its scopes are in waypoints that were saved.
+So a program that is meant to run for a long time is written as procedural code, and not as a state machine of callbacks.
+
+Durable execution engines, such as Temporal, do something similar: a workflow is code, and it survives the process that ran it, by replaying a history of events.
+Virtual threads in Java do not.
+They make blocking cheap, and a blocked virtual thread is still gone with its JVM.
+
+==== Loops in parallel
+
+.A loop over remote calls, not compiled
+[source,java]
+----
+List<SearchResult> results = new ArrayList<>();
+for (String query : queries) {
+	results.add(web.search(query)); // <1>
+}
+----
+<1> Each search depends only on its query, so the searches run at once. Each `add` depends on the `add` before it, so the results are collected in the order of the queries.
+
+The engine orders operators by what they depend on and not by the text.
+Sequencing is a dependency like any other: the add of result n + 1 depends on the add of result n.
+
+=== Languages
+
+Java comes first.
+It has about as many production rules for expressions as CEL, and it is the natural first language for a framework written in Java.
+The SDK implements a subset of Java, from the ANTLR grammar of Java, which is better than a superset of some other language: what is written in it is Java.
+CEL, Groovy, Cypher and others are added as they are needed.
+
+A diagram is a language too.
+It compiles to OpGraph, and so does the code of its activities and transitions.
+
+With every language on one runtime, which languages an agent is offered is an evaluation and nothing more, as <<agent-surfaces>> says: what agents do best for a kind of task, and several at once where that works better.
+
+SpEL stays in Java annotations, as <<evaluator-spel>> says, and is not compiled to OpGraph.
+Annotations are written by people or reviewed by them, and they run against Java objects.
+
+[#opgraph-changes]
+=== Changes in OpGraph
+
+The changes that kinds carry, and the transitions of occupancy, may be written in OpGraph, with no change model of their own.
+That is an idea of 2026-11-27, not a decision.
+
+What the change nano-model of <<core-nano-models>> gives, and how OpGraph would give it:
+
+* *A change is written before the objects it applies to, and applied to many hosts.* A program with its host as a parameter is the same.
+* *A change is a plan, shown and approved before it is applied.* An engine that records the writes of a program without applying them produces the plan: EMF's change description of what would be done.
+* *A change sets values in the structure its host has and never adds to it, and its selectors and values have no side effects.* A policy filter on the provider enforces the first, and the declarations of operators the second.
+
+What would be lost is that a change is data.
+It can be read without being run, and a catalog of changes can be checked without a host.
+A program is known by running it, on each host.
+So the change sketch stays until an engine can record the writes of a program without applying them, and the choice is made then.
+
+=== Assessment
+
+An assessment as of November 2026, revised the same day after the decisions above.
+
+*The protocol is the asset.*
+The languages are front ends and the engines can be replaced.
+What the protocol does not expose no language can reach, so a policy is enforced once and a language needs no sandbox.
+Schemas and tool definitions for agents come from the same metadata.
+This serves the primary goal first: an agent works on models through the protocol, in whichever language suits it.
+
+*A waypoint for every operator, to start with.*
+Most programs will be short, with no millions of lines and no millions of items to iterate, so a graph of waypoints fits in memory.
+The first engine records every operator.
+Skipping waypoints for light operators is an optimization for later, and so is replay that records only what cannot be computed again, such as a response, a time or a random draw, and computes the rest again, as durable execution engines do.
+
+*Waiting that survives the JVM is the reason, and virtual threads are not a substitute.*
+A virtual thread makes a wait cheap, and the wait ends with its JVM.
+A program here waits in a saved waypoint, and continues wherever the answer arrives.
+The difference from Temporal is in what is saved: Temporal replays a history of events through deterministic code, and here the state itself is in waypoints, so a program continues from its state.
+Replay is then for an audit, not for resuming.
+
+*Scopes with more than one parent need an order.*
+In Java a name inherited from the superclass of an anonymous class hides the same name in the enclosing scope.
+With more than two parents, the linearization that orders lineages, C3, is the candidate, so that one rule serves views and names.
+
+*Parallel only where it is safe.*
+A search can run beside another.
+A payment, or anything else with an effect, must stay in order unless it is declared independent.
+So an operator declares whether it has effects, and a provider may limit how many calls run at once.
+
+*A subset of Java has an oracle.*
+A program in the subset is a Java program, so it can also be compiled by `javac` and run against generated classes, and the two results compared.
+That is a conformance suite that a new language would not have.
+The grammar is the small part.
+The large part is the library that an agent reaches for without asking: streams, `List.of`, `Optional`, `String.format`, `Math`.
+It is defined as operators with URIs and listed where an agent is told what it may use, and a call outside it fails with a message that says what to use instead.
+
+*Parsers can be free of dependencies.*
+A parser generated by ANTLR brings ANTLR's runtime, one library with no dependencies of its own.
+A hand-written parser, as Meta's text syntax has, brings none.
+
+*CEL stays, without its library.*
+CEL is compiled to OpGraph by a front end of its own, on CEL's published grammar and conformance tests, which give a precise target.
+That removes Guava and protobuf, and the question of what CEL's library brings.
+The hard parts of CEL come with it: the checker, the semantics of numbers, and errors as values.
+Partial evaluation, open in <<iam-conditions>>, becomes the engine's: a program evaluated with some of its inputs unknown leaves a residual program, and the predicates in it lower into the expression model.
+
+*The expression model stays.*
+It is the contract of pushdown with a data source, and that contract is still needed.
+The parts of a program that are predicates lower into it.
+A provider that hosts an engine of its own can take a larger part of a program.
+
+*A budget needs costs.*
+`EvaluationCost` becomes a unit that is spent, as gas is in a blockchain's virtual machine and fuel in some WebAssembly runtimes.
+An execution that runs out stops at a waypoint, so that a person can grant more and resume it.
+
+*It is large, and it waits.*
+This is a language toolchain: checkers, semantics of numbers and errors, messages, debugging.
+It is the largest item in this book after the model tower.
+Documentation generated from models is the highest priority and does not depend on it, so it comes after.
+Conformance suites and an assistant make the front ends tractable.
+The protocol and the engines are where the design work is.
+
+*One name for two designs.*
+"OpGraph" names the older design and this one.
+Where both appear, the older one is called the design before the SDK.
+
+ifdef::editor-notes[]
+[IMPORTANT,caption="Editor's note"]
+====
+The assessment and the prior art were drafted by an assistant on 2026-11-27 and are not reviewed.
+The prior art is from memory, not from a search.
+Nothing in this chapter was built or run.
+====
+endif::[]
+
+=== Prior art
+
+* *Java bytecode and the .NET runtime:* languages compiled to one intermediate form. OpGraph takes the shape and changes the qualities.
+* *The Dynamic Language Runtime and LINQ expression trees* in .NET: code as data, which providers translate into the queries of their sources. The closest to processing that goes to data.
+* *Truffle's interoperability library,* and *dynalink* in the JDK: protocols for objects across languages. The closest to the object protocol.
+* *MLIR:* operations named by a dialect and a name, with any number of operands. The closest to the form of an operator.
+* *Epsilon:* one language, EOL, over models from pluggable drivers, and a family of languages built on it.
+* *EMFTVM,* the virtual machine of ATL: transformation languages compiled to one instruction set, which is itself an EMF model.
+* *Apache Calcite:* query languages compiled to a relational algebra, with adapters that take what they can evaluate.
+* *Durable execution engines, such as Temporal:* workflows written as procedural code that survive the process that ran them, by replaying a history of events, and that wait for people.
+* *BPMN engines:* tasks for people as activities of a process.
+* *Dataflow, such as Apache Beam and Apache Flink:* a program as a graph, placed where the data is.
+* *Spreadsheets and functional reactive programming:* recomputation when an input changes.
+* *Gas in the Ethereum virtual machine, and fuel in WebAssembly runtimes:* a budget metered per instruction.
+* *WebAssembly:* a safe target for many languages. Considered as the form of OpGraph and set aside: it has linear memory, and no objects, features or references.
+
+None of them is all of this at once, over the features of models, as far as is known here.
+That is a statement of what is known and not a finding.
+The ground is well trodden, and OpGraph is a known problem solved at a different point in the design space, for different qualities.
+
+=== Open decisions
+
+Six came from the discussion of languages for agents that led here.
+Each has a recommendation, and each is mine to decide.
+
+. *A neutral model of values, or Java objects passed through.* Recommended: neutral, with scalars, objects of providers, and features with many values. State that is saved and moved needs it. A Java object is an opaque handle of a Java provider.
+. *Errors as values, or as exceptions.* Recommended: values in OpGraph, so that they can be traced, saved, and absorbed as CEL absorbs them. A front end maps its exceptions to them. The rule of <<iam-conditions>>, that errors fail closed, is OpGraph's.
+. *Live lists, or explicit operations on a feature with many values.* Recommended: explicit operations, such as add, remove and move at an index, which can be audited and are changes. No live list is handed to a program.
+. *Raw features, or curated operations that keep invariants.* Recommended: both, chosen by the policy of a provider. For agents, reading and curated operations by default.
+. *CEL with a separate language for statements, or CEL extended.* Settled by this design: CEL as it is specified, for expressions, and Java for statements, both compiled to OpGraph.
+. *JavaScript or Python for statements.* Settled: Java first, and others when an evaluation asks for them.
+
+And three more:
+
+* What an operator declares: its cost, whether it is deterministic, whether it has effects, and what it may reach. The last is the second axis beside `EvaluationCost` that <<evaluator-js>> left open.
+* The order of names in a scope with more than one parent.
+* Whether changes are written in OpGraph, as <<opgraph-changes>> says.
+
+[#opgraph-order]
+=== The order
+
+Ranked by value for effort, counting what each step makes cheaper, and after the documentation of the next release.
+
+[cols="3,1,1,3",options="header"]
+|===
+|Step |Value |Effort |What it makes cheaper
+
+|The object protocol, with the Ecore and Meta providers and a policy filter.
+|High
+|Medium
+|Every step below, the enforcement point of IAM, and schemas for agents.
+
+|The graph of operators as a model, an engine in memory with a waypoint for every operator, and markers.
+|Medium
+|Small to medium
+|Every language.
+
+|CEL compiled to OpGraph, against CEL's conformance tests.
+|High
+|Medium
+|The default language of evaluators, with no new dependency.
+
+|The subset of Java, tested against `javac`.
+|High
+|Large
+|Programs and change scripts written by agents.
+
+|Waiting that survives the JVM: waypoints saved at a checkpoint, people as operators, and a budget.
+|High
+|Medium to large
+|Long-running processes and agents that wait.
+
+|Diagrams compiled to OpGraph, with checkpoints in Git.
+|High
+|Large
+|Executable diagrams, reactive compute graphs and simulation on drawings.
+
+|Optimizations: no waypoint for light operators, and replay of what cannot be computed again.
+|Medium
+|Medium
+|Large programs and long loops.
+
+|Parts of programs run by providers, where the data is.
+|Unknown
+|Large
+|Very large models, and federated ones.
+|===
+
+The first step is small enough to be a spike when IAM or the evaluators are next worked on.
+
+[#opgraph-superseded]
+=== The design before the SDK, superseded
+
+OpGraph was first designed for the older Nasdanika, at {models-org}/op-graph.
+On 2026-11-27 the design in this chapter superseded it and took its name.
+That repository is to be archived with a note that points here.
+
+*What it was.*
+It described a process as a graph and compiled the graph to a metamodel.
+Its design-time classes were few: an *activity* is a node, a *transition* is an edge, and a *call* invokes a sub-process, an external system or an agent.
+A process became a class, its activities and transitions became operations, and what an activity calls became parameters that are supplied when it runs.
+Because an activity is an operation with typed parameters, the schema of a tool an agent may call is not written by hand: it is the operation.
+A process could be written in a text syntax, drawn in Draw.io, or drafted in a conversation with an assistant.
+It ran on compiled classes or on dynamic objects, its state could be saved as a checkpoint, in a file or as a commit, and what it did was recorded as telemetry to be played back on the diagram.
+
+Three uses motivated it, and they carry over.
+Modernizing a legacy integration product, whose processes are graphs already, is the first.
+Agentic systems are the second: the same graph, with activities that call a model provider, and with every tool call bounded by a typed operation.
+The third is orchestration of services in plain Java, where an integration framework would be more than is needed.
+
+*What carries over.*
+Activities, transitions and calls are a language of OpGraph: a diagram that compiles to the graph of operators, as the code of its activities and transitions does.
+And what the SDK had already changed for the older design still holds:
+
+* *The carrier.* An execution is a graph of <<waypoints>>: a fork at a gateway is two commits from one waypoint, a join is a merge, a retry is a sibling, and a checkpoint is a waypoint that was saved.
+* *Two kinds of connection.* A transition carries messages, each of which matters, with Git as the durable log between activities. A wire between properties carries state, of which only the latest matters, and that is a <<bindings,binding>>. A diagram can say which a connection is.
+* *What an activity does.* Resolved through the capability framework, by a selection annotation that names the element of the diagram: the mechanism of <<drawn-screens>>, used for behavior. Since it is resolved where the process is deployed, the same activity may be a task for a person in one deployment and an agent in another, as <<target-business>> says.
+* *Telemetry.* A span per step, in the runtime's telemetry model, which is kept beside the model it describes. Playing a trace back on its diagram is the Draw.io animation listed in <<designed-and-waiting>>.
+* *Settling.* A graph with a cycle stops by a rule over lineage.
+
+The order in which to build it is the way of working of <<drawn-screens>>: draw a process, run it with nothing connected, then connect one activity at a time.
+
+*What is superseded.*
+The older design compiled a process to a metamodel and ran it on graph processors.
+Before this chapter, the plan on the SDK was a small model on the runtime's `Pump` and `Transformer`.
+Now a process compiles to the graph of operators and runs on its engines, which are built on `Pump`, and so does every other language.
+
+=== What it revises
+
+* <<evaluator-languages>>: CEL is compiled to OpGraph and not run by Google's library. JavaScript is a subset compiled to OpGraph, with GraalJS in a sandbox kept for when the whole language and its libraries are needed. SpEL stays in annotations.
+* <<iam-conditions>>: partial evaluation is the engine's.
+* <<nsml>>: whether its rules compile to OpGraph rather than to a transformer factory is decided when both exist.
+* <<core-nano-models>>: changes on kinds and transitions of occupancy may be written in OpGraph, as <<opgraph-changes>> says.
+* Reactive compute graphs, in <<designed-and-waiting>>, are programs of OpGraph.
+* <<agent-surfaces>>: offering another language costs a compiler, not a runtime, and a condition is not opaque because of the language it is written in.

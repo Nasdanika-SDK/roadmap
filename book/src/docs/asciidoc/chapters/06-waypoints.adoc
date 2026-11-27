@@ -305,7 +305,7 @@ Requests to people are limited by the people, who say how often they will be ask
 [.planned]#PLANNED#
 A mapping from one model to another is a traversal in which each step applies a rule to a source element.
 With a waypoint per step, "why does this target element exist" is answered by walking parents, and a rule that asks a model provider is recorded the same way as a rule that does not.
-<<opgraph-and-nsml>> takes this up.
+<<nsml>> takes this up.
 
 === Open questions
 

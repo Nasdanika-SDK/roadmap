@@ -137,14 +137,14 @@ An assessment, as of November 2026.
 A coalescing binding keeps the latest value and drops what was between.
 That is right for "what holds now", which is what a view shows.
 It is wrong for anything of which every instance matters: a request for approval, an obligation with a deadline, a payment.
-<<opgraph-and-nsml>> already keeps the two apart, as a wire between properties and a transition that carries messages.
+<<opgraph>> already keeps the two apart, as a wire between properties and a transition that carries messages.
 The reactive enterprise is the first of the two.
 What needs the second goes through a process.
 
 *The hard part is knowing that a view changed.*
 The simple way is to render the view again and compare it with what was sent last, by a digest.
 It costs a rendering for every stakeholder and every batch, and it is enough to start with.
-The better way is to know which elements a view depends on, which is what a binding on a model feature knows and what the views of the mapping language in <<opgraph-and-nsml>> are meant to say.
+The better way is to know which elements a view depends on, which is what a binding on a model feature knows and what the views of the mapping language in <<nsml>> are meant to say.
 
 *Most of it is on the roadmap for other reasons.*
 Views from models, formats and channels, bindings that coalesce, state in Git and notifications to an agent are each listed somewhere in this book.

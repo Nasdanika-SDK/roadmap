@@ -176,7 +176,7 @@ Each row is a model to migrate, and none has a date.
 |System of record +
 `system-of-record.xcore`
 |An estate of systems of record: datasets, record layouts, copybooks, tables and columns, and mappings to a shared vocabulary.
-|The vocabulary is a Meta package, and a mapping is a mapping of <<opgraph-and-nsml>>.
+|The vocabulary is a Meta package, and a mapping is a mapping of <<nsml>>.
 |===
 
 ==== User interface models

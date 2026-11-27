@@ -60,7 +60,7 @@ These are the increments that lead to agentic work on typed models, and they wil
 |The state of each element shown on the architecture diagram it was designed on: done, in progress and at risk while it is built, and live while it runs, in Draw.io and in a page drawn with React Flow. <<target-implementation>>.
 
 |[.planned]#PLANNED# Reactive compute graphs
-|Processors connected by <<bindings>>, settling by the lineage of <<waypoints>>. The first practical graph has arithmetic in its nodes: cost rolled up and risk propagated along the dependencies of an enterprise model. Nodes that call a model provider come after, paced by their inputs and cached by them.
+|Processors connected by <<bindings>>, settling by the lineage of <<waypoints>>, written as programs of <<opgraph>>. The first practical graph has arithmetic in its nodes: cost rolled up and risk propagated along the dependencies of an enterprise model. Nodes that call a model provider come after, paced by their inputs and cached by them.
 
 |[.planned]#PLANNED# Simulation on drawings
 |A system or a process drawn in Draw.io, with a calculator on each element: a formula or a table, a random draw, or a network trained from load tests or history. Calculators are trained alone and composed on the drawing, so that an architect sees what a new solution does to an existing architecture before it is built. <<graph-simulation>>.
@@ -192,7 +192,7 @@ The track goes from thinking in diagrams, to reading and writing them with a pro
 |Loading, navigating, selecting, reading and writing properties, following links, creating and changing diagrams, order, and rendering in a browser. Then the Draw.io model and the diagram model: a diagram as a model in a resource set, with semantic elements that point to what it depicts, and layout with ELK. Java 25 and Maven. From part two of the Draw.io book and the books of the Draw.io model, the diagram model and ELK.
 
 |Executable Diagrams
-|Behavior bound to elements and wired along connections, and what it did followed on the picture. It joins the track when executable diagrams are released on the SDK: <<opgraph-and-nsml>>.
+|Behavior bound to elements and wired along connections, and what it did followed on the picture. It joins the track when executable diagrams are released on the SDK: <<opgraph>>.
 |===
 
 Executing a diagram is the end of the arc, and it is the point the runtime has not reached.

@@ -49,6 +49,10 @@ NBOK:: The Nasdanika Body of Knowledge: the books, stories and example code abou
 
 North Star:: Agentic work on bounded, typed models, with state in Git and the safety of a transaction.
 
+Object protocol:: How a language reaches objects under OpGraph: providers of objects and classes, with features, operations and policy filters, as EObject and EClass are for EMF. <<opgraph>>.
+
+OpGraph:: The intermediate language that every language on the SDK is compiled to: a graph of operators, each with a URI, run reactively by an engine over an object protocol, with scopes in waypoints. It takes the name of an older design of executable graphs, which it supersedes. <<opgraph>>.
+
 Observed waypoint:: A waypoint whose root has a publisher of two events, arrived and left, so that an execution can be followed forward.
 
 Occupancy:: The recorded fact that a subject is in a region: a box in dimensions, of which time is one.
