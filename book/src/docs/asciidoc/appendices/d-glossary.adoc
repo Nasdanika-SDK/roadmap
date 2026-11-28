@@ -29,6 +29,8 @@ Format:: A way of writing a representation down: Markdown, AsciiDoc, HTML, SVG.
 
 Gradient ascent:: How the next step is chosen: from where things stand, the step with the most value for its time and effort, counting what it makes cheaper later.
 
+Handle (OpGraph):: Access to a feature or an operation, obtained once and then used, as a `VarHandle` or a `MethodHandle` is in Java: a feature handle, which is an attribute or a reference handle, or an operation handle. It offers ports. Not a handle of React Flow, which is a port. <<opgraph-handles>>.
+
 Graduation:: The move of a module from this repository to the runtime, when its identity is settled, it is documented, and something other than itself uses it.
 
 Item:: A thing on the roadmap, with an id, a status, what it depends on and how to help.
@@ -58,6 +60,8 @@ Observed waypoint:: A waypoint whose root has a publisher of two events, arrived
 Occupancy:: The recorded fact that a subject is in a region: a box in dimensions, of which time is one.
 
 Polymorphic user interface:: A user interface assembled from views chosen by the class of what they show, or by its lineage from another provider, and by the format asked for.
+
+Port (OpGraph):: A point where a program connects to a handle: the value port and the writers of a feature, the argument ports and the result port of an operation. A port carries a sequence, and one value is a sequence of one. A port of a diagram node maps to one. <<opgraph-handles>>.
 
 Provider:: An implementation behind an interface that views are written against: TamboUI is a provider of the terminal context.
 

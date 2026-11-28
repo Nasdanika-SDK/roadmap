@@ -39,7 +39,7 @@ A provider supplies objects and their classes, in the way that EObject and EClas
 An object has features and operations, and it refers to its class.
 A feature is an attribute or a reference.
 Java and JavaScript do not tell the two apart, and a language such as Cypher needs to, since for it a reference is a relationship.
-A feature with many values has operations of its own, such as add, remove and move, so a list is not an object of its own.
+The values of a feature are a sequence with operations of its own, such as add, remove and move, so a list is not an object of its own, as <<opgraph-handles>> says.
 
 Ecore and Meta are the providers that come with it.
 A provider can be wrapped in a filter, which is a policy: which features are visible, which are read-only, what value a hidden feature gets on a new object, and how the parameters of an operation are bound to values or expressions.
@@ -59,6 +59,46 @@ Engines are pluggable, as the runtime's other providers are.
 *Scopes are in waypoints.*
 The variables of a program are kept in <<waypoints>>, which can be persistent.
 A scope may inherit from more than one scope, as an anonymous class in Java sees both the members of its superclass and the variables of the scope that encloses it.
+
+[#opgraph-handles]
+==== Handles and ports
+
+A program does not pass a feature to every read and write, as `eGet` and `eSet` and Java's reflection take it.
+It obtains a *handle* once and uses it, as Java obtains a `VarHandle` for a field and a `MethodHandle` for a method.
+
+* A *feature handle* is an attribute handle or a reference handle. A reference handle also knows its target class, its opposite, and whether it contains, which is the difference a language such as Cypher needs.
+* An *operation handle* is obtained by the name of an operation and the types of its parameters, since Ecore allows several operations of one name.
+
+A handle offers *ports*, the points where a program connects to it.
+
+* A feature handle has a *value port*, which is a binding of the value, and it gives out *writers*, subscribers that set it. Each writer is new, since a subscriber may be subscribed to only one publisher, and so each write is attributed to whoever wrote it.
+* An operation handle has a port for each argument, which is a writer, and a *result port*.
+
+There is no bare type named handle or port in OpGraph, only feature handles, operation handles and the ports they offer.
+The words agree with diagrams: a port of a diagram node, which React Flow calls a handle, is where a connection attaches, and it maps to a port of OpGraph when a diagram is compiled.
+
+*Every value is a sequence.*
+In the provider interface, the value of a feature with one value, a parameter and the result of an operation are sequences, and one value is a sequence of one.
+So there is one kind of port and one protocol of changes: add, remove, move and set at an index.
+Absent is empty, which settles unset against null, and a sequence holds no nulls, as a binding holds none.
+The bounds come from the class, such as the lower and upper bounds of an attribute in Ecore, so setting a feature of one value replaces the element at index zero, and adding a second one is refused.
+A language does not see a sequence where it expects one value.
+Its checker reads the bounds, so a feature with an upper bound of one is a `String` to a program in Java, and not a list.
+There are few providers, Ecore, Meta and perhaps a few more, so the uniformity is paid for once in each, and it is worth more than the conversions it costs.
+The design has been used before, and XPath 2.0 and XQuery take the same view: an item is the same as a sequence of one.
+
+*Pure operations, and operations with effects.*
+An operation that only computes, such as a query or a computed feature, has a result port that is a binding, computed again when an argument changes.
+An operation with an effect, such as a payment or `human.ask`, is not run again because an argument changed, and none of its invocations may be dropped, as a binding drops a value that nobody read.
+So it is invoked once for each complete set of arguments, and its result port publishes one result for each invocation, each with its waypoint.
+This is the distinction between a wire, which carries state, and a transition, which carries messages, in <<opgraph-superseded>>.
+Which kind an operation is follows from what it declares.
+An operation is invoked when every argument it requires has arrived, and an argument that a policy binds has arrived from the start.
+
+*Policy is applied when a handle is obtained.*
+A hidden feature has no handle, and a read-only one has a handle that gives out no writers.
+A provider in plan mode gives out writers that record changes instead of applying them.
+A handle is not saved with a waypoint: the object and the feature are, and the handle is obtained again when the execution continues, so the policy of that moment applies after a wait of days.
 
 === Reactive
 
@@ -233,6 +273,10 @@ endif::[]
 * *Dataflow, such as Apache Beam and Apache Flink:* a program as a graph, placed where the data is.
 * *Spreadsheets and functional reactive programming:* recomputation when an input changes.
 * *Gas in the Ethereum virtual machine, and fuel in WebAssembly runtimes:* a budget metered per instruction.
+* *`VarHandle` and `MethodHandle` in Java:* access resolved once and then used. The names of handles follow them.
+* *EMF's settings:* `EStructuralFeature.Setting`, a feature of one object with get, set, is set and unset. The closest to a feature handle without ports.
+* *JavaFX properties:* a value that can be observed and written, and bound to another. The closest to a feature handle with ports.
+* *The data model of XPath 2.0 and XQuery:* an item is the same as a sequence of one.
 * *WebAssembly:* a safe target for many languages. Considered as the form of OpGraph and set aside: it has linear memory, and no objects, features or references.
 
 None of them is all of this at once, over the features of models, as far as is known here.
@@ -256,6 +300,13 @@ And three more:
 * What an operator declares: its cost, whether it is deterministic, whether it has effects, and what it may reach. The last is the second axis beside `EvaluationCost` that <<evaluator-js>> left open.
 * The order of names in a scope with more than one parent.
 * Whether changes are written in OpGraph, as <<opgraph-changes>> says.
+
+And four about handles and ports, from <<opgraph-handles>>:
+
+* How a writer reports a write that was refused, by a policy, a validation or an invariant, since a subscriber returns nothing. A port of its outcome, or errors as values.
+* What completion and an error mean to a writer. Recommended: a writer that completes stops writing and leaves the value as it is, and an error is reported and changes nothing.
+* A direct set beside the writers, for a write that happens once, such as an assignment in a program, which would otherwise need a publisher of one value.
+* Access by index and streaming for very large sequences, so that no port forces a snapshot. This is the design of list bindings with changes, still open in <<bindings>>.
 
 [#opgraph-order]
 === The order
