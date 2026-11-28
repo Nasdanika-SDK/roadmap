@@ -147,6 +147,49 @@ An operation handle, below, is an operator bound to its object.
 An operator is implemented by a provider, which may be synchronous or reactive.
 A synchronous one, as for `+`, is wrapped in a mapped binding, so that to the virtual machine every operator is reactive.
 
+[#lang-joins]
+===== Joining operands
+
+An operator with more than one operand, such as an addition or a call of a method, joins the events that arrive on its operands, and there is more than one way to join them.
+One operand collects every value, another keeps a window by size or by time, and another gives a value that is used in one production only.
+So each operand, which is each subscription, has a policy.
+
+Predefined policies:
+
+[cols="1,4",options="header"]
+|===
+|Policy |What the operand gives each time the operator fires
+
+|`ONE`
+|The latest value, kept for every firing until a newer one arrives.
+
+|`ONCE`
+|Each value in one firing only, after which it is used up.
+
+|`ALL`
+|Every value that has arrived, as a sequence.
+
+|A window by size
+|The last _n_ values, as a sequence.
+
+|A window by time
+|The values of the last period, as a sequence.
+|===
+
+The general policy is a predicate over what the operand holds, which says whether it is ready, together with what a firing takes from it and what it keeps.
+Since every value is a sequence, an operand that gives several values gives one sequence, and the operator does not change.
+
+*Defaults follow the kind of operator.*
+An operator that only computes defaults to `ONE` on every operand, and recomputes when any of them changes, which is a binding.
+An operation with an effect defaults to `ONCE` on the operands that carry requests, and fires only when those arrive, with its other operands read as they are at that moment and not causing a firing of their own.
+A payment fires once for each request, and a change to the account's details does not pay again.
+That is the distinction between a wire, which carries state, and a transition, which carries messages, in <<opgraph-superseded>>, now said per operand.
+So whether an arrival on an operand causes a firing is part of its policy too.
+
+*Where a policy is written.*
+In code it is given when an operand is bound, as in `builder().bind(name, publisher, policy)`, and it is the default otherwise.
+In a diagram it belongs to the connection that reaches the port, where a reader sees it.
+
 [#lang-vm]
 ==== The virtual machine
 
@@ -421,6 +464,10 @@ endif::[]
 * *BPMN engines:* tasks for people as activities of a process.
 * *Dataflow, such as Apache Beam and Apache Flink:* a program as a graph, placed where the data is.
 * *Spreadsheets and functional reactive programming:* recomputation when an input changes.
+* *The joins of Reactive Extensions:* `combineLatest`, which is `ONE` on every operand, `zip`, which is `ONCE`, `withLatestFrom`, where one operand fires and the others are read, and buffers by count and by time.
+* *Petri nets:* a transition fires when its places hold tokens, and an arc either takes a token or only reads it, which is `ONCE` against `ONE`.
+* *The aggregator of Enterprise Integration Patterns:* messages collected by a correlation and released by a completion condition, which is a general policy.
+* *Windows in event processing and in Apache Flink:* windows by count and by time, and the difference between the time an event happened and the time it was processed.
 * *Gas in the Ethereum virtual machine, and fuel in WebAssembly runtimes:* a budget metered per instruction.
 * *`VarHandle` and `MethodHandle` in Java:* access resolved once and then used. The names of handles follow them.
 * *EMF's settings:* `EStructuralFeature.Setting`, a feature of one object with get, set, is set and unset. The closest to a feature handle without ports.
@@ -464,6 +511,13 @@ And two about types and operators, from <<opgraph-layers>>:
 
 * Variance: wildcards where a type is used, as in Meta and Java, or variance declared on a type, as in .NET.
 * An operator with any number of operands: one operand that holds a sequence, recommended, or operands named by their index.
+
+And four about joining operands, from <<lang-joins>>:
+
+* What `ONCE` means. Here it is a value used in one firing and then used up. If it was meant as the first value only, kept for every firing, that is a different policy, and both may be wanted, under two names.
+* Whether the general policy is one predicate, as stated, or a small interface, since a policy also says what a firing takes and what it keeps.
+* Which time a window by time counts: the time a value was made, recorded in its waypoint, or the time it arrived. The first is recommended, since an execution may wait for days and continue in another JVM, and replay has to give the same windows. Windows by size come first.
+* A join by correlation, as the aggregator of Enterprise Integration Patterns makes, as a predefined policy, or left to the general one.
 
 Settled on 2026-11-28: `lang` holds the first three layers, `describe` takes a depth and a number of items or a predicate of both, and `lang` has a small library of collections and streams that respects budgets.
 

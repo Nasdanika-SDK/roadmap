@@ -15,6 +15,10 @@ They are here so that the first cut of the book has its history, and only what i
 |Date |Decision |Chapters
 
 |2026-11-28
+|An operator with more than one operand joins the events of its operands, and each operand, each subscription, has a policy of how it joins: predefined `ONE`, the latest value kept, `ONCE`, each value used in one firing, `ALL`, and windows by size and by time, with a general policy as a predicate. The assessment: defaults follow the kind of operator, `ONE` for one that only computes and `ONCE` on the requests of one with an effect, whose other operands are read and do not cause a firing, so whether an operand causes a firing is part of its policy. A policy is given when an operand is bound, or on the connection in a diagram. Open: what `ONCE` means, a predicate or a small interface, which time a window counts, and joins by correlation.
+|<<opgraph>>
+
+|2026-11-28
 |Confirmed: `lang` holds types and objects, operators and the virtual machine, and operator providers and languages have modules of their own. `describe` takes a format with a depth and a number of items, where a depth of 0 is the element only, 1 adds its immediate children, and -1 is unlimited for either; with a depth alone the number of items is unlimited, and with neither the depth is 0. A general form takes a predicate of the depth and the number of items described so far. `lang` has a small library of collections and streams, backed by Java's and respecting the budget of an execution, which the subset of Java compiles streams to.
 |<<opgraph>>
 
