@@ -37,6 +37,47 @@ A step can be valuable and cheap and still lead away from it.
 One sentence is a direction and not a picture.
 <<target-state>> draws the picture: what the destination looks like for those who define a business, draw its processes, design its systems, build them and run them, what stands in each of those places today, and the states on the way.
 
+[#direction-audience]
+=== Who the tools are for
+
+Nasdanika is a set of tools for the architect: the one who works on what is to be built.
+An architect works with the stakeholders who know the domain, evaluates architectures and their building blocks against each other, and hands over architectures and work packages to the teams that deliver them.
+TOGAF describes that work, and so does the blueprint of the AI architect.
+
+The architect is often a consultant.
+Some come into an organization from outside.
+Others are assigned within their own organization to an area they do not know, and work with the architects and other stakeholders who know its background.
+Either way they arrive with methods and techniques and find office tools, the lowest common denominator, which cannot support them.
+Where there is architecture tooling at all, it is often a central repository kept for compliance, which records an architecture and does not help to make one.
+And a tool cannot be brought along without being onboarded, which is long and tiresome.
+
+What such an architect can bring is a few lines of Java.
+The modules are on Maven Central and reach the organization through its mirror, such as Artifactory, which scans them and holds them for a while like any other open source dependency.
+A JDK, Maven and VS Code are usually there already in a Java shop.
+So the tools are built in place, for the work at hand, from the modules, and they become the architect's force multiplier.
+
+*Not in production.*
+Nasdanika does not have to run in production to be useful, and most of what this book describes does not need to.
+What the delivery teams receive is its output: documents, diagrams, models and work packages.
+Running a module in production is possible, and it is a separate decision, taken the way any such decision is taken.
+
+*Agents for the architect.*
+An assistant working on a repository of AsciiDoc files, such as the architecture repository template, works well on a small enough engagement and not on a large one.
+Agents that work on models and on views for stakeholders are what lets the architect's work scale.
+Getting a token for a model provider is a challenge, and an easier one than getting a tool approved.
+Where MCP servers are allowed, sampling lets a tool use the model of the client that calls it, with no token of its own.
+Where they are not, or where local servers are prohibited, the fallback is a volume of files that are projections of the model: an assistant the organization already has reads them, and a write to one, or a command of the command line, changes the model (<<designed-and-waiting>>).
+
+*Why AI architecture in particular.*
+In my experience, architecture is often done the way it has always been done, and on gut feeling.
+With AI that is not enough: an architecture has to be defended against its alternatives, and that is a mandate and not a nicety.
+Decisions with alternatives, criteria and judgments, aligned to the constraints of policies, regulations and technology stacks, and explored by what-if, are in <<target-application>>.
+
+*What is pulled in.*
+Part of an architecture model is pulled from where the information already is: the issue tracker, the wiki, the people hierarchy, the source repositories and the cloud infrastructure, with snapshots taken.
+A typical organization has no such integration.
+The architect, or the Java developers working with them, writes it on Nasdanika's connectors: the technology models of <<technology-models>> and the system volumes of <<designed-and-waiting>>.
+
 === How the next step is chosen
 
 *Gradient ascent.*

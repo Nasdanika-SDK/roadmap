@@ -19,6 +19,9 @@ These are the increments that lead to agentic work on typed models, and they wil
 |[.planned]#PLANNED# Tools over volumes
 |File tools for an agent, working on a volume, and an overlay in memory as a sandbox: the agent writes, and what it wrote is reviewed before it reaches the volume below.
 
+|[.planned]#PLANNED# A model as files for any assistant
+|For where MCP is not allowed: a volume of files that are projections of a model, which an assistant the organization already has reads as files. A write to one, or a command of the command line, is turned into a change of the model, validated before it is applied. <<direction-audience>>.
+
 |[.planned]#PLANNED# MCP
 |A server and a client on one JSON-RPC core, which a language server can share. Tools come from the tool model. Servers and clients are models, with documentation and owners, so that an agentic system requests a tool by id or by description and gets it from the capability framework, from the same JVM or over MCP. <<agentic-components>>.
 
@@ -48,7 +51,7 @@ These are the increments that lead to agentic work on typed models, and they wil
 |The spans of a unit of work as they happen, over server-sent events in a browser and as a tree in a terminal.
 
 |[.planned]#PLANNED# System volumes
-|A system presented as a volume of models, so that it can be browsed, copied as a snapshot and compared with the next one. A running JVM first, then the resources of a cloud account.
+|A system presented as a volume of models, so that it can be browsed, copied as a snapshot and compared with the next one. A running JVM first, then the resources of a cloud account, and the sources an architect pulls from: the issue tracker, the wiki, the people hierarchy and the source repositories.
 
 |[.planned]#PLANNED# A sanitizer for telemetry
 |Values mapped before they reach logs and telemetry: as they are for a test, masked for production, encrypted or replaced by tokens. The mapping is chosen by what a value is, from classifications in the model, and its strength by the environment.

@@ -15,6 +15,10 @@ They are here so that the first cut of the book has its history, and only what i
 |Date |Decision |Chapters
 
 |2026-11-27
+|Who the tools are for: the architect, often a consultant from outside or assigned inside an organization to an area they do not know, who works with stakeholders, evaluates architectures and building blocks, and hands over work packages, with office tools and no tools of their own. The tools are built in place from a few lines of Java on modules that come through the organization's mirror. Nasdanika does not have to run in production. Agents on models and stakeholder views are what scales the architect's work beyond an assistant on a repository of documents, with MCP sampling where it is allowed and a model as files for any assistant where it is not. AI architecture has to be defended against alternatives. Decisions are aligned to constraints and explored by what-if in a user interface. System volumes extend to the issue tracker, the wiki, the people hierarchy and source repositories. New items `runtime.volume.projection` and `model.tower.decision.whatif`.
+|<<direction>>, <<target-state>>, <<designed-and-waiting>>, <<items>>
+
+|2026-11-27
 |The items of OpGraph are renamed before anything refers to them, against the entry before this one: `runtime.metacode` is `runtime.opgraph`, `runtime.metacode.protocol` is `runtime.opgraph.protocol`, and `runtime.metacode.java` is `runtime.opgraph.java`. They were created the same day and never published.
 |<<items>>
 

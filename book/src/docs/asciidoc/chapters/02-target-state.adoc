@@ -124,7 +124,12 @@ Target:: A choice that costs money is a decision with alternatives, criteria and
 Why it matters:: Most decisions are remembered as their outcome. The reasons leave with the people, and a year later nobody can say whether the reasons still hold, so the decision is either defended blindly or reopened from nothing.
 Today:: At best an architecture decision record: a page of text in the repository, not connected to what it decided. More often a thread of e-mail, a scoring spreadsheet that one person has, or consensus with no record.
 Have:: The decision analysis and decision binding models of <<model-tower>>, as pre-SDK sketches.
-Missing:: [.planned]#PLANNED# Both models on the SDK. An alternative that is a kind, so that the decision and the catalog refer to the same thing.
+Missing:: [.planned]#PLANNED# Both models on the SDK. An alternative that is a kind, so that the decision and the catalog refer to the same thing. A user interface to explore what-if scenarios against constraints.
+
+A decision is also aligned to constraints: the organization's policies, the regulations it is under, its approved technology stacks, and the choices of the decisions it depends on.
+An assistant can check that alignment in text, and does.
+What text does not give people is a way to explore it: change one choice or one constraint, and see which decisions no longer hold and which alternative now wins.
+That needs a user interface over the decision models, and it is where a repository of documents reaches its limit, however good the assistant working on it.
 
 Some decisions cannot be made at a desk.
 Which model provider, which cache and which search are best for a system under its real load is found by running the alternatives and measuring.
