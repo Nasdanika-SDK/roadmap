@@ -39,6 +39,8 @@ Kind (model):: A classification of an element as data, which may carry changes t
 
 Kind (widget):: A capability interface a view is written against, such as `Table`, provided per type of context.
 
+Lang:: The module of types and objects, operators and the virtual machine under the OpGraph model, which can be used without it. Its types are generic, reified and describe themselves. <<opgraph-layers>>.
+
 Lineage:: Of a waypoint, the waypoints an execution passed through to reach it. Of an element, the sequence of things asked for its view, nearest first: its class and superclasses, or what a lineage provider says.
 
 Lineage provider:: What gives the polymorphic user interface the lineage of an element: Java, Ecore, Meta, and possibly kinds.
@@ -51,9 +53,9 @@ NBOK:: The Nasdanika Body of Knowledge: the books, stories and example code abou
 
 North Star:: Agentic work on bounded, typed models, with state in Git and the safety of a transaction.
 
-Object protocol:: How a language reaches objects under OpGraph: providers of objects and classes, with features, operations and policy filters, as EObject and EClass are for EMF. <<opgraph>>.
+Object protocol:: The types and objects of `lang`, as a language reaches them: providers of objects and their generic, reified types, with features, operations and policy filters, as EObject and EClass are for EMF. <<lang-types>>.
 
-OpGraph:: The intermediate language that every language on the SDK is compiled to: a graph of operators, each with a URI, run reactively by an engine over an object protocol, with scopes in waypoints. It takes the name of an older design of executable graphs, which it supersedes. <<opgraph>>.
+OpGraph:: The model of a program that every language on the SDK is compiled to: a graph of operators, each with a URI, saved with markers and documented, and run by the virtual machine of `lang`. It takes the name of an older design of executable graphs, which it supersedes. <<opgraph>>.
 
 Observed waypoint:: A waypoint whose root has a publisher of two events, arrived and left, so that an execution can be followed forward.
 

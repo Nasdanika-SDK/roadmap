@@ -1,8 +1,8 @@
 [#opgraph]
-== OpGraph
+== Lang and OpGraph
 
 [horizontal]
-Capability:: An environment in which agents work on models, and in which behavior is kept in models. Every language on the SDK is compiled to one small language, a graph of operators, run over objects that providers supply. What a program may see and do is decided once, under all languages. Every value it computes is traced and can be replayed, and a program can wait for days, for a person or a service, and continue in another JVM.
+Capability:: An environment in which agents work on models, and in which behavior is kept in models. A type system that explores and documents itself, operators over its objects, and a virtual machine, in `lang`, with programs saved as models of `opgraph`. Every language on the SDK is compiled to one small language, a graph of operators, run over objects that providers supply. What a program may see and do is decided once, under all languages. Every value it computes is traced and can be replayed, and a program can wait for days, for a person or a service, and continue in another JVM.
 Demonstration:: None yet. The first is a condition written in CEL and the same condition written in Java, compiled to the same graph and evaluated over an Ecore model and a Meta model, with a feature that a policy hides. Then a program that asks a person a question, stops, and continues when the answer comes.
 Status:: [.planned]#PLANNED#. The direction was decided on 2026-11-27. It comes after the documentation of the next release, which does not depend on it: in that release if it fits, and otherwise in the release of May 2027.
 Depends on:: The runtime's `Pump`, telemetry and capability framework, <<bindings>>, <<waypoints>>, the runtime's core model, and Meta.
@@ -29,36 +29,136 @@ Every language added would repeat both costs.
 So the SDK takes the road that the JVM and the .NET runtime took: an intermediate language that other languages are compiled to.
 A language then costs a compiler and nothing at run time, and what a program may do is decided in one place, under all of them.
 
-=== What it is
+[#opgraph-layers]
+=== Layers and modules
 
-It has three parts.
+Six layers, each of which can be used without the ones above it.
 
-*An object protocol.*
-A language works on objects through a service provider interface, as the runtime reaches files through volumes.
-A provider supplies objects and their classes, in the way that EObject and EClass do.
+[cols="1,4,1",options="header"]
+|===
+|Layer |What it is |Module
+
+|Types and objects
+|A type system like Meta's, always generic and reified, with documentation as part of it. Ecore, Meta and selected Java classes are its providers. It can be used on its own, as Java's classes with their fields and methods are used for reflection.
+|`lang`
+
+|Operators and operands
+|Service interfaces, not model elements. An operator is applied to operands bound by name and returns a binding or a publisher. Standard operators: get, set, add, subtract and so on.
+|`lang`
+
+|The virtual machine
+|Runs operators on a pump. How the operators were made is not its concern.
+|`lang`
+
+|The OpGraph model
+|A program as a model: for saving it, for markers, and for generating its documentation.
+|`opgraph`
+
+|Operator providers
+|Factories that make operators from elements of the model, through the capability framework or by other means.
+|Their own
+
+|Languages
+|Compilers that generate the model, or make operators directly, as the use case needs.
+|One for each
+|===
+
+`lang` has a Zephyr Book of its own.
+
+The layers are those of the executable graphs of the older Nasdanika, renamed.
+There, a value layer held the data, a graph layer of nodes and connections stood on it, and processors stood on the graph, with a layer of configuration that let a processor reach another that did not exist yet.
+Here types and objects are the values, the model is the graph, operators are the processors, and bindings and publishers do what the configuration did, since a subscription can be made before a value exists.
+
+`lang` holds the first three layers, which do not depend on the model.
+Operator providers and languages are in modules of their own, since they depend on it.
+
+[#lang-types]
+==== Types and objects
+
+*Always generic, and reified.*
+The type system is like Meta's: type parameters, references to types with their arguments, wildcards and intersections.
+A reference to a type always has its arguments, and there are no raw types.
+Types are not erased as they are in Java and in Ecore, where `eType` and `eGenericType` sit side by side.
+An object knows its type with its arguments, a list of people and not a list, as an object does in .NET.
+
+*A second type system, on purpose.*
+The SDK has one in Meta already, and this one is not a replacement.
+Meta is a surface for definition and an internal representation, and it is projected to this one, as Ecore is.
+This one is a surface for exploration, by agents and by anyone else.
+And it is reactive where Meta is not: the members of a type are retrieved as publishers, for consistency and because some retrievals are asynchronous, such as the columns of a table or the tables of a schema.
+
+*Documentation is part of the type.*
+A type describes itself, in a format.
+Formats are pluggable, and the formats available are found by introspection: plain text, Markdown, AsciiDoc, HTML, and HTML with Bootstrap.
+A description may include the children: the parameters of an operation, or the features and operations of a class, and their children in turn.
+How far it goes is said by a depth and a number of items.
+
+.The forms of `describe`, not compiled
+[source,java]
+----
+describe(format)                  // <1>
+describe(format, depth)           // <2>
+describe(format, depth, maxItems) // <3>
+describe(format, budget)          // <4>
+----
+<1> A depth of 0: this element only.
+<2> Any number of items.
+<3> A depth of 1 adds the immediate children. -1 is unlimited, for a depth and for a number of items.
+<4> The general form: a predicate of the depth and the number of items described so far, a `BiPredicate<Integer, Integer>`, which says whether to go on.
+
+The description is a publisher, as the members of a type are.
+
+*Providers.*
+Ecore and Meta come first.
+A program also needs a library, and the `EList` and `EMap` of Ecore are not enough, so the third provider is Java, for selected classes: maps, lists and other collections, and streams, which are enough for a simple program.
+
+*A small library of collections and streams.*
+On top of them, `lang` has a small library of collections and streams of its own, backed by Java's, which respects the budget of an execution: each step over a sequence spends from it, and stops when it is spent.
+
+*Objects.*
 An object has features and operations, and it refers to its class.
 A feature is an attribute or a reference.
 Java and JavaScript do not tell the two apart, and a language such as Cypher needs to, since for it a reference is a relationship.
 The values of a feature are a sequence with operations of its own, such as add, remove and move, so a list is not an object of its own, as <<opgraph-handles>> says.
 
-Ecore and Meta are the providers that come with it.
 A provider can be wrapped in a filter, which is a policy: which features are visible, which are read-only, what value a hidden feature gets on a new object, and how the parameters of an operation are bound to values or expressions.
 
-*A graph of operators.*
-A program is a graph of operators.
-An operator has a key, which is a URI, and any number of operands.
-Reading a feature, setting it and invoking an operation are operators, and so are `+`, `-` and `*`.
-An operator is implemented by a provider, which may be synchronous or reactive.
-A synchronous one, as for `+`, is wrapped in a mapped binding, so that to the engine every operator is reactive.
-A compiler leaves markers on what it produces, so that an error, or a step of an execution, is traced to a line and a column of the source.
+[#lang-operators]
+==== Operators and operands
 
-*Engines.*
-An engine runs a graph over a provider of objects: in memory, recording telemetry, or saving its state at checkpoints, such as commits in Git.
-Engines are pluggable, as the runtime's other providers are.
+An operator is a service interface, not an element of a model.
+It may be made from an element of the OpGraph model, by the capability framework, or by any other means.
+
+An operator is applied to its operands and returns a binding or a publisher.
+The application is reactive: the operator subscribes to its operands, which are bindings or publishers, and publishes its result as they arrive.
+A builder binds the operands, one at a time, as in `builder().bind(name, publisher)`.
+
+*Operands are bound by name only.*
+In traditional computing, arguments and operands are bound by position, mostly for efficiency.
+That causes problems, because people think in names.
+So `+` has operands named first and second.
+An operator with any number of operands has one operand that holds a sequence, since every value is a sequence.
+A language that writes operands by position, as `a + b` does, maps positions to names when it compiles.
+Binding by position and by name together, as Nasdanika's `Invocable` does, was considered.
+
+An operator has a key, which is a URI.
+Reading a feature, setting it and invoking an operation are operators, and so are `+`, `-` and `*`.
+An operation handle, below, is an operator bound to its object.
+An operator is implemented by a provider, which may be synchronous or reactive.
+A synchronous one, as for `+`, is wrapped in a mapped binding, so that to the virtual machine every operator is reactive.
+
+[#lang-vm]
+==== The virtual machine
+
+The virtual machine runs operators on a pump, and settles when nothing is left to process.
+It may run in memory, record telemetry, or save its state at checkpoints, such as commits in Git, and these are pluggable, as the runtime's other providers are.
 
 *Scopes are in waypoints.*
 The variables of a program are kept in <<waypoints>>, which can be persistent.
 A scope may inherit from more than one scope, as an anonymous class in Java sees both the members of its superclass and the variables of the scope that encloses it.
+
+*Markers are in the model.*
+A compiler that generates the OpGraph model leaves markers on it, so that an error, or a step of an execution, is traced to a line and a column of the source.
 
 [#opgraph-handles]
 ==== Handles and ports
@@ -247,13 +347,62 @@ Conformance suites and an assistant make the front ends tractable.
 The protocol and the engines are where the design work is.
 
 *One name for two designs.*
-"OpGraph" names the older design and this one.
-Where both appear, the older one is called the design before the SDK.
+"OpGraph" names the older design and this one, and since 2026-11-28 the model of this one, with `lang` for the layers under it.
+Where both designs appear, the older one is called the design before the SDK.
+
+On the layers, types and operators of 2026-11-28:
+
+*Reified types need a source for their arguments.*
+Java and Ecore erase type arguments, so a list made in Java does not know what it holds.
+An object made by a program gets its arguments from the program, which says what it makes.
+An object reached through a feature gets them from the feature's declared type: `eGenericType` in Ecore, the generic type of a field in Java, the type reference in Meta.
+So the arguments travel with the reference to an object in `lang`, and are not stored in the Java object, and one object reached by two paths may be seen with two types, as wildcards allow.
+This is the main design work of the layer.
+
+*Variance is a choice to make early.*
+Meta has wildcards, as Java has: variance said where a type is used.
+.NET says it where an interface is declared, which is simpler to read.
+Projecting Meta is simplest with wildcards, and agents read the other more easily.
+
+*Describing is a view.*
+The formats are those of the widget contexts of <<widgets>>: Markdown, AsciiDoc, HTML, HTML with Bootstrap, and the terminal.
+So `describe` can ask the polymorphic user interface for a view of a type in a format, and needs no second mechanism for documentation.
+That mechanism is built for the documentation of the next release, so describing comes almost for nothing after it, and the order of priorities holds.
+A format can be named by the format of the enterprise model.
+For a schema with hundreds of tables, a description is bounded by its depth and its number of items, or by a predicate of both, and not by yes or no.
+
+*Two type systems drift unless a build says so.*
+The projection of Meta to `lang`, and of Ecore, is tested, so that a change to either that the other cannot say fails a build.
+
+*The Java provider is a boundary.*
+Its list of classes is where access to the host would leak, so it has nothing reflective, loads no classes and does no IO.
+Streams need care.
+A function passed into a Java stream runs inside Java, where the virtual machine can neither trace it nor make it wait, so a `map` that asks a person cannot wait inside `Stream.map`.
+So the operations of streams are those of the library of `lang`, to which the subset of Java compiles `stream()`.
+The library hands a function to Java's streams when the function is synchronous, and runs it as operators when it waits, so that a `map` can ask a person and still be traced, wait, and spend from the budget.
+
+*Names only, with positions in the compilers.*
+The virtual machine and the interface of operators see names only.
+A compiler resolves positions to names from what an operator declares.
+`Invocable` shows what binding by both costs: there, each binding narrows the parameters, so a later position counts among the ones that remain, which is correct and hard to read in a trace.
+
+*An operator with some operands bound is an operator.*
+The builder can stop before every operand is bound and give an operator with fewer operands, as `Invocable.bind` gives an invocable.
+That is how a policy binds the parameters of an operation ahead of the program.
+
+*Resuming needs a recipe.*
+How operators were made is not the virtual machine's concern, until an execution continues in another JVM and they have to be made again.
+Operators made from the OpGraph model can be.
+Operators that a language made directly can be only if the source and the version of the compiler are saved with the execution.
+So an execution that may outlive its JVM goes through the model, or saves its source.
+
+*Types come first.*
+Types and objects with `describe` can be used alone, and they serve the primary goal before any operator exists: an agent explores models, through providers and policy, in a format it reads.
 
 ifdef::editor-notes[]
 [IMPORTANT,caption="Editor's note"]
 ====
-The assessment and the prior art were drafted by an assistant on 2026-11-27 and are not reviewed.
+The assessment and the prior art were drafted by an assistant on 2026-11-27 and 2026-11-28 and are not reviewed.
 The prior art is from memory, not from a search.
 Nothing in this chapter was built or run.
 ====
@@ -277,6 +426,9 @@ endif::[]
 * *EMF's settings:* `EStructuralFeature.Setting`, a feature of one object with get, set, is set and unset. The closest to a feature handle without ports.
 * *JavaFX properties:* a value that can be observed and written, and bound to another. The closest to a feature handle with ports.
 * *The data model of XPath 2.0 and XQuery:* an item is the same as a sequence of one.
+* *Generics in .NET:* type arguments kept at run time, and variance declared on interfaces.
+* *The older Nasdanika:* `Invocable`, which binds arguments by position and by name and binds some of them ahead, and the executable graphs of 2024, with their layers of values, graph elements, configuration and processors.
+* *Documentation that a running system answers with,* such as Python's `help()` and docstrings, and the class comments of a Smalltalk image.
 * *WebAssembly:* a safe target for many languages. Considered as the form of OpGraph and set aside: it has linear memory, and no objects, features or references.
 
 None of them is all of this at once, over the features of models, as far as is known here.
@@ -308,6 +460,13 @@ And four about handles and ports, from <<opgraph-handles>>:
 * A direct set beside the writers, for a write that happens once, such as an assignment in a program, which would otherwise need a publisher of one value.
 * Access by index and streaming for very large sequences, so that no port forces a snapshot. This is the design of list bindings with changes, still open in <<bindings>>.
 
+And two about types and operators, from <<opgraph-layers>>:
+
+* Variance: wildcards where a type is used, as in Meta and Java, or variance declared on a type, as in .NET.
+* An operator with any number of operands: one operand that holds a sequence, recommended, or operands named by their index.
+
+Settled on 2026-11-28: `lang` holds the first three layers, `describe` takes a depth and a number of items or a predicate of both, and `lang` has a small library of collections and streams that respects budgets.
+
 [#opgraph-order]
 === The order
 
@@ -317,15 +476,20 @@ Ranked by value for effort, counting what each step makes cheaper, and after the
 |===
 |Step |Value |Effort |What it makes cheaper
 
-|The object protocol, with the Ecore and Meta providers and a policy filter.
+|Types and objects in `lang`: generic and reified, with the Ecore, Meta and Java providers, a policy filter, handles, and `describe` through the views of the documentation release.
 |High
 |Medium
-|Every step below, the enforcement point of IAM, and schemas for agents.
+|Agents exploring models, documentation of types, every step below, the enforcement point of IAM, and schemas for agents.
 
-|The graph of operators as a model, an engine in memory with a waypoint for every operator, and markers.
+|Operators with operands bound by name, the standard operators, and the virtual machine in memory with a waypoint for every operator.
 |Medium
 |Small to medium
-|Every language.
+|Every language, and programs built in Java with no model.
+
+|The OpGraph model, with markers, and operator providers that make operators from it.
+|Medium
+|Small to medium
+|Saved programs, their documentation, and executions that outlive a JVM.
 
 |CEL compiled to OpGraph, against CEL's conformance tests.
 |High
@@ -358,7 +522,7 @@ Ranked by value for effort, counting what each step makes cheaper, and after the
 |Very large models, and federated ones.
 |===
 
-The first step is small enough to be a spike when IAM or the evaluators are next worked on.
+The first step can be used alone, and is small enough to start as a spike when IAM or the evaluators are next worked on.
 
 [#opgraph-superseded]
 === The design before the SDK, superseded

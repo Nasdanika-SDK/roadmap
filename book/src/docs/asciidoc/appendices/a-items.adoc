@@ -58,8 +58,8 @@ An item has an id that does not change when its title does, so that another plan
 |`runtime.evaluator.cel` |CEL, the default language of evaluators, compiled to OpGraph and checked against EClasses and Meta classes, with functions for moving through a model |[.planned]#PLANNED# |<<evaluator-cel>> |`runtime.opgraph`, Meta
 |`runtime.evaluator.spel` |SpEL in annotations, first in selection annotations |[.planned]#PLANNED# |<<evaluator-spel>> |Runtime capability framework
 |`runtime.evaluator.js` |JavaScript: a subset compiled to OpGraph, or GraalJS in a sandbox |[.planned]#PLANNED# |<<evaluator-js>> |`runtime.opgraph`
-|`runtime.opgraph.protocol` |The object protocol: providers of objects and classes, Ecore and Meta first, with policy filters, and feature and operation handles whose ports carry sequences |[.planned]#PLANNED# |<<opgraph>>, <<opgraph-handles>> |Runtime core model, Meta, `runtime.binding`, `runtime.binding.list`
-|`runtime.opgraph` |OpGraph: a graph of operators with URIs, compiled to by every language, and engines in memory, reactive and checkpointed |[.planned]#PLANNED# |<<opgraph>> |`runtime.opgraph.protocol`, `runtime.binding`, `runtime.waypoint`
+|`runtime.opgraph.protocol` |Types and objects of `lang`: generic and reified, with `describe` in pluggable formats, Ecore, Meta and selected Java classes as providers, policy filters, and feature and operation handles whose ports carry sequences |[.planned]#PLANNED# |<<lang-types>>, <<opgraph-handles>> |Runtime core model, Meta, `runtime.binding`, `runtime.binding.list`
+|`runtime.opgraph` |Operators of `lang`, with operands bound by name, and its virtual machine on a pump, in memory, reactive and checkpointed |[.planned]#PLANNED# |<<lang-operators>>, <<lang-vm>> |`runtime.opgraph.protocol`, `runtime.binding`, `runtime.waypoint`
 |`runtime.opgraph.java` |A subset of Java compiled to OpGraph, tested against `javac` |[.planned]#PLANNED# |<<opgraph>> |`runtime.opgraph`
 |`runtime.agent.surfaces` |Surfaces offered to an agent, chosen by evaluation |[.planned]#PLANNED# |<<agent-surfaces>> |`model.tool`, `runtime.inference`, `runtime.evaluator.cel`, `model.core.chart`
 |===
@@ -96,7 +96,7 @@ An item has an id that does not change when its title does, so that another plan
 |`model.tower.assembler` |Products on projections of the tower |[.planned]#PLANNED# |<<model-tower>> |`model.tower`, `runtime.ui.browser`
 |`model.tower.decision.whatif` |What-if exploration of decisions against constraints: policies, regulations, technology stacks |[.planned]#PLANNED# |<<target-application>> |`model.tower`, `model.core.kind`, `runtime.ui.browser`
 |`model.tower.accounting.intake` |Statements into the ledger: downloads, notification messages, balances asserted with their sources, proposals from an agent |[.planned]#PLANNED# |<<accounting-intake>> |`model.tower`, `runtime.volume.watch`, `runtime.volume.mail` for messages, `runtime.agentic` for proposals
-|`model.opgraph` |OpGraph diagrams: processes drawn and compiled to OpGraph, as the design before the SDK carries into it |[.planned]#PLANNED# |<<opgraph>> |`runtime.opgraph`, `runtime.waypoint`, `runtime.screens`
+|`model.opgraph` |The OpGraph model: programs saved with markers and documented, operator providers that make operators from it, and diagrams compiled to it, as the design before the SDK carries into it |[.planned]#PLANNED# |<<opgraph>>, <<opgraph-layers>> |`runtime.opgraph`, `runtime.waypoint`, `runtime.screens`
 |`model.nsml` |NSML on the SDK |[.planned]#PLANNED# |<<nsml>> |`runtime.waypoint`
 |`model.technology` |Technology models: coverage, Excel, Git, GitHub, GitLab, Java, Jira, SQL |[.planned]#PLANNED# |<<technology-models>>, `models/technology` |`runtime.volume.system`
 |===
