@@ -152,9 +152,9 @@ A synchronous one, as for `+`, is wrapped in a mapped binding, so that to the vi
 
 An operator with more than one operand, such as an addition or a call of a method, joins the events that arrive on its operands, and there is more than one way to join them.
 One operand collects every value, another keeps a window by size or by time, and another gives a value that is used in one production only.
-So each operand, which is each subscription, has a policy.
+So each operand, which is each subscription, has a *retention policy*.
 
-Predefined policies:
+Predefined retention policies:
 
 [cols="1,4",options="header"]
 |===
@@ -164,7 +164,7 @@ Predefined policies:
 |The latest value, kept for every firing until a newer one arrives.
 
 |`ONCE`
-|Each value in one firing only, after which it is used up.
+|Each value in one firing only, after which it is used.
 
 |`ALL`
 |Every value that has arrived, as a sequence.
@@ -176,8 +176,35 @@ Predefined policies:
 |The values of the last period, as a sequence.
 |===
 
-The general policy is a predicate over what the operand holds, which says whether it is ready, together with what a firing takes from it and what it keeps.
+A retention policy is an interface, not a single function, since it says several things: what the operand keeps when a value arrives and what it lets go, whether it is ready, whether an arrival causes a firing, and what a firing takes from it and what it leaves.
+The predefined policies are implementations of it.
 Since every value is a sequence, an operand that gives several values gives one sequence, and the operator does not change.
+
+*Correlation is a filter.*
+Retention decides what each operand holds.
+Which of the combinations of what they hold may fire is a filter over the arguments, given by name, as in `Operator.filter(Predicate<Map<String, T>>)`, which gives another operator.
+Correlation is one kind of filter: a request and its response, an order and its payment.
+The values in the map may be waypoints of values, such as `ValueWaypoint<T>`, so that a filter can use where a value came from and when it was made, as in "a response within five minutes of its request".
+This is a join in the sense of a database: the operands hold relations, and a firing selects from their product.
+
+*Capacity: how often a value can match.*
+`ONCE` means used, and it is one of several cardinalities.
+A tire matches a car once.
+A car matches tires until it has all its tires.
+A bid and an ask each match until they are depleted, and a match may use only part of either.
+So a value an operand holds has a capacity, which each firing draws down:
+
+* *Unlimited,* as `ONE`: a firing reads the value and does not use it.
+* *A count,* as `ONCE` with a count of one: a value matches that many times.
+* *A quantity:* a firing uses an amount, which depends on the values it matched, such as the smaller of a bid and an ask, and the value stays with what is left.
+* *A condition:* a value matches until a condition on it holds, as a car does until it has its tires.
+
+What is left of a value after a firing is a new value, and a new waypoint after the one before, so that a bid filled in three trades has a lineage of three fills, and nothing is changed in place.
+
+*Order: which combination fires first.*
+When several combinations pass a filter, the order is part of the operator and is pluggable.
+The oldest first is the default.
+An order book matches by best price, then by time, which is another order.
 
 *Defaults follow the kind of operator.*
 An operator that only computes defaults to `ONE` on every operand, and recomputes when any of them changes, which is a binding.
@@ -187,8 +214,17 @@ That is the distinction between a wire, which carries state, and a transition, w
 So whether an arrival on an operand causes a firing is part of its policy too.
 
 *Where a policy is written.*
-In code it is given when an operand is bound, as in `builder().bind(name, publisher, policy)`, and it is the default otherwise.
-In a diagram it belongs to the connection that reaches the port, where a reader sees it.
+In code a retention policy is given when an operand is bound, as in `builder().bind(name, publisher, policy)`, and it is the default otherwise.
+A filter is applied to the operator.
+In a diagram a retention policy belongs to the connection that reaches the port, and a filter to the node, where a reader sees them.
+
+*An assessment of filters, as of 2026-11-28.*
+A filter checked against every combination costs the product of what the operands hold, so the retention policies are what keep it small, and a filter over `ALL` on two operands grows with the square of what has arrived.
+Correlation by equal keys is the common case and can be indexed, as a database joins by a hash, so it is worth a form of its own beside the general predicate, such as a key for each operand.
+A filter that compares a property of each operand also lowers into the expression model, so a provider can apply it.
+When several combinations pass a filter, one has to be chosen, and the oldest first is the predictable default, with the order pluggable for cases such as an order book.
+A car that takes its tires one at a time and an assembly that takes four tires in one firing are both possible: the first is a capacity on the car, and the second is a count of values that one operand gives to one firing.
+And a value that nothing correlates with stays until its retention policy lets it go, at which point it should be reported and not dropped in silence, as the aggregator of Enterprise Integration Patterns reports a group that timed out.
 
 [#lang-vm]
 ==== The virtual machine
@@ -465,7 +501,9 @@ endif::[]
 * *Dataflow, such as Apache Beam and Apache Flink:* a program as a graph, placed where the data is.
 * *Spreadsheets and functional reactive programming:* recomputation when an input changes.
 * *The joins of Reactive Extensions:* `combineLatest`, which is `ONE` on every operand, `zip`, which is `ONCE`, `withLatestFrom`, where one operand fires and the others are read, and buffers by count and by time.
-* *Petri nets:* a transition fires when its places hold tokens, and an arc either takes a token or only reads it, which is `ONCE` against `ONE`.
+* *Petri nets:* a transition fires when its places hold tokens, and an arc either takes a token or only reads it, which is `ONCE` against `ONE`. Arcs with weights take several tokens in one firing, and coloured Petri nets give tokens data.
+* *Matching engines of exchanges:* bids and asks matched by price and then by time, with partial fills that leave the rest of an order on the book.
+* *Production rule engines, such as those on Rete:* facts joined across rules, with a strategy that resolves which of several matches fires first.
 * *The aggregator of Enterprise Integration Patterns:* messages collected by a correlation and released by a completion condition, which is a general policy.
 * *Windows in event processing and in Apache Flink:* windows by count and by time, and the difference between the time an event happened and the time it was processed.
 * *Gas in the Ethereum virtual machine, and fuel in WebAssembly runtimes:* a budget metered per instruction.
@@ -512,12 +550,16 @@ And two about types and operators, from <<opgraph-layers>>:
 * Variance: wildcards where a type is used, as in Meta and Java, or variance declared on a type, as in .NET.
 * An operator with any number of operands: one operand that holds a sequence, recommended, or operands named by their index.
 
-And four about joining operands, from <<lang-joins>>:
+And six about joining operands, from <<lang-joins>>:
 
-* What `ONCE` means. Here it is a value used in one firing and then used up. If it was meant as the first value only, kept for every firing, that is a different policy, and both may be wanted, under two names.
-* Whether the general policy is one predicate, as stated, or a small interface, since a policy also says what a firing takes and what it keeps.
+* Where a capacity comes from: given by the retention policy, read from the value, such as the quantity of a bid, or both. And how a firing says what it used of each value, so that what is left can be made.
 * Which time a window by time counts: the time a value was made, recorded in its waypoint, or the time it arrived. The first is recommended, since an execution may wait for days and continue in another JVM, and replay has to give the same windows. Windows by size come first.
-* A join by correlation, as the aggregator of Enterprise Integration Patterns makes, as a predefined policy, or left to the general one.
+* The type of the arguments a filter sees. A map with one type `T` fits operands of one type, and operands usually differ, so the arguments may be a tuple whose type comes from the operator's operands, as the reified types of `lang` allow.
+* Whether the filter sees values or their waypoints. Waypoints are recommended, for provenance and time.
+* A form of correlation by keys beside the general predicate, recommended so that it can be indexed.
+* Where a value that nothing correlated with is reported when its retention policy lets it go.
+
+Settled on 2026-11-28: a retention policy is an interface, and correlation is a filter of an operator over its arguments by name. `ONCE` means used, and is one cardinality among others: a count, a quantity drawn down by partial matches, or a condition on the value. The order in which combinations fire is pluggable, with the oldest first by default.
 
 Settled on 2026-11-28: `lang` holds the first three layers, `describe` takes a depth and a number of items or a predicate of both, and `lang` has a small library of collections and streams that respects budgets.
 

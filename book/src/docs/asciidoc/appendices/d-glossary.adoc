@@ -55,13 +55,11 @@ North Star:: Agentic work on bounded, typed models, with state in Git and the sa
 
 Object protocol:: The types and objects of `lang`, as a language reaches them: providers of objects and their generic, reified types, with features, operations and policy filters, as EObject and EClass are for EMF. <<lang-types>>.
 
-Operand policy:: How an operand of an operator joins the events that arrive on it: the latest value kept (`ONE`), each value used once (`ONCE`), all values, or a window, and whether an arrival causes a firing. <<lang-joins>>.
-
-OpGraph:: The model of a program that every language on the SDK is compiled to: a graph of operators, each with a URI, saved with markers and documented, and run by the virtual machine of `lang`. It takes the name of an older design of executable graphs, which it supersedes. <<opgraph>>.
-
 Observed waypoint:: A waypoint whose root has a publisher of two events, arrived and left, so that an execution can be followed forward.
 
 Occupancy:: The recorded fact that a subject is in a region: a box in dimensions, of which time is one.
+
+OpGraph:: The model of a program that every language on the SDK is compiled to: a graph of operators, each with a URI, saved with markers and documented, and run by the virtual machine of `lang`. It takes the name of an older design of executable graphs, which it supersedes. <<opgraph>>.
 
 Polymorphic user interface:: A user interface assembled from views chosen by the class of what they show, or by its lineage from another provider, and by the format asked for.
 
@@ -76,6 +74,8 @@ Reactive enterprise:: An enterprise model used to route information: a model cha
 Realm:: A space of state that is reached only through commands, so that its rules hold.
 
 Resolve:: To find what implements an element of a diagram. Kept apart from "bind", which is for values.
+
+Retention policy:: How an operand of an operator holds the events that arrive on it: the latest value kept (`ONE`), each value used once (`ONCE`) or with another capacity, a count, a quantity or a condition, all values, or a window, and whether an arrival causes a firing. An interface, of which those are implementations. Which combinations of what operands hold may fire is a filter of the operator. <<lang-joins>>.
 
 Sketch:: Code in this repository, built and tested, and not settled.
 

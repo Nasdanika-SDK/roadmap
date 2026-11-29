@@ -15,6 +15,14 @@ They are here so that the first cut of the book has its history, and only what i
 |Date |Decision |Chapters
 
 |2026-11-28
+|`ONCE` means used, and it is one cardinality among others: a tire matches a car once, a car matches tires until it has all of them, and a bid and an ask each match until they are depleted. So a value an operand holds has a capacity that each firing draws down: unlimited, a count, a quantity used in part by a match, or a condition on the value. What is left after a firing is a new value with a new waypoint, so a bid filled in three trades has a lineage of three fills. The order in which combinations fire is pluggable, with the oldest first by default and best price then time for an order book. Open: where a capacity comes from, and how a firing says what it used.
+|<<opgraph>>
+
+|2026-11-28
+|The policy of an operand is a retention policy, and an interface rather than a function: what an operand keeps and lets go, whether it is ready, whether an arrival causes a firing, and what a firing takes. Correlation is a filter of an operator over its arguments by name, as `Operator.filter(Predicate<Map<String, T>>)`, which gives another operator, and the values may be waypoints of values, for provenance and time. The assessment: a filter costs the product of what operands hold, so retention keeps it small; correlation by equal keys is common and can be indexed, so it deserves a form of its own; when several combinations pass, the oldest fires first; and a value nothing correlates with is reported when it is let go. Open: the type of the arguments, values or waypoints, correlation by keys, and the choice among combinations. The glossary's operand policy is now retention policy.
+|<<opgraph>>
+
+|2026-11-28
 |An operator with more than one operand joins the events of its operands, and each operand, each subscription, has a policy of how it joins: predefined `ONE`, the latest value kept, `ONCE`, each value used in one firing, `ALL`, and windows by size and by time, with a general policy as a predicate. The assessment: defaults follow the kind of operator, `ONE` for one that only computes and `ONCE` on the requests of one with an effect, whose other operands are read and do not cause a firing, so whether an operand causes a firing is part of its policy. A policy is given when an operand is bound, or on the connection in a diagram. Open: what `ONCE` means, a predicate or a small interface, which time a window counts, and joins by correlation.
 |<<opgraph>>
 
