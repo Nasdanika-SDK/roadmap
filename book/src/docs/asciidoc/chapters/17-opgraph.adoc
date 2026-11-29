@@ -226,6 +226,61 @@ When several combinations pass a filter, one has to be chosen, and the oldest fi
 A car that takes its tires one at a time and an assembly that takes four tires in one firing are both possible: the first is a capacity on the car, and the second is a count of values that one operand gives to one firing.
 And a value that nothing correlates with stays until its retention policy lets it go, at which point it should be reported and not dropped in silence, as the aggregator of Enterprise Integration Patterns reports a group that timed out.
 
+[#lang-completion]
+===== The end of an operand
+
+The end of a publisher of an operand means that no more values will come.
+
+* A unary operator ends when its operand ends.
+* An operator with several operands ends when no more firings are possible, even if some of its operands have not ended. When no more cars arrive and the last car that was held has its tires, the operator cancels its subscription to tires and ends.
+
+For bids and asks it ends when no bids or no asks are pending, because they were filled or because they expired.
+Expiring needs an event of time.
+
+*An assessment of ending, as of 2026-11-29.*
+Whether another firing is possible depends on what each operand holds and whether it has ended, which only its retention policy knows.
+So the interface of a retention policy also answers "can this operand still contribute": an operand that has ended can if it holds a value with capacity left, and an operand that has not ended always can.
+An operator ends when an operand that every firing needs can no longer contribute.
+So an operand with `ONE` that has ended still contributes its last value for ever, and ends nothing, unless it ended without a value, as `combineLatest` in Reactive Extensions ends when a source ends empty.
+The values left when an operator ends, such as tires with no car, are reported, as values that nothing correlated with are.
+And the end is recorded in a waypoint, as a firing is, so that an execution that continues in another JVM knows that it ended.
+
+[#lang-coordinates]
+===== Events of coordinates
+
+The event of time that expiring needs is one case of a more general event: the coordinate of the context changed, in the sense of <<occupancy>>.
+A coordinate has dimensions: time, a jurisdiction, a temperature.
+The end of the publisher of coordinates means that the journey has arrived where it was going.
+
+Subscribers want different changes.
+One operator is interested in time with a granularity of a minute, and another in a temperature that changed by more than one degree Fahrenheit since the value before.
+So a subscription can be filtered, and there can be a subscription to a dimension of its own, rather than one to every change of the coordinate, which is filtered afterwards.
+The second is more efficient.
+
+*An assessment of coordinates, as of 2026-11-29.*
+
+* *Expiry is occupancy.* A bid valid until noon is in a region, and it expires when the coordinate leaves the region. A retention policy that reads the regions of what it holds needs no timers of its own, and a window by time is a window over one dimension of the coordinate.
+* *The virtual machine has no clock.* Time reaches it only as events of the coordinate from a provider, which may be the clock of the system, the time of the events, or a simulation. This settles which time a window counts: the time of the coordinate, which the provider decides. Replay gets the same windows, because events of coordinates are recorded as results that cannot be computed again, and a simulation, such as <<graph-simulation>>, runs a year in a minute with no change to the operators. Apache Flink's watermarks, which say that time has reached a point, are an event of this kind.
+* *A change is one event, even across dimensions.* When the time and the jurisdiction change together, an operator interested in both must not see a point between them that never was. So an event is the new coordinate with the dimensions that changed, and a subscription to one dimension is a projection of it.
+* *The filters belong to the source.* A granularity and a dead band, the change below which nothing is sent, are declared on the subscription and applied by the provider of the coordinate, as industrial systems ask a server to send a value only when it changes by more than a dead band. A provider that cannot apply a filter sends every change, and the subscription filters it, which is always correct, as with the expression model.
+* *The coordinate is state.* The current coordinate is a binding, and its changes are an operand with `ONE` for an operator that reads it, or a trigger for one that expires values.
+
+[#lang-scenarios]
+===== Coordinates in scopes, and scenarios
+
+The coordinate of an execution is in its scope, and a scope within it may derive its occupancy from the scope around it, much as a block in Python's `with` statement runs in a context that the block around it set up.
+So one program can be run in several scopes that differ in a dimension or two: to compare alternatives, to play scenarios, and to explore a space of designs.
+
+*An assessment of scenarios, as of 2026-11-29.*
+
+* *A scenario is a branch.* Scopes are in waypoints, and a waypoint can have several children. A scenario is a child with its own coordinate, the scenarios of one question are siblings, and comparing them compares the children, as two branches in Git are compared, with nothing merged.
+* *Java has the mechanism.* A scoped value, final in Java 25, binds a value for the code run inside `ScopedValue.where(key, value).run(...)`, and rebinds it for a block within, which is this derivation for one thread. The context of OpenTelemetry, which carries baggage across calls, is another such context. Here the context is data in a waypoint, so it survives the JVM.
+* *A child overrides dimensions, or narrows them.* A child that fixes the jurisdiction and inherits time from its parent sees the parent's events of time and none of jurisdiction. A child may also be given a region, such as a range of temperatures, which is a sweep: a scenario for each point, or for each step of a grid.
+* *A scope with two parents may disagree with itself.* If two parents give a dimension different values, either a rule chooses, the same linearization that orders names, or it is an error. An error is the safer start.
+* *A scenario must not act.* An operation with an effect does not pay or ask a person in a scenario. The scope says whether it is real or a scenario, and in a scenario writes go to writers that record changes without applying them, and effects are simulated or refused. Each scenario then ends with a plan of changes, which is what is compared, and the chosen plan can be applied for real.
+* *Scenarios are comparable only if they are fair.* Random draws are seeded per scenario, and the budget is per scenario, since a sweep multiplies the cost of one run by the number of its points.
+* *The results are a frame.* One row per scenario, with its coordinate and its outcomes, is what the chart nano-model draws, as in <<chart-cost-benefit>>, and what the what-if exploration of decisions, in the items as `model.tower.decision.whatif`, and simulation on drawings, in <<graph-simulation>>, need from an engine.
+
 [#lang-vm]
 ==== The virtual machine
 
@@ -505,6 +560,10 @@ endif::[]
 * *Matching engines of exchanges:* bids and asks matched by price and then by time, with partial fills that leave the rest of an order on the book.
 * *Production rule engines, such as those on Rete:* facts joined across rules, with a strategy that resolves which of several matches fires first.
 * *The aggregator of Enterprise Integration Patterns:* messages collected by a correlation and released by a completion condition, which is a general policy.
+* *How Reactive Extensions end:* `zip` ends when a source ends and nothing it holds can pair, and `combineLatest` when every source has ended, or one ended empty. Its virtual time, for tests, is time given to operators rather than read by them.
+* *Watermarks in Apache Flink:* events that say that time has reached a point.
+* *Contexts bound to a block:* Python's `with`, scoped values in Java, and the context of OpenTelemetry. The closest to a scope that derives its coordinate from the scope around it.
+* *Subscriptions in OPC UA,* the standard of industrial automation: a client asks a server for changes of an item, sampled at an interval and filtered by a dead band, so that the server sends less.
 * *Windows in event processing and in Apache Flink:* windows by count and by time, and the difference between the time an event happened and the time it was processed.
 * *Gas in the Ethereum virtual machine, and fuel in WebAssembly runtimes:* a budget metered per instruction.
 * *`VarHandle` and `MethodHandle` in Java:* access resolved once and then used. The names of handles follow them.
@@ -550,14 +609,23 @@ And two about types and operators, from <<opgraph-layers>>:
 * Variance: wildcards where a type is used, as in Meta and Java, or variance declared on a type, as in .NET.
 * An operator with any number of operands: one operand that holds a sequence, recommended, or operands named by their index.
 
-And six about joining operands, from <<lang-joins>>:
+And five about joining operands, from <<lang-joins>>:
 
 * Where a capacity comes from: given by the retention policy, read from the value, such as the quantity of a bid, or both. And how a firing says what it used of each value, so that what is left can be made.
-* Which time a window by time counts: the time a value was made, recorded in its waypoint, or the time it arrived. The first is recommended, since an execution may wait for days and continue in another JVM, and replay has to give the same windows. Windows by size come first.
 * The type of the arguments a filter sees. A map with one type `T` fits operands of one type, and operands usually differ, so the arguments may be a tuple whose type comes from the operator's operands, as the reified types of `lang` allow.
 * Whether the filter sees values or their waypoints. Waypoints are recommended, for provenance and time.
 * A form of correlation by keys beside the general predicate, recommended so that it can be indexed.
-* Where a value that nothing correlated with is reported when its retention policy lets it go.
+* Where a value that nothing correlated with is reported when its retention policy lets it go, or when its operator ends.
+
+And five about ending, coordinates and scenarios, from <<lang-completion>>, <<lang-coordinates>> and <<lang-scenarios>>:
+
+* What an error on an operand does: ends the operator, or arrives as a value, as errors do in OpGraph.
+* Whether the virtual machine has no clock at all, as recommended, with time only from a provider of coordinates.
+* How a subscription declares its filter: a granularity and a dead band for each dimension, a predicate, or both, and which of them a provider applies.
+* What a scope with two parents does when they give a dimension different values: an error, recommended to start, or a rule of order.
+* How a scope says that it is a scenario, and what an operation with an effect does in one: simulated, refused, or given by the scenario.
+
+Settled on 2026-11-29: the end of an operand means no more values; a unary operator ends with it, and an operator with several operands ends when no more firings are possible, cancelling the subscriptions that are left. Expiry is driven by events of coordinates in the sense of occupancy, with time as one dimension, the end of which is the end of the journey, and with filters on subscriptions and subscriptions to single dimensions. So a window by time counts the time of the coordinate. The coordinate of an execution is in its scope, and a scope within it derives its occupancy from the scope around it, for alternatives, scenarios and the exploration of designs.
 
 Settled on 2026-11-28: a retention policy is an interface, and correlation is a filter of an operator over its arguments by name. `ONCE` means used, and is one cardinality among others: a count, a quantity drawn down by partial matches, or a condition on the value. The order in which combinations fire is pluggable, with the oldest first by default.
 

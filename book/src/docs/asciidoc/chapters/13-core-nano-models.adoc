@@ -93,6 +93,7 @@ And selectors and values have no side effects, with CEL as the language for cata
 An idea of 2026-11-27, not a decision: the changes of kinds and the transitions of occupancy may be written in <<opgraph>>, with no change model of their own.
 <<opgraph-changes>> says what that would keep and lose. Until it is decided, this sketch stays.
 
+[#occupancy]
 === Occupancy
 
 The sketch below is a placeholder: a first statement of the idea, to be worked out when something needs it.

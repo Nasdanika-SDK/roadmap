@@ -14,6 +14,14 @@ They are here so that the first cut of the book has its history, and only what i
 |===
 |Date |Decision |Chapters
 
+|2026-11-29
+|The coordinate of an execution is in its scope, and a scope within it derives its occupancy from the scope around it, as a block of Python's `with` runs in the context the block around it set up. So one program runs in several scopes that differ in a dimension or two, to compare alternatives, play scenarios and explore a space of designs. The assessment: a scenario is a child waypoint and scenarios are siblings, compared as branches are, with nothing merged; Java's scoped values do this for a thread, and here it survives the JVM; a child overrides or narrows dimensions, and a region is a sweep; a scope with two parents that disagree is an error to start with; a scenario must not act, so its writes are recorded and not applied and its effects simulated or refused, and it ends with a plan that is compared; draws are seeded and budgets set per scenario; and the results are a frame, for charts, what-if decisions and simulation on drawings.
+|<<opgraph>>
+
+|2026-11-29
+|The end of an operand's publisher means no more values. A unary operator ends with it, and an operator with several operands ends when no more firings are possible, cancelling the subscriptions that are left, as when no more cars arrive and the last car has its tires. Expiry needs events of time, which are one case of events of the coordinate of a context, in the sense of occupancy: time, jurisdiction, temperature, whose end is the end of the journey. Subscriptions can be filtered, by granularity or by a change larger than a threshold, and can be to a single dimension, which is more efficient than filtering every change. The assessment: a retention policy also says whether an operand can still contribute; values left at the end are reported; expiry is a value leaving its region; the virtual machine has no clock, so replay and simulation give the same windows; a change across dimensions is one event; and filters belong to the source, with filtering by the subscriber as the fallback. Settles which time a window counts. The Occupancy section of the nano-models gets an anchor.
+|<<opgraph>>, <<core-nano-models>>
+
 |2026-11-28
 |`ONCE` means used, and it is one cardinality among others: a tire matches a car once, a car matches tires until it has all of them, and a bid and an ask each match until they are depleted. So a value an operand holds has a capacity that each firing draws down: unlimited, a count, a quantity used in part by a match, or a condition on the value. What is left after a firing is a new value with a new waypoint, so a bid filled in three trades has a lineage of three fills. The order in which combinations fire is pluggable, with the oldest first by default and best price then time for an order book. Open: where a capacity comes from, and how a firing says what it used.
 |<<opgraph>>
