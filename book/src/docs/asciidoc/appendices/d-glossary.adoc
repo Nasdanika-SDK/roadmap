@@ -13,6 +13,8 @@ Channel:: A way of delivering a view: e-mail, a site, a repository, MCP, print. 
 
 Change:: A change to a model as data: a selector that finds what to change, and a value, possibly computed. A plan that can be reviewed before it is applied.
 
+Clearance (language model):: The sensitivity of data that a deployment of a language model may see, decided by where it runs and who operates it, not by its size. An agentic system requests a language model with the clearance its task needs.
+
 Coalescing:: Keeping only the latest value for a subscriber that is slower than its source, where a stream would hold the source back.
 
 Coordinate:: A position in one or more dimensions: a jurisdiction, a date, a version line. A model can be released for a coordinate.
@@ -22,6 +24,8 @@ Context:: Where a widget renders: Markdown being written, an area of a terminal.
 Explorer:: Nasdanika Explorer: a tree and, beside it, a view of what is selected in it.
 
 Facet:: What a waypoint carries besides its lineage, asked for by type.
+
+Finding:: What a worker that may see values returns to an orchestrator that may not: a kind, a severity, references as tokens and generalized quantities, checked against the orchestrator's policy before it crosses.
 
 Floor:: A model of the model tower, which builds on the models below it.
 

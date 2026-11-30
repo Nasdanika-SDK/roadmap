@@ -15,6 +15,10 @@ They are here so that the first cut of the book has its history, and only what i
 |Date |Decision |Chapters
 
 |2026-11-30
+|Planned, as what is possible when it is needed: what a language model may see. A deployment of a model is a subject of IAM, and the line is the boundary where the data may go, not the size of the model. Features carry classifications. A model outside the boundary gets identifiers as tokens and quantities and text withheld, marked as withheld. Where values are the point, an orchestrator outside plans over references and workers inside work on the values, and a finding is a model, checked against the receiver's policy before it crosses. The author's ledger is the first user, and the dispute of a card transaction the demonstration. Fine-tuning a small model, for example with QLoRA, comes last, for when a metamodel with its documentation outgrows a small model's context, and is used when an evaluation shows the need: the meaning of a domain and how to work with it are trained, names and types stay in the context where they are exact and checked, policies are enforced and not learned, and the difference between releases decides what training data is generated again, while the adapter is trained again from the base model. The sanitizer for telemetry also makes views for agents.
+|<<model-clearance>>, <<designed-and-waiting>>, <<target-ai>>, <<accounting-intake>>
+
+|2026-11-30
 |Revises the entry below on messages: a format belongs to each view a message carries, not to the message. A message has parts, as a MIME message does, and a part is this view in this format, the view contained or referenced. A book is a viewpoint and its edition of a release a view: the edition 2026.11.0 of the SDK Runtime book goes out on Leanpub in PDF and EPUB and on its site in HTML as well. A kind of work is a kind of viewpoint. A concept's status is computed from the capability floor, as proposed.
 |<<core-nano-models>>, <<nbok-model>>
 

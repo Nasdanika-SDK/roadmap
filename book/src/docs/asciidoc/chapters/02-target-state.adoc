@@ -203,7 +203,7 @@ Target:: An assistant works on the models with the tool that fits the question: 
 Why it matters:: A large model does not fit in a context window, and should not be put there. An assistant given files guesses at structure. An assistant given a query language and a bounded view asks, and what it may see is decided by the view and not by its good behavior.
 Today:: Assistants read documents. Text is retrieved from wikis and office files by similarity and placed in the prompt, and the answer is as good as the page that happened to be retrieved, which may be the one nobody kept. Some build a graph by extracting it from text. Here the graph is the source and the text is generated from it.
 Have:: [.sketch]#SKETCH# Markdown from the same views as everything else, in <<widgets>>.
-Missing:: [.planned]#PLANNED# CEL and sandboxed JavaScript for models, the Cypher model and engine, the tool model, and the choice of surfaces by evaluation, in <<runtime-models>>. Views that bound what an agent sees, from the mapping language of <<nsml>>. MCP and inference, in <<designed-and-waiting>>.
+Missing:: [.planned]#PLANNED# CEL and sandboxed JavaScript for models, the Cypher model and engine, the tool model, and the choice of surfaces by evaluation, in <<runtime-models>>. Views that bound what an agent sees, from the mapping language of <<nsml>>. MCP and inference, in <<designed-and-waiting>>. Language models as subjects of access, cleared for some data and not for other, in <<model-clearance>>.
 
 This is where the target state meets the North Star.
 Agentic work on bounded, typed models needs the models to exist, to be owned, to be current and to be reachable by a query.

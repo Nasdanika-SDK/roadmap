@@ -54,7 +54,7 @@ These are the increments that lead to agentic work on typed models, and they wil
 |A system presented as a volume of models, so that it can be browsed, copied as a snapshot and compared with the next one. A running JVM first, then the resources of a cloud account, and the sources an architect pulls from: the issue tracker, the wiki, the people hierarchy and the source repositories.
 
 |[.planned]#PLANNED# A sanitizer for telemetry
-|Values mapped before they reach logs and telemetry: as they are for a test, masked for production, encrypted or replaced by tokens. The mapping is chosen by what a value is, from classifications in the model, and its strength by the environment.
+|Values mapped before they reach logs and telemetry: as they are for a test, masked for production, encrypted or replaced by tokens. The mapping is chosen by what a value is, from classifications in the model, and its strength by the environment. The same mappings make views for a language model that is not cleared for the values: <<model-clearance>>.
 
 |[.planned]#PLANNED# Model auto-save
 |A command that changes a model in place saves what it changed when it succeeds and validates. It is built on change recording: only net changes are saved, everything is serialized before anything is written, and a failed write rolls the model back.
@@ -758,6 +758,200 @@ The first version of this section put the ATMs first, and it was revised when th
 Read for this section: EMF's `BinaryResourceImpl` in version 2.43, for how many-valued attributes and data types are written.
 Named from memory and not checked: the NN5 competition; Scarselli and others, "The Graph Neural Network Model" (2009), for training at a fixed point; target propagation (Bengio, 2014); equilibrium propagation (Scellier and Bengio, 2017), which trains by settling twice; TextGrad (2024); PyTorch Geometric and DGL; Smile's license; the Palladio Component Model and layered queueing networks.
 Check them before the demonstration is written up.
+====
+endif::[]
+
+[#model-clearance]
+=== What a language model may see
+
+[.planned]#PLANNED#, as what is possible when it is needed.
+None of it is on the path of the next release, and most of it is assembled from items that are.
+The idea is the author's: a language model that may not see some data works on the shape of a model, a smaller model that may see the data works on the values, and the smaller model can be fine-tuned for the work if it needs to be.
+This section says what that takes, what it reuses, and the steps to take when someone needs it.
+
+==== Who may see what
+
+A language model is a subject of IAM, as a person is.
+What it may see is decided by the view it is given and not by its good behavior, as <<target-ai>> says.
+What is new is the subject: a deployment of a model, which is a model, where it runs, who operates it, and what is kept of what it is sent.
+
+So the line is not between large models and small ones.
+It is between the models inside the boundary where the data may go and the models outside it.
+A small model on a laptop or on a server of the organization is inside.
+So is a large model hosted in the organization's own tenancy, if the terms of that hosting allow it.
+Size decides the cost and the hardware, and that is why the model inside is usually the smaller one.
+
+The model says what is sensitive.
+A feature of a metamodel has a classification: `Account.balance` is confidential, `Subscription.id` and `Host.address` are internal.
+Levels of sensitivity are a dimension of the IAM nano-model already (<<core-nano-models>>), so a deployment cleared up to internal is an extent, as a person's clearance is.
+An agentic system of <<agentic-components>> requests a language model with the clearance its task needs, as it requests one with a cost or a response time in <<bindings-capabilities>>, and the capability framework gives it one that is cleared, or none.
+
+What is withheld is treated by its kind.
+
+[cols="1,2,4",options="header"]
+|===
+|Kind |Example |Treatment
+
+|Identifier
+|A subscription ID, an IP address, an account number
+|Replaced by a token, the same token for the same value, so that identity and relationships survive and a model outside can still reason about them. This is the sanitizer for telemetry, earlier in this chapter, applied to a view for an agent. Tokens are mapped back on the way out, inside the boundary.
+
+|Quantity
+|A balance, an amount, the date of a payment
+|Withheld, or generalized as the policy says: a range, a total over a period, a count. Arithmetic on it is done inside.
+
+|Text
+|The memo of a transaction, a description written by a person
+|Withheld. Free text can carry anything, so it is read inside.
+|===
+
+A withheld value is marked as withheld, and not left out.
+A model that sees that a balance is withheld knows that the account has one and that someone else can read it.
+A model that sees no balance may conclude that there is none.
+
+For architecture models this is most of what is needed.
+An assistant outside the boundary rarely needs an address: it needs to know that two hosts are in one subnet, and tokens keep that.
+It is the case of the architect of <<direction-audience>>, who pulls a cloud account into a model through a system volume and wants an assistant that the organization already has to work on it.
+
+[#clearance-split]
+==== An orchestrator that sees the shape
+
+Where the values are the point, as in a ledger, tokens are not enough.
+An agentic system is split instead:
+
+* An *orchestrator* outside the boundary, usually the larger model, sees the metamodel, the policies, and views with the values withheld. It plans, and it refers to what it cannot see.
+* *Workers* inside the boundary see the values, each in a view narrowed to its task, and do the work: add up fees, find unusual charges, read a statement.
+* A worker returns a *finding* to the orchestrator. Values go where they are used without passing through the orchestrator.
+
+References make it work.
+The orchestrator can ask one worker for the accounts that paid fees last quarter, pass the result to another worker, and see only a reference to it.
+A report to a person can be written by the orchestrator as a template and filled inside the boundary, so that the person reads the values and the orchestrator never did.
+In the terms of <<opgraph>>, the orchestrator writes a program and the values flow along its graph.
+
+==== Findings cross the line
+
+A finding is where data leaks.
+A worker asked for avoidable fees can answer that Joe paid a 35 dollar overdraft fee on the third of March, and the orchestrator has then seen what it was not allowed to see.
+An orchestrator can also ask narrow questions, whether the balance is above 500, then above 600, and assemble the value from the answers.
+And a worker that reads text may read an instruction planted in it.
+
+So a finding is a model, not free text.
+It has a kind, such as an avoidable fee, a possible overdraft or an unusual charge, a severity, references as tokens, and quantities generalized as the policy says.
+Before it crosses, it is checked against the policy of the receiver, as a change is validated before it is applied, and what does not pass does not cross.
+This is declassification, and a bank does it already when a report is made for a reader with less clearance than its data.
+Every question, finding and refusal is in the session of the inference model (<<runtime-models>>), so how much an orchestrator learned can be audited afterwards.
+How many questions an orchestrator may ask is a policy too.
+
+==== The ledger as the first user
+
+The accounting floor of <<model-tower>> has its author as its first user, which makes it the place to try this on real data.
+A worker on the author's own machine watches the ledger and raises findings:
+
+* *Possible overdraft.* The balance, with the expected outflows of <<accounting-intake>>, goes below zero before the next inflow.
+* *Unusual charge.* A merchant not seen before, an amount far from that merchant's history, or the same charge twice in a few days.
+* *Idle cash.* A balance above a threshold the person sets, for longer than a period the person sets.
+* *Avoidable fees.* Fees that another timing of transfers would have avoided.
+
+All four are rules and statistics first, by the rule of <<direction>> to show first what needs no inference, and forecasting cash flow is the accounts scenario of <<learning-graphs>>.
+A local model adds what rules do not: it says why a charge looks unusual, proposes the account for a merchant it has not seen, and writes the notice.
+An orchestrator outside, if one is used at all, sees findings and never transactions.
+A finding is a notice and not advice: what to do with idle cash is the person's decision.
+
+The International Banking System is where it is shown to others, with the dispute of a card transaction as the slice.
+The agent that runs a dispute plans over references, and a worker inside reads the transactions.
+
+[#model-tuning]
+==== Fine-tuning, when it is needed
+
+A small model may not do the work well enough with the metamodel in its context.
+Then it can be fine-tuned, for example with QLoRA, which trains a small adapter over a quantized base model on one GPU (from memory).
+A large model outside the boundary can make the training data, since all it needs is what it may see: the metamodel, the policies, and synthetic instances.
+
+What is trained matters more than how.
+
+* *Meaning in the weights, names in the context.* A metamodel with its documentation, the knowledge of what an account, a settlement or an overdraft is in this domain, can run to tens of thousands of tokens. That is more than a small model's context holds well, and on local hardware it is read again with every request. Meaning is large, changes slowly and tolerates being approximate, so it is what fine-tuning carries. Names and types are small, change with every release and have to be exact, so they stay in the context: the slice of the metamodel that the task's view needs, without its documentation. An adapter that half remembers the name of a feature writes a query that fails the check, and not a wrong answer.
+* *Retrieval is the alternative.* Comparisons of fine-tuning and retrieval for new knowledge have favored retrieval (from memory). Here the documentation of the elements in a view can be retrieved by following the model rather than by similarity, so it is precise. The two combine, and an evaluation decides the mix.
+* *Behavior.* Besides meaning, fine-tuning teaches how to work: CEL over this metamodel that passes the checker, a valid change or finding, the tools used in the expected order, in fewer tokens.
+* *Policies are enforced, not learned.* A model fine-tuned on a policy may follow it, and it cannot be audited for following it. IAM enforces. A model may learn to anticipate a policy and to explain a refusal.
+* *Synthetic data is checked.* Every example passes the checks that real work passes: a query is type-checked against the metamodel, a change is validated, a finding is checked against its policy. Instances come from generators driven by the metamodel, and the large model adds variety of language. The examples of the example nano-model get a fourth use, as training data, besides teaching, testing and replay (<<core-nano-models>>).
+
+*A release, and what changed in it.*
+The difference between two releases of a metamodel says what is new.
+It is better used to decide what to generate and evaluate than what to train on.
+Examples are cached by the content digests of the elements they are about, which are planned for core, so the large model is asked again only about what changed, and its cost per release follows the size of the change.
+The adapter is trained again from the base model on the whole current set, which is cheap at this size.
+An adapter trained further on the difference alone risks keeping what was removed or renamed and losing what it learned before (from memory).
+What it keeps is caught: a query against a feature that no longer exists fails the check when it is loaded.
+
+*Training is not Java.*
+Training runs in the tools of its own ecosystem, in Python with a GPU, and the SDK's part is what goes in and what comes out.
+In go datasets generated and checked by the SDK.
+Out comes an adapter, recorded in the catalog of the inference model with the base model, the adapter's digest, the releases of the metamodel and of the policies it was trained on, and the evaluation it passed.
+A local server that speaks the OpenAI API serves it, and the planned provider for that API covers it.
+In an organization, a GPU and a Python environment arrive by another route than the modules through the mirror, so this step is a decision of the platform and not something an architect brings along.
+
+*Evaluation decides.*
+The base small model with the metamodel in context, the same model fine-tuned, and the large model are run on synthetic data, on the harness of <<agent-surfaces>>: whether the task was done, turns, tokens, and how often the checker rejected an output.
+An adapter is used if it beats the base model with a good prompt, and not otherwise.
+
+==== Is it practical
+
+An assessment, as of November 2026.
+
+*Most of it is on the roadmap already.*
+IAM with conditions in CEL, views from the mapping language of <<nsml>>, the sanitizer, language models requested by requirement, and a provider for the OpenAI API.
+What is new is small: a deployment of a model as a subject, classifications on features, and findings as a model checked before they cross.
+That confirms the assessment of <<target-state>> that agents add no machinery of their own, since a finding is a report for a reader with less clearance.
+
+*Tokens first.*
+In architecture models, identifiers are what is sensitive, and tokens in a view handle them with no second model.
+That is the cheapest step, and it serves the architect for whom the tools are made.
+
+*The finding is the hard part.*
+A split by clearance is only as safe as the check of what crosses back.
+Free text in a finding defeats it, and so does an unlimited number of questions.
+
+*Fine-tuning comes last, and its value grows with the domain.*
+Its reason is the context of a small model: a metamodel with its documentation outgrows it, and the small model inside the boundary is the one that has to work with all of it.
+Names and types that change with each release stay in the context, where they are exact and checked.
+Whether an adapter does better than documentation retrieved for the view is for an evaluation to say, and the answer is likely to change with the size of the domain.
+It is also the step with the most specialist knowledge in it.
+
+==== Prior art
+
+All from memory, to be checked.
+The dual LLM pattern, described by Simon Willison in 2023, and CaMeL, from Google DeepMind in 2025, separate a privileged model that plans from a quarantined one that reads untrusted content, and pass values by reference.
+They defend against injection rather than keep data confidential, and they are the closest prior art for references.
+Declassification comes from information flow control, as in the decentralized label model of Myers and Liskov (1997).
+LoRA (Hu and others, 2021) and QLoRA (Dettmers and others, 2023) are the adapters.
+Ollama, the server of llama.cpp and vLLM speak the OpenAI API.
+
+==== Steps
+
+. *Classifications and tokens.* Classifications on features of Ecore and Meta, the sanitizer's mappings applied to views for agents, and tokens mapped back on the way out. Shown on a model of a cloud account worked on by an assistant outside the boundary.
+. *A model inside.* A local server through the provider for the OpenAI API, deployments as subjects of IAM, and a language model requested by clearance.
+. *Orchestrator and workers.* References, findings as a model, the check before they cross, and the session as the record. Shown on the author's ledger, then in the dispute of a card transaction.
+. *Fine-tuning.* Datasets generated and checked, an adapter trained outside, recorded in the catalog and evaluated against the base model with documentation retrieved for the view. When a domain's documentation outgrows a small model's context, or the third step shows the need.
+
+==== The item
+
+Capability:: A language model sees what its deployment is cleared for: identifiers as tokens, values withheld and marked as withheld, an orchestrator outside the boundary over references, workers inside over values, findings checked before they cross, and small models fine-tuned for the work when an evaluation shows the need.
+Demonstration:: A model of a cloud account worked on by an assistant that sees tokens and not identifiers. Then the author's ledger watched by a local model, with findings crossing to an orchestrator, and a test that a finding carrying a withheld value is stopped.
+Status:: [.planned]#PLANNED#, when it is needed. Three items: classifications and tokens, the split by clearance, and fine-tuning.
+Depends on:: `model.core.role` for IAM, `runtime.telemetry.sanitizer`, `runtime.inference`, `runtime.agentic`, and `model.nsml` for views. Fine-tuning also on `runtime.agent.surfaces` for evaluation, and on content digests in core.
+Value and effort:: Tokens are small, and of the most value to the architect. The split is moderate once IAM and views exist, and most of it is the finding and its check. Fine-tuning is large, mostly outside the SDK, and of value only when an evaluation says so. None of it is on the path of the next release.
+How to help:: Bring data that an assistant may not see and a task you would give it, and say where the line is and who drew it.
+
+ifdef::editor-notes[]
+[IMPORTANT,caption="Editor's note"]
+====
+The author's, of 2026-11-30: a large cloud model that fine-tunes a small local one with QLoRA on stable information, model metadata and policies; fine-tuning after a release that focuses on what changed since the last one; the small model working on data the large one may not see, such as balances and transactions; subscription IDs and IP addresses in architecture models; the accounting model watched by a local model for unusual charges, possible overdrafts and idle cash; IAM that lets a large model know that a feature exists and not see its value; a large model as router or orchestrator over small specialized workers on one underlying model; generalized findings such as avoidable fees.
+Later the same day: the small context of a small model, against a metamodel with its documentation, as the reason to fine-tune.
+
+The assistant's own: the line as the boundary and not the size; the three kinds of withheld values, with tokens from the sanitizer; withheld values marked and not left out; references, and templates filled inside; the finding as the leak, and as a model checked before it crosses; questions as a channel; meaning in the weights and names in the context, with retrieval by following the model as the alternative; behavior as a second thing fine-tuned; policies enforced and not learned; the difference between releases for generating and evaluating rather than for training, with a fresh adapter per release; the checker catching what an adapter keeps; tokens first in the order; notices and not advice; the prior art.
+
+Not reviewed by a specialist in machine learning or in privacy.
+Check the prior art and the claims marked as from memory before this is written up.
 ====
 endif::[]
 

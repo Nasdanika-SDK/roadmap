@@ -293,6 +293,7 @@ It reads a PDF or a message that no mapping knows.
 And when a balance does not hold, it looks at the entries in the failing interval for a duplicate, a missing entry or a leg posted to the wrong account, and says which it suspects.
 Each answer is a proposal, an entry in a state, that a person accepts or rejects.
 In the terms of <<agentic-components>>, the agent requests a language model and can be given none, in which case the ledger works as before, with more for the person to do.
+A ledger is data that a person may not want a model outside their own machine to see, so the model it is given would usually be a local one. A ledger watched for overdrafts and unusual charges is in <<model-clearance>>.
 
 ==== More than a convenience
 
