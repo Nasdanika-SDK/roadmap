@@ -49,7 +49,7 @@ Micro-model:: A small model in a module of its own.
 
 Nano-model:: A small aspect in one Xcore file, in a package of the core module.
 
-NBOK:: The Nasdanika Body of Knowledge: the books, stories and example code about Nasdanika. This book is part of it.
+NBOK:: The Nasdanika Body of Knowledge: the books, field notes, stories and example code about Nasdanika, and tutorials after the next release. This book is part of it. <<nbok-model>>.
 
 North Star:: Agentic work on bounded, typed models, with state in Git and the safety of a transaction.
 

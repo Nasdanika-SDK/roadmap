@@ -14,6 +14,34 @@ They are here so that the first cut of the book has its history, and only what i
 |===
 |Date |Decision |Chapters
 
+|2026-11-30
+|Revises the entry below on messages: a format belongs to each view a message carries, not to the message. A message has parts, as a MIME message does, and a part is this view in this format, the view contained or referenced. A book is a viewpoint and its edition of a release a view: the edition 2026.11.0 of the SDK Runtime book goes out on Leanpub in PDF and EPUB and on its site in HTML as well. A kind of work is a kind of viewpoint. A concept's status is computed from the capability floor, as proposed.
+|<<core-nano-models>>, <<nbok-model>>
+
+|2026-11-30
+|A message is not a view. It carries views, contained when made for it and referenced when shared, over a channel in a format, and it has deliveries: to stakeholders, at a time. One view can go out in many messages, and one message to many stakeholders, at once or at different times, and to the same stakeholder more than once. The Nasdanika Enterprise model before the SDK had `Message` extend `View`, and that is not carried over. The enterprise sketch gets `AbstractView`, `ViewReference` and `Delivery`.
+|<<core-nano-models>>
+
+|2026-11-30
+|Revises the entry below, of the same day: the body of knowledge is not a model of its own but part of the enterprise model, and later of the capability model. A kind of work is a viewpoint, a work is a view, a publication is a message, and where a concept is explained is the representation elements that represent it. A concept's status is computed from the providers and evidence of the capability floor once it is on the SDK, and until then a concept has the id of an item of this book.
+|<<nbok-model>>
+
+|2026-11-30
+|After the next release, stories and tutorials are part of the body of knowledge. nasdanika.com is the original of each new one, and copies go to LinkedIn, dev.to and Medium. The body of knowledge becomes a model: concepts with a status, available, sketch or planned, the works that explain them, from Zephyr and lens books to stories and tutorials, and the stakeholders, concerns, channels and formats of the enterprise nano-model, with an assistant and a search engine among the stakeholders. The model is a demonstration of the structured approach on the project's own documentation.
+|<<designed-and-waiting>>, <<nbok-model>>
+
+|2026-11-30
+|A formal model makes elicitation more efficient with traceability: a concern cites the policy document and its revision, or the meeting, the speaker and the date. Statements that disagree are kept side by side with their sources until a decision says which holds. The runtime's markers cover documents and revisions. A reference from a source to the person who said it is missing.
+|<<direction>>, <<target-state>>
+
+|2026-11-30
+|A glossary, a documented schema and cross-references in a repository of documents are less formal than a model: they need mental stitching, and no deterministic query runs over them, such as how many stakeholders rely on a representation.
+|<<direction>>
+
+|2026-11-30
+|What a model gives the architect beyond a repository of documents is a published language, as Evans named it: element types that are formal and documented, with each element related to its type, so that people and agents read what a stakeholder is from the same class.
+|<<direction>>
+
 |2026-11-29
 |The coordinate of an execution is in its scope, and a scope within it derives its occupancy from the scope around it, as a block of Python's `with` runs in the context the block around it set up. So one program runs in several scopes that differ in a dimension or two, to compare alternatives, play scenarios and explore a space of designs. The assessment: a scenario is a child waypoint and scenarios are siblings, compared as branches are, with nothing merged; Java's scoped values do this for a thread, and here it survives the JVM; a child overrides or narrows dimensions, and a region is a sweep; a scope with two parents that disagree is an error to start with; a scenario must not act, so its writes are recorded and not applied and its effects simulated or refused, and it ends with a plan that is compared; draws are seeded and budgets set per scenario; and the results are a frame, for charts, what-if decisions and simulation on drawings.
 |<<opgraph>>

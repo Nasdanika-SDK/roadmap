@@ -63,7 +63,14 @@ Target:: An effort starts by writing down its stakeholders, what concerns each o
 Why it matters:: Everything made afterwards is a view for somebody. Without the list, documents are written for nobody in particular and in whatever format the author had open. With it, what to generate, for whom, in what format and over what channel is computed and not remembered. An agent is a stakeholder too, with formats and channels of its own.
 Today:: A stakeholder map on a slide, a board from a kickoff workshop, a page in a wiki. Made once, at the start, and not maintained. The vocabulary exists and is good: ISO/IEC/IEEE 42010, the stakeholder map of TOGAF's architecture vision, the stakeholder section of an arc42 document.
 Have:: [.sketch]#SKETCH# The enterprise nano-model in <<core-nano-models>>, with a test that computes what can be sent to whom.
-Missing:: [.planned]#PLANNED# The shared catalogs as resources. Views by class, so that a request for a viewpoint in a format over a channel builds the view: <<next-transition>> is the first step toward that.
+Missing:: [.planned]#PLANNED# The shared catalogs as resources. Views by class, so that a request for a viewpoint in a format over a channel builds the view: <<next-transition>> is the first step toward that. Sources for what is elicited, below.
+
+A stakeholder's concerns are elicited, and what is elicited needs its source.
+A concern may come from a policy document, at a URL and a revision, and from meeting notes, with who said it and when.
+Different people say different things, and so does one person at different times, so two statements may disagree and both are kept, each with its source, until a decision says which holds.
+The runtime's core model has markers: a location, a position, a date, a comment, a digest of the source and the feature that was taken from it, and for Git the commit.
+They say where an element came from, feature by feature, which covers a document and its revision.
+What is missing is who said it: a reference from a source to a stakeholder or a person, so that a statement from a meeting cites its speaker as a document cites its revision.
 
 A list of who is shown what, in which format and over which channel is one step from being what routes information and not only what describes its routes: a model changes, and those whose view changed get the new one, at a pace that fits their role.
 <<reactive-enterprise>> spells that out.

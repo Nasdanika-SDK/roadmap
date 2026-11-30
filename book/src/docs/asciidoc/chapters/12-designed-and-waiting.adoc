@@ -160,6 +160,9 @@ These are the increments that lead to agentic work on typed models, and they wil
 
 |[.planned]#PLANNED# Courses
 |Courses tied to the books and to a release, with quizzes, exercises that are code, and a certificate of completion. The first is a track on diagrams. <<courses>>.
+
+|[.planned]#PLANNED# The body of knowledge as a model
+|After the next release, stories and tutorials join the books as parts of the body of knowledge, with nasdanika.com as the original of each and copies elsewhere. The body of knowledge becomes an enterprise model, which says which concepts there are, how far each has come, where each is explained, and for whom over which channel. <<nbok-model>>.
 |===
 
 [#courses]
@@ -248,6 +251,155 @@ Status:: [.planned]#PLANNED#, when courses are asked for. Thinking in Diagrams f
 Depends on:: The released Draw.io, Draw.io model, diagram model and ELK books for the first two courses; executable diagrams on the SDK for the third.
 Value and effort:: The first course needs no code, follows chapters that are written and do not change with the API, and reaches anyone who draws diagrams: the most value for the least effort, and a measure of whether courses are wanted at all before more are made. The second course costs its exercise modules, and their upkeep every release.
 How to help:: Take the first course and say where it lost you; write an exercise.
+
+[#nbok-model]
+=== The body of knowledge as a model
+
+[.planned]#PLANNED#, after the next release.
+
+The Nasdanika Body of Knowledge is the books, the field notes, the stories and the code that goes with them.
+The books are of several kinds: the SDK book, a Zephyr Book for a module or a small group of modules, lens books such as https://github.com/Nasdanika-SDK/enterprise-ai-in-java[Enterprise AI in Java], which look at the SDK from one reader's point of view, and this roadmap.
+Stories are written in two places: in Markdown on https://nasdanika.com/stories/index.html[nasdanika.com], and as modules of the https://github.com/Nasdanika-SDK/stories[stories] repository, whose listings are tested.
+Older stories are on Medium and LinkedIn, and the list on nasdanika.com links to them.
+
+Nothing says which concept is explained where.
+A reader who wants everything about bindings searches.
+An author does not know which released capability has no tutorial, or which story still calls planned something that has since been released.
+
+==== Stories and tutorials join it
+
+After the next release, stories and tutorials are part of the body of knowledge, as the books are.
+A tutorial is something a reader follows step by step, with code that a build compiles and runs, as the listings of field notes and stories are.
+A field note is about a technology under Nasdanika, and a tutorial is about Nasdanika.
+
+nasdanika.com is the original of every new story and tutorial.
+A copy goes elsewhere, and where the platform allows, it names the original, so that search engines credit one page and the copies do not compete with it.
+
+[cols="1,2,2",options="header"]
+|===
+|Channel |Who reads there |What goes there
+
+|nasdanika.com
+|Everyone, search engines and assistants among them
+|Everything. The original.
+
+|A feed
+|Readers who subscribe, and platforms that import
+|Every new story and tutorial. One channel that accepts two formats, Atom and RSS.
+
+|LinkedIn
+|Architects and the people who hire them, the readers of <<direction-audience>>
+|A short post for every piece: what it is about, one picture and a link. Not the full text, since a LinkedIn article cannot name its original.
+
+|dev.to
+|Developers
+|Pieces with code, with a link to the original. A piece written in AsciiDoc goes in a shorter Markdown version: the claim, the main listings and the result, and the tested whole stays on the site.
+
+|Medium
+|The readers of the Nasdanika publication there
+|Narrative pieces, imported from the original.
+|===
+
+Two things are needed first, and neither has to do with the runtime.
+The pages of nasdanika.com do not say that they are the original, and the site has no feed.
+Each is a small change to how the site is generated.
+
+==== An enterprise model, not a model of its own
+
+The body of knowledge needs no model of its own.
+It is an enterprise model (<<core-nano-models>>): Nasdanika's stakeholders, what concerns them, and the views that address it, delivered over channels.
+What is explained comes later from the capability floor of <<model-tower>>, once it is on the SDK.
+
+[cols="1,3",options="header"]
+|===
+|In the body of knowledge |In the enterprise model
+
+|A book, or the stories as a series
+|A viewpoint. Its documentation says what the book is and how to read it, and it frames the concerns the book addresses. A lens book's viewpoint frames the concerns of one stakeholder.
+
+|A kind of work: a Zephyr Book, a lens book, a story, a tutorial, a field note
+|A kind of viewpoint, so that what holds for every Zephyr Book is said once.
+
+|An edition of a book for a release, a story, a tutorial
+|A view made from the viewpoint. A chapter or a section is a representation, and the document nano-model already makes a document a view and a section a representation.
+
+|Where a concept is explained
+|The representation elements that represent it. How deeply follows from which element does: a sentence of a section, or a whole chapter.
+
+|A publication
+|A message over a channel, whose parts are the work in each format, delivered at a date and again when it is updated. The edition 2026.11.0 of the SDK Runtime book is one view: on Leanpub a message with parts in PDF and EPUB, and on its site one with HTML as well. A copy of a story on another site is another message that refers to the same view and names the first message as its original (<<enterprise-messages>>).
+
+|A reader
+|A stakeholder: the consulting architect, a Java developer, a contributor, an AI assistant, a search engine.
+
+|A concept
+|A semantic element. Later a capability of the capability floor, whose providers and evidence say how far it has come: available, with a released provider and tests as evidence; sketch, with a provider in this repository; planned, with none. Until then a concept is an element with an id and a status, and its id is the id of an item of <<items>>, so that the move to capabilities is a mapping.
+|===
+
+That a work is a view and a publication a message is what made the enterprise nano-model separate messages from views.
+A story is one view, and its page on nasdanika.com, its copy on dev.to and its post on LinkedIn are three messages.
+
+An assistant and a search engine are stakeholders on purpose.
+Each has concerns and formats it takes, as people do.
+An assistant reads Markdown and the model itself more reliably than a styled page.
+A search engine needs one original per text, a site map and a feed.
+<<target-preliminary>> already says that an agent is a stakeholder.
+
+What the model answers is a query, and over a set of pages it would be an estimate:
+
+* where a concept is explained, by kind of work and by channel;
+* which available concepts have no tutorial, and which concerns of a stakeholder nothing addresses;
+* which works call a concept planned that is now available, or the reverse, so that the books of a release and the stories written before it are checked together, from the difference since the last release tag;
+* where a new piece should go and in which format: the formats that its readers take and the channel accepts, which the enterprise nano-model's test already computes.
+
+The list of stories on nasdanika.com, the feed and a map of concepts are then views of the model, and not pages kept by hand.
+
+==== Why it is a demonstration
+
+It is the structured approach this book argues for, applied to the project's own documentation: stakeholders and their concerns first, then the views that address them, each traced to what it explains.
+Everything in it is public, the data is small, and a reader can check it against the books and the site.
+It is also the first use of the enterprise nano-model outside a test, and the catalogs of channels and formats that <<target-preliminary>> lists as missing get their first content here.
+And it shows that a domain can be described with models that exist, a body of knowledge as an enterprise, without a new model for it.
+
+==== The order
+
+. *The original and the feed.* New stories and tutorials are published on nasdanika.com first, its pages name themselves as the original, the site has a feed, and each piece gets a LinkedIn post. No model is needed.
+. *Who it is for:* stakeholders, concerns, channels and formats, and the kinds of work as viewpoints.
+. *Works and publications:* each story, tutorial and book as a view, and each place it is published as a message with its deliveries. The list of stories on nasdanika.com becomes a view of these messages.
+. *Concepts, with status and where explained:* the items of this book first, then the sections of the books and the stories that represent them.
+. *Views:* the feed, the map of concepts and the report of gaps, generated from the model.
+. *Copies:* dev.to has an interface for posting, which a command can use. The other copies are made by hand.
+. *Capabilities:* concepts become capabilities when the capability floor is on the SDK, and their status is computed from providers and evidence instead of being written down.
+
+Open: where the data lives, in the repository of nasdanika.com or in one of its own; whether the stakeholders and viewpoints are drawn in Draw.io and mapped to the model or written as text; and whether the stories on nasdanika.com and the stories repository become one.
+
+==== The item
+
+Capability:: Stories and tutorials are part of the body of knowledge, with nasdanika.com as the original and copies elsewhere. The body of knowledge is an enterprise model: kinds of work are viewpoints, works are views, publications are messages, readers are stakeholders, and concepts are semantic elements, later capabilities. It answers where a concept is explained, what is missing, and what went stale.
+Demonstration:: The list of stories, the feed, a map of concepts and a report of gaps on nasdanika.com, generated from the model.
+Status:: [.planned]#PLANNED#, after the next release.
+Depends on:: Nothing for the first step. Then `model.core.enterprise` and `model.core.document`, views from `runtime.ui.views` and `runtime.widget` for what is generated, and `model.tower` for capabilities.
+Value and effort:: The first step is small and gives every new piece one original and a wider reach. No model has to be written, and the data grows a piece at a time. Its value is that it answers questions a set of pages cannot, and that it shows the approach on something every reader can check.
+How to help:: Say where you looked for a concept and did not find it; say which channel you read.
+
+ifdef::editor-notes[]
+[IMPORTANT,caption="Editor's note"]
+====
+The author's, of 2026-11-30: stories and tutorials as part of the body of knowledge after the next release; a model of it, with a concept, its status (available, planned, sketch) and where it is explained, in books including Zephyr and lens books, stories and tutorials; an enterprise model with channels (nasdanika.com, Atom and RSS feeds, Medium, LinkedIn, dev.to), formats and views, stakeholders including AI and search engines, and concerns; and the model as a demonstration of a structured approach.
+
+The assistant's own, of the same day: nasdanika.com as the original and the other platforms as copies; which platform gets what; a feed as one channel with Atom and RSS as its formats; the items appendix as the first catalog of concepts; the queries; and the order.
+
+The author's, later the same day: the body of knowledge as part of the Nasdanika enterprise model, and later of the capability model, and not a model of its own; a work as a kind of view and a publication as a kind of message over a channel; and a message that contains or references a view and does not extend it, since one e-mail may deliver a view to several stakeholders, at the same time or at different times, and to one stakeholder several times.
+The assistant's, after that: where a concept is explained as the representation elements that represent it, a concept's status computed from the providers and evidence of the capability floor (agreed by the author), and item ids as the ids of concepts until then.
+
+The author's, later still: a format per carried view, as MIME parts are, with a message that contains "this view in this format"; and a book as a viewpoint whose edition of a release is a view, delivered on Leanpub in PDF and EPUB and on its site also in HTML.
+The assistant's: the kind of a work as a kind of viewpoint.
+
+Read for this section: the generated story pages of nasdanika.com, which have no canonical link, and the site, which has no feed.
+Named from memory and not checked: that dev.to takes a canonical URL in a post's front matter, imports from a feed and has an interface for posting; that Medium's import of a story sets its canonical link; and that a LinkedIn article cannot name its original.
+Check them before the first step is done.
+====
+endif::[]
 
 [#lineage-providers]
 === Lineage providers

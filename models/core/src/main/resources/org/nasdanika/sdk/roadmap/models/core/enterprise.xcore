@@ -23,8 +23,13 @@
  *   - Asking for a view. A request names a viewpoint, a format and a channel, and the polymorphic
  *     UI builds the view. A rendered view can then link to its viewpoint as help.
  *
- * Open: whether Message is worth a class apart from View, whether a viewpoint refers to channels,
- * and better names for the representation classes.
+ * A message is not a view. It has parts, as a MIME message does, and each part is a view in a
+ * format, the view contained or referenced. A message is delivered to stakeholders at times: one
+ * view can go out in many messages, and one message to many stakeholders, at once or at different
+ * times, and to the same stakeholder more than once. The Nasdanika Enterprise model before the SDK
+ * had Message extend View, and that is not carried over.
+ *
+ * Open: whether a viewpoint refers to channels, and better names for the representation classes.
  */
 package org.nasdanika.sdk.roadmap.models.core.enterprise
 
@@ -106,10 +111,17 @@ class Representation extends RepresentationElement {
 }
 
 /**
+ * What a part of a message holds: a view, or a reference to a view held elsewhere.
+ */
+abstract class AbstractView extends ModelElement {
+
+}
+
+/**
  * What was built from a viewpoint for some elements: "the statement for November 2026". A view is
  * a model, so it can be saved, compared, traced and delivered again.
  */
-class View extends NamedElement {
+class View extends NamedElement, AbstractView {
 
 	refers Viewpoint viewpoint
 
@@ -118,17 +130,58 @@ class View extends NamedElement {
 }
 
 /**
- * A view delivered: to whom, over what channel, in what format.
+ * A view held elsewhere: the same view in several parts and several messages.
  */
-class Message extends ModelElement {
+class ViewReference extends AbstractView {
 
-	refers View view
+	refers View target
 
-	refers Stakeholder[] recipients
+}
+
+/**
+ * Views sent over a channel: an e-mail, a page on a site, a book on a store, a post. The channel
+ * should accept the format of every part.
+ */
+class Message extends NamedElement {
+
+	contains Part[] parts opposite message
 
 	refers Channel channel
 
+	/** The message this one copies: the page that a copy on another site names as its original. */
+	refers Message original
+
+	contains Delivery[] deliveries opposite message
+
+}
+
+/**
+ * This view in this format, as a part of a MIME message: the body of an e-mail in HTML and its
+ * attachment in PDF, or a book in PDF and in EPUB. A view made only for the part is contained in
+ * it, and a view that other parts or messages carry too is referenced.
+ */
+class Part extends ModelElement {
+
+	container Message message opposite parts
+
+	contains resolving AbstractView view
+
 	refers Format format
+
+}
+
+/**
+ * A message delivered to stakeholders at a time. An e-mail sent to three people at once is one
+ * delivery; sent again a week later, it is another. A page published on a site is delivered to the
+ * stakeholders it is for when it is published, and again when it is updated.
+ */
+class Delivery extends ModelElement {
+
+	container Message message opposite deliveries
+
+	refers Stakeholder[] recipients
+
+	Date at
 
 }
 

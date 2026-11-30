@@ -112,6 +112,16 @@ An item has an id that does not change when its title does, so that another plan
 |`course.diagrams.executable` |Executable Diagrams |[.planned]#PLANNED# |<<courses>> |`course.diagrams.java`, `model.opgraph`
 |===
 
+=== Body of knowledge
+
+[cols="2,3,1,2,3",options="header"]
+|===
+|Id |Item |Status |Where |Depends on
+
+|`nbok.writings` |Stories and tutorials in the body of knowledge, after the next release: nasdanika.com as the original, a feed, and copies on LinkedIn, dev.to and Medium |[.planned]#PLANNED# |<<nbok-model>> |Nothing
+|`nbok.model` |The body of knowledge as an enterprise model: kinds of work as viewpoints, works as views, publications as messages, readers as stakeholders, concepts with status, later capabilities |[.planned]#PLANNED# |<<nbok-model>> |`nbok.writings`, `model.core.enterprise`, `model.core.document`, `runtime.ui.views`, later `model.tower`
+|===
+
 The models in `models/runtime`, `models/tower` and `models/technology` are marked [.planned]#PLANNED# although each has an Xcore file there.
 The files are the pre-SDK models, kept to be read.
 An item becomes a [.sketch]#SKETCH# when it is rewritten on the SDK and builds here.

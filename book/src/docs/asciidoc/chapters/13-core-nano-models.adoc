@@ -182,10 +182,43 @@ It also explains why the runtime has several formats for one picture.
 SVG is for people reading a page or a book, Draw.io for people who edit, and Markdown or the model itself for agents.
 Each is a row of a stakeholder, a channel and a format.
 
+[#enterprise-messages]
+==== Messages
+
+A message is not a view.
+It goes over a channel and has parts, as a MIME message does, and each part is this view in this format: the body of an e-mail in HTML and its attachment in PDF.
+A part contains its view when the view was made for it, and refers to it when other parts or messages carry the same view, as a block of a document refers to a frame held elsewhere (<<document-frames>>).
+
+A book shows why.
+Its edition of a release is one view, and it goes out in several formats over several channels.
+
+[source,java]
+----
+include::{nano-test}/NanoModelTests.java[tag=message-parts,indent=0]
+----
+<1> The book is a viewpoint, and its edition of a release is a view made from it.
+<2> The web site is a message with three parts: the edition in HTML, PDF and EPUB.
+<3> One part contains the edition, and the others refer to it.
+<4> Leanpub is another message, with the same edition in PDF and EPUB.
+<5> The channel accepts the format of each part.
+
+A message is delivered to stakeholders at times.
+One message can be delivered to many stakeholders, at once or at different times, and to the same stakeholder more than once: an e-mail sent to three people, then sent again a week later; a page published, then updated.
+
+[source,java]
+----
+include::{nano-test}/NanoModelTests.java[tag=message-deliveries,indent=0]
+----
+<1> Two deliveries of one message: published, then updated.
+<2> A copy on another site is a message of its own, which carries the same view and names its original.
+
+The Nasdanika Enterprise model before the SDK had `Message` extend `View`, so that a message was a view, delivered once.
+That is not carried over.
+
 ifdef::editor-notes[]
 [IMPORTANT,caption="Editor's note"]
 ====
-Open in the sketch: whether `Message` is worth a class apart from `View`; whether a viewpoint should refer to channels; and the names `Representation` and `RepresentationElement`, for which "widget" has been suggested.
+Open in the sketch: whether a viewpoint should refer to channels; and the names `Representation` and `RepresentationElement`, for which "widget" has been suggested.
 The split of representation and representation element may also be finer than anything needs.
 ====
 endif::[]
@@ -203,7 +236,7 @@ include::{nano-test}/NanoModelTests.java[tag=document,indent=0]
 <1> A document, made from a viewpoint, which a view always is.
 <2> A section, with a title, in which sections and blocks nest.
 <3> Text stays in the format it was written in. The model owns structure, and the formats own text.
-<4> Delivering a document is a message: to whom, over what, in what format.
+<4> Delivering a document is a message, and the document in PDF is a part of it. The part contains the document, since it was made for this message alone.
 
 The model is a pivot.
 Markdown is read into it, and AsciiDoc, Markdown and HTML are written from it, so a new format costs one reader and one writer.

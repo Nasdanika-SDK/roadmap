@@ -4,7 +4,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -43,13 +46,18 @@ import org.nasdanika.sdk.roadmap.models.core.document.FrameReference;
 import org.nasdanika.sdk.roadmap.models.core.document.Section;
 import org.nasdanika.sdk.roadmap.models.core.document.Table;
 import org.nasdanika.sdk.roadmap.models.core.document.Text;
+import org.nasdanika.sdk.roadmap.models.core.enterprise.AbstractView;
 import org.nasdanika.sdk.roadmap.models.core.enterprise.Channel;
 import org.nasdanika.sdk.roadmap.models.core.enterprise.Concern;
+import org.nasdanika.sdk.roadmap.models.core.enterprise.Delivery;
 import org.nasdanika.sdk.roadmap.models.core.enterprise.EnterpriseCatalog;
 import org.nasdanika.sdk.roadmap.models.core.enterprise.EnterpriseFactory;
 import org.nasdanika.sdk.roadmap.models.core.enterprise.Format;
 import org.nasdanika.sdk.roadmap.models.core.enterprise.Message;
+import org.nasdanika.sdk.roadmap.models.core.enterprise.Part;
 import org.nasdanika.sdk.roadmap.models.core.enterprise.Stakeholder;
+import org.nasdanika.sdk.roadmap.models.core.enterprise.View;
+import org.nasdanika.sdk.roadmap.models.core.enterprise.ViewReference;
 import org.nasdanika.sdk.roadmap.models.core.enterprise.Viewpoint;
 import org.nasdanika.sdk.roadmap.models.core.example.Example;
 import org.nasdanika.sdk.roadmap.models.core.example.ExampleFactory;
@@ -149,13 +157,100 @@ class NanoModelTests {
 		november.getRepresentations().add(transactions);
 
 		Message message = EnterpriseFactory.eINSTANCE.createMessage(); // <4>
-		message.setView(november);
-		message.setFormat(format("pdf"));
+		message.getParts().add(part(november, format("pdf")));
 
 		assertThat(november.getViewpoint().getName()).isEqualTo("Monthly statement");
 		assertThat(november.getRepresentations().get(0).getElements()).containsExactly(note);
-		assertThat(message.getView()).isSameAs(november);
+		assertThat(viewOf(message.getParts().get(0))).isSameAs(november);
 		// end::document[]
+	}
+
+	@Test
+	void aMessageHasPartsThatAreViewsInFormats() {
+		// tag::message-parts[]
+		Viewpoint runtimeBook = EnterpriseFactory.eINSTANCE.createViewpoint(); // <1>
+		runtimeBook.setName("Nasdanika SDK Runtime");
+		View edition = EnterpriseFactory.eINSTANCE.createView();
+		edition.setName("Nasdanika SDK Runtime 2026.11.0");
+		edition.setViewpoint(runtimeBook);
+
+		Format html = format("html");
+		Format pdf = format("pdf");
+		Format epub = format("epub");
+
+		Message site = EnterpriseFactory.eINSTANCE.createMessage(); // <2>
+		site.setChannel(channel("Web site", html, pdf, epub));
+		site.getParts().add(part(edition, html)); // <3>
+		site.getParts().add(part(reference(edition), pdf));
+		site.getParts().add(part(reference(edition), epub));
+
+		Message leanpub = EnterpriseFactory.eINSTANCE.createMessage(); // <4>
+		leanpub.setChannel(channel("Leanpub", pdf, epub));
+		leanpub.getParts().add(part(reference(edition), pdf));
+		leanpub.getParts().add(part(reference(edition), epub));
+
+		assertThat(edition.eContainer().eContainer()).isSameAs(site);
+		assertThat(leanpub.getParts()).allSatisfy(part -> {
+			assertThat(viewOf(part)).isSameAs(edition);
+			assertThat(leanpub.getChannel().getAccepts()).contains(part.getFormat()); // <5>
+		});
+		// end::message-parts[]
+	}
+
+	@Test
+	void aMessageIsDeliveredAtTimesAndMayCopyAnother() {
+		// tag::message-deliveries[]
+		Stakeholder architect = EnterpriseFactory.eINSTANCE.createStakeholder();
+		architect.setName("Architect");
+		Stakeholder developer = EnterpriseFactory.eINSTANCE.createStakeholder();
+		developer.setName("Developer");
+
+		View story = EnterpriseFactory.eINSTANCE.createView();
+		story.setName("Occupancy");
+
+		Message original = EnterpriseFactory.eINSTANCE.createMessage();
+		original.setChannel(channel("nasdanika.com", format("html")));
+		original.getParts().add(part(story, format("html")));
+		original.getDeliveries().add(delivery("2026-11-30", architect, developer)); // <1>
+		original.getDeliveries().add(delivery("2026-12-15", architect, developer));
+
+		Message copy = EnterpriseFactory.eINSTANCE.createMessage();
+		copy.setChannel(channel("dev.to", format("markdown")));
+		copy.getParts().add(part(reference(story), format("markdown")));
+		copy.setOriginal(original); // <2>
+		copy.getDeliveries().add(delivery("2026-12-02", developer));
+
+		assertThat(original.getDeliveries()).hasSize(2);
+		assertThat(viewOf(copy.getParts().get(0))).isSameAs(story);
+		assertThat(copy.getDeliveries().get(0).getRecipients()).containsExactly(developer);
+		// end::message-deliveries[]
+	}
+
+	/** The view of a part, whether the part contains it or refers to it. */
+	// tag::view-of[]
+	static View viewOf(Part part) {
+		return part.getView() instanceof ViewReference reference ? reference.getTarget() : (View) part.getView();
+	}
+	// end::view-of[]
+
+	private static Part part(AbstractView view, Format format) {
+		Part part = EnterpriseFactory.eINSTANCE.createPart();
+		part.setView(view);
+		part.setFormat(format);
+		return part;
+	}
+
+	private static ViewReference reference(View view) {
+		ViewReference reference = EnterpriseFactory.eINSTANCE.createViewReference();
+		reference.setTarget(view);
+		return reference;
+	}
+
+	private static Delivery delivery(String date, Stakeholder... recipients) {
+		Delivery delivery = EnterpriseFactory.eINSTANCE.createDelivery();
+		delivery.setAt(Date.from(LocalDate.parse(date).atStartOfDay(ZoneOffset.UTC).toInstant()));
+		delivery.getRecipients().addAll(List.of(recipients));
+		return delivery;
 	}
 
 	@Test

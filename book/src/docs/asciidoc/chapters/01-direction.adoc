@@ -68,6 +68,24 @@ Getting a token for a model provider is a challenge, and an easier one than gett
 Where MCP servers are allowed, sampling lets a tool use the model of the client that calls it, with no token of its own.
 Where they are not, or where local servers are prohibited, the fallback is a volume of files that are projections of the model: an assistant the organization already has reads them, and a write to one, or a command of the command line, changes the model (<<designed-and-waiting>>).
 
+*A published language.*
+Scale is not the only difference between a model and a repository of documents.
+In a model, the type of every element is formal and documented, and each element is related to its type.
+If Jim is a stakeholder, an AI architect, then the class `Stakeholder` says what a stakeholder is: someone with concerns, which views address (<<target-preliminary>>).
+The people who read the model and the agents that work on it get that from the same source.
+In a repository of documents the types live in the heads of those who wrote it, or in a convention that every reader infers again.
+A glossary, a documented schema and cross-references help, and they are still less formal: a reader stitches them together in their head, and no deterministic query runs over them as it does over a model.
+How many stakeholders rely on this representation, a chart, a table or a diagram, is a query over a model, and over documents an estimate.
+
+*Elicitation with sources.*
+A formal model also makes elicitation more efficient, because what is elicited is traced.
+The concerns of a risk stakeholder can be taken from a policy document, citing its URL and revision, and from meeting notes, citing who said it and when.
+For a consulting architect this is not a nicety.
+Different people say different things, the same person says different things at different times, and when something turns out wrong, the consultant is the one who takes the blame.
+So every element needs a source that can be shown.
+<<target-preliminary>> has what exists for that and what does not.
+Eric Evans named a documented, shared language of this kind a published language, in _Domain-Driven Design_, more than twenty years ago, and its absence is still one of the ways that efforts fail.
+
 *Why AI architecture in particular.*
 In my experience, architecture is often done the way it has always been done, and on gut feeling.
 With AI that is not enough: an architecture has to be defended against its alternatives, and that is a mandate and not a nicety.
