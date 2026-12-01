@@ -894,6 +894,115 @@ In an organization, a GPU and a Python environment arrive by another route than 
 The base small model with the metamodel in context, the same model fine-tuned, and the large model are run on synthetic data, on the harness of <<agent-surfaces>>: whether the task was done, turns, tokens, and how often the checker rejected an output.
 An adapter is used if it beats the base model with a good prompt, and not otherwise.
 
+[#tuning-capex-opex]
+*Capital or operating cost.*
+Fine-tuning, retrieval and the context are not rivals so much as points on one line.
+Fine-tuning is a capital cost: generation and training, paid once for each release of the metamodel.
+The context and retrieval are an operating cost: tokens, latency and the room they take in a small context, paid on every request.
+Between the two ends is a continuum, an adapter that knows the overview with the details retrieved for the view, or one that knows the details with only the names in the context.
+Each task has its own best point on it.
+A task that runs often over a domain that changes slowly pays back a capital cost, and one that runs seldom, or over a domain that changes with every release, does not.
+Evaluation says what each point does, and the volume of requests and the time between releases say what it costs, so the choice is made on both, task by task.
+
+[#training-sets]
+==== Training sets for models used elsewhere
+
+A fine-tuned model does not have to be used with Nasdanika.
+An organization may run it on its own platform, behind an application the SDK knows nothing about.
+Then what Nasdanika delivers is the training set, as it delivers documents and diagrams to the teams that build (<<direction-audience>>).
+
+The case is an insights dashboard for the customers of the International Banking System, with widgets such as avoidable fees and unusual activity.
+Where the organization's risk function does not allow a model hosted outside to see customer data, even in the organization's own tenancy, the models that see it run on premises, and they are small.
+
+*The domain is captured once.*
+The problem domain is a metamodel with its documentation: customers, accounts, transactions, fees, and what makes a fee avoidable.
+It is ambient knowledge, documented and versioned, and it has three kinds of reader.
+People read it as generated documentation.
+Large models read it in their context.
+Small models cannot hold it, so they get it distilled, as a training set that a large model makes from it.
+Examples of the example nano-model say what a good widget is for a given set of transactions.
+The output of a widget is a model too, a frame of data and a chart of <<core-nano-models>>, so its schema is generated and every output can be validated.
+
+*Three places for intelligence.*
+
+* *Recipes written ahead of time.* A large model that sees only the metamodel writes a recipe as a query over it, people review it, and it runs on customer data with no language model at all. Avoidable fees may well be such a recipe. A recipe that is a query is cheaper, repeatable, and easier to approve than one that is a model.
+* *Small models inside, where judgment is needed.* Naming a merchant, saying why a charge looks unusual, writing the text of a widget. This is what the small model is fine-tuned for.
+* *A large model outside, as the router.* It chooses recipes from a catalog by their descriptions. But the request is data too: a question a customer types can name an amount or a merchant. So the router gets the request after a small model inside has replaced what is sensitive with tokens, or the router is inside as well. A dashboard whose widgets are chosen by rules needs no router.
+
+*The training set holds no customer data.*
+Its instances are synthetic, made by generators from the metamodel and given variety by the large model, and every example passes the checks of <<model-tuning>>.
+That is what lets a large model outside make it, and lets it be kept in Git and reviewed as any other model is.
+An adapter trained on real customer data would be customer data itself, since a model can give back what it was trained on (from memory), so real data is better kept for evaluation, inside.
+The risk of synthetic data is that it is not distributed as real data is, and evaluation on real data inside is what measures that.
+
+[#training-trace]
+*Every entry is traced to the domain.*
+The training set is a model, and each entry refers to the elements of the metamodel it was made from: the classes, features, documentation, policies and examples, each with its role, such as what the entry is about and what was only context.
+The trace is the input the generator gave the large model, and not what the model says it used: the generator picks the elements first and asks for an entry about them, so the trace is a fact and not a claim.
+It is the same rule as elicitation with sources in <<direction-audience>>, turned around: there every element of a model has a source, here every entry has the elements it came from.
+The fine-tuning tools never see the trace, since the export to their format leaves it out.
+It is for the people who review the set, and it does four things for them.
+
+* *Explanation.* Why an entry exists, and whether it says what the domain says, is judged next to the documentation it came from. The checks judge structure, and the reviewer, who knows the domain, judges meaning.
+* *Coverage.* A class or a policy with no entries, or with few, is a gap that can be seen, as an element with no documentation is.
+* *Change.* When an element changes in a release, the entries made from it are the ones to make again, found by the trace and by content digests, and the rest are kept. This is what makes the release-by-release generation of <<model-tuning>> exact.
+* *Failure.* A case of the evaluation that fails is traced to its elements, and from them to the entries that taught them, so a weak spot of the model is found in terms of the domain.
+
+[#training-configurations]
+*Configurations, and evaluating them.*
+How a set is made is a configuration, and a configuration is a model, so there can be several, and they can be compared.
+A configuration says how deep the set goes and how it is weighted across the kinds of elements of the metamodel.
+
+[cols="2,1,1",options="header"]
+|===
+|Kind of element |Overview |Detail
+
+|Class |40% |15%
+|Reference |40% |15%
+|Attribute |  |25%
+|Operation |20% |10%
+|Parameter |  |15%
+|Enum |  |10%
+|Enum literal |  |10%
+|===
+
+The overview set is about entities and how they relate, and does not go down to attributes.
+The detail set goes down to attributes, parameters and literals.
+Two choices are made here, and they are separate.
+One is the unit of generation, what an entry is about: a single attribute, or a whole class with its features, operations and parameters in view.
+The other is how many entries a unit gets.
+That can be a share of the set, as in the table, a fixed number per element, or a number that grows with the size of the element: a class with thirty features and eight operations with their parameters gets more entries than a class with three features, though both are generated at the level of the class.
+They give different sets: a metamodel with twenty classes and two hundred attributes gets a very different set from a share by kind than from a number per element.
+A configuration can also weight elements by importance: those a recipe uses, those that changed in the last release, those whose documentation is longest.
+
+*A pool, not a set per configuration.*
+Entries are generated per element and per kind into one pool, traced and cached by content digest, and a configuration is a selection from the pool by its weights.
+The large model is asked for more only when a configuration needs more entries for an element than the pool has.
+So a new configuration costs a training run and an evaluation, and not a new generation.
+
+*One evaluation set for all of them.*
+The evaluation set is fixed, goes to every depth, and shares no entries with the pool, so that every configuration is measured on the same questions.
+Its results are broken down by kind of element through the trace, so that what each configuration buys can be seen: an overview set may do as well as a detailed one on questions about classes and worse on attributes.
+The configurations are points in a design space, their results go in the cost-benefit chart of <<chart-cost-benefit>>, and the choice among them is a decision bound by experiment, as in <<bindings-capabilities>>.
+
+*Depth follows the task.*
+Different models need different depths.
+A model that chooses recipes may need only the overview, and a worker that writes a widget needs the attributes.
+And a detailed set competes with, and complements, names and types given in the context: whether attributes are learned or given in the slice of the metamodel is where a task sits between capital and operating cost (<<tuning-capex-opex>>), decided by the same evaluation.
+
+[#training-site]
+*Published for review.*
+The set with its trace is published to people as a site, with search, and with tracing both ways: from an entry to the elements it came from, and from an element to every entry made from it.
+The reverse direction belongs on the pages of the metamodel's own documentation, the first transition of <<next-transition>>: the page of a class gets the entries derived from it, as it gets its diagrams.
+Since the entries are synthetic, the site holds no customer data and can be shared as widely as the metamodel.
+Review is a lifecycle: an entry is proposed, accepted or rejected with a reason, and a rejected entry and its reason become guidance for the next generation.
+
+*What is delivered.*
+A training set and an evaluation set, in the format the training tools take, with a record of how they were made: the release of the metamodel, the generators and their seeds, the large model that added variety, and the checks every example passed.
+The same sets as a model with their trace, and the site for review.
+A catalog of recipes with their descriptions, for the router, and the schemas of the widgets.
+The training, the serving and the dashboard are the organization's.
+
 ==== Is it practical
 
 An assessment, as of November 2026.
@@ -910,6 +1019,10 @@ That is the cheapest step, and it serves the architect for whom the tools are ma
 *The finding is the hard part.*
 A split by clearance is only as safe as the check of what crosses back.
 Free text in a finding defeats it, and so does an unlimited number of questions.
+
+*Training sets are a deliverable.*
+A training set made from a model needs none of IAM, views or findings, and nothing of Nasdanika in production.
+It is a work package of the kind an architect hands over, for a model that runs elsewhere, so it can come early, as soon as there is a metamodel, examples and inference.
 
 *Fine-tuning comes last, and its value grows with the domain.*
 Its reason is the context of a small model: a metamodel with its documentation outgrows it, and the small model inside the boundary is the one that has to work with all of it.
@@ -931,15 +1044,16 @@ Ollama, the server of llama.cpp and vLLM speak the OpenAI API.
 . *Classifications and tokens.* Classifications on features of Ecore and Meta, the sanitizer's mappings applied to views for agents, and tokens mapped back on the way out. Shown on a model of a cloud account worked on by an assistant outside the boundary.
 . *A model inside.* A local server through the provider for the OpenAI API, deployments as subjects of IAM, and a language model requested by clearance.
 . *Orchestrator and workers.* References, findings as a model, the check before they cross, and the session as the record. Shown on the author's ledger, then in the dispute of a card transaction.
+. *Training sets.* Training and evaluation sets generated from a metamodel, its documentation and examples, checked, recorded with how they were made, and traced entry by entry to the elements they came from, for a model used anywhere. Several configurations, by depth and by weights per kind of element, selected from one pool and compared on one evaluation set. Then the site for review, with tracing both ways and the reverse direction on the pages of the metamodel's documentation. It does not wait for the steps above. Shown on the insights dashboard of the International Banking System.
 . *Fine-tuning.* Datasets generated and checked, an adapter trained outside, recorded in the catalog and evaluated against the base model with documentation retrieved for the view. When a domain's documentation outgrows a small model's context, or the third step shows the need.
 
 ==== The item
 
 Capability:: A language model sees what its deployment is cleared for: identifiers as tokens, values withheld and marked as withheld, an orchestrator outside the boundary over references, workers inside over values, findings checked before they cross, and small models fine-tuned for the work when an evaluation shows the need.
 Demonstration:: A model of a cloud account worked on by an assistant that sees tokens and not identifiers. Then the author's ledger watched by a local model, with findings crossing to an orchestrator, and a test that a finding carrying a withheld value is stopped.
-Status:: [.planned]#PLANNED#, when it is needed. Three items: classifications and tokens, the split by clearance, and fine-tuning.
+Status:: [.planned]#PLANNED#, when it is needed. Four items: classifications and tokens, the split by clearance, training sets, and fine-tuning.
 Depends on:: `model.core.role` for IAM, `runtime.telemetry.sanitizer`, `runtime.inference`, `runtime.agentic`, and `model.nsml` for views. Fine-tuning also on `runtime.agent.surfaces` for evaluation, and on content digests in core.
-Value and effort:: Tokens are small, and of the most value to the architect. The split is moderate once IAM and views exist, and most of it is the finding and its check. Fine-tuning is large, mostly outside the SDK, and of value only when an evaluation says so. None of it is on the path of the next release.
+Value and effort:: Tokens are small, and of the most value to the architect. The split is moderate once IAM and views exist, and most of it is the finding and its check. Training sets are moderate, need none of the rest, and are a deliverable for a model that runs elsewhere. Fine-tuning is large, mostly outside the SDK, and of value only when an evaluation says so. None of it is on the path of the next release.
 How to help:: Bring data that an assistant may not see and a task you would give it, and say where the line is and who drew it.
 
 ifdef::editor-notes[]
@@ -947,8 +1061,12 @@ ifdef::editor-notes[]
 ====
 The author's, of 2026-11-30: a large cloud model that fine-tunes a small local one with QLoRA on stable information, model metadata and policies; fine-tuning after a release that focuses on what changed since the last one; the small model working on data the large one may not see, such as balances and transactions; subscription IDs and IP addresses in architecture models; the accounting model watched by a local model for unusual charges, possible overdrafts and idle cash; IAM that lets a large model know that a feature exists and not see its value; a large model as router or orchestrator over small specialized workers on one underlying model; generalized findings such as avoidable fees.
 Later the same day: the small context of a small model, against a metamodel with its documentation, as the reason to fine-tune.
+Later again: Nasdanika as the maker of training sets for models used elsewhere; an insights dashboard where risk does not allow a model to see customer data even in the organization's tenancy, with a large model choosing recipes and small models on premises powering widgets such as avoidable fees and unusual activity.
+Later again: the pipeline, with domain knowledge as ambient, in documented and versioned metamodels for people and large models and too large for small ones; a training set generated by a large model with traceability to the metamodel, left out of fine-tuning and used for review and explainability; the set with its trace published to people as a web application with search and reverse tracing, from domain elements to the entries derived from them.
+Later again: iteration as the way to find gaps in coverage; several training sets made with different configurations and evaluated, such as an overview of entities and relationships without attributes and a set that goes down to attributes and parameters of operations; weights per kind of element, from class to enum literal.
+Later again: entries generated at the level of a class, with their number depending on the size of the class, its features, operations and parameters; fine-tuning as a capital cost and the context and retrieval as an operating cost, a continuum with a different best point for each task, chosen by evaluation.
 
-The assistant's own: the line as the boundary and not the size; the three kinds of withheld values, with tokens from the sanitizer; withheld values marked and not left out; references, and templates filled inside; the finding as the leak, and as a model checked before it crosses; questions as a channel; meaning in the weights and names in the context, with retrieval by following the model as the alternative; behavior as a second thing fine-tuned; policies enforced and not learned; the difference between releases for generating and evaluating rather than for training, with a fresh adapter per release; the checker catching what an adapter keeps; tokens first in the order; notices and not advice; the prior art.
+The assistant's own: the line as the boundary and not the size; the three kinds of withheld values, with tokens from the sanitizer; withheld values marked and not left out; references, and templates filled inside; the finding as the leak, and as a model checked before it crosses; questions as a channel; meaning in the weights and names in the context, with retrieval by following the model as the alternative; behavior as a second thing fine-tuned; policies enforced and not learned; the difference between releases for generating and evaluating rather than for training, with a fresh adapter per release; the checker catching what an adapter keeps; tokens first in the order; notices and not advice; the prior art. For training sets: recipes written ahead of time as queries by a large model that sees only the metamodel; the request as data that the router must not see unsanitized; training sets with no customer data, and an adapter trained on real data as customer data itself; training sets as an early step that waits for nothing else. For the trace: the trace as the generator's input and not the model's claim; roles of traced elements; coverage, change and failure as uses besides explanation; the reverse direction on the pages of the metamodel's documentation; review as a lifecycle whose rejections guide the next generation. For configurations: a share of the set and a count per element as different weights; weights by importance; one pool selected from rather than a set generated per configuration; a fixed evaluation set at every depth, with results by kind of element; depth by task; a detailed set competing with names in the context. The percentages in the table are illustrative. For the cost: the unit of generation and the number of entries as separate choices; release frequency and volume of requests as what decides the payback.
 
 Not reviewed by a specialist in machine learning or in privacy.
 Check the prior art and the claims marked as from memory before this is written up.

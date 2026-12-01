@@ -58,7 +58,7 @@ So the tools are built in place, for the work at hand, from the modules, and the
 
 *Not in production.*
 Nasdanika does not have to run in production to be useful, and most of what this book describes does not need to.
-What the delivery teams receive is its output: documents, diagrams, models and work packages.
+What the delivery teams receive is its output: documents, diagrams, models and work packages, and training sets for models that run elsewhere (<<training-sets>>).
 Running a module in production is possible, and it is a separate decision, taken the way any such decision is taken.
 
 *Agents for the architect.*
