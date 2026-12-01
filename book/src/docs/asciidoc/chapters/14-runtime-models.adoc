@@ -65,6 +65,195 @@ With the two apart, MCP is a transport and not a category, and a few-shot prompt
 The model is useful with no language model in the picture.
 What a server exposes, who owns each tool, what it costs to call and whether it is approved is a catalog, and a catalog has readers of its own.
 
+[#tool-intent]
+==== Intent on a call
+
+[horizontal]
+Status:: [.planned]#PLANNED#, added 2026-12-01.
+Depends on:: The tool model and the session of the inference model. <<agent-surfaces>> for choosing among filters. For scope by type, `lang` and its front ends (<<opgraph>>) and <<model-clearance>>, and not inference.
+
+In some variants of pool a player calls the shot: which ball, into which pocket.
+Another ball, or the called ball in another pocket, does not count.
+A privileged access management tool asks a person for a reason before it opens a session to a server, and often for a ticket that the reason refers to.
+An agent can be asked the same before a tool call: state the intent, do the work, and the work is guarded deterministically by what was declared.
+The call then carries its intent beside its arguments.
+
+What an intent is made of is not fixed.
+A *tool filter* adds it.
+It changes the schema the language model sees, and it checks, records and removes the intent before the tool is called.
+Filters are pluggable, as other things in the runtime are, and they compose.
+Here is the intent of one filter, for a call that reads accounts.
+
+[cols="1,3",options="header"]
+|===
+|Part |Example
+
+|Goal |Find the accounts of a customer.
+|Justification |The customer asked for a summary of their accounts.
+|Access |Read `Customer` and `Account`.
+|Expected outcome |A list of active accounts.
+|===
+
+===== Filters as points in a design space
+
+Each filter buys some of four things and pays for them in tokens on every call.
+
+* *Reasoning.* The agent has to say why before it acts, as ReAct and a "think" tool have it do. Whether that makes the calls better is measured, not assumed.
+* *Audit.* The session of the inference model records each call with its intent, so a reviewer reads why as well as what. A stated reason is a claim, and a model's explanation of itself is not always the cause of what it did, so the record says what the agent declared and not what drove it.
+* *Scope by a guard.* A smaller model judges whether the call fits its intent and its purpose.
+* *Scope by type.* What the call may touch is declared, and anything beyond it fails before it runs.
+
+[cols="2,2,3",options="header"]
+|===
+|Filter |Costs |Gives
+
+|None
+|Nothing.
+|What was called, and nothing about why.
+
+|A reason in free text
+|A sentence per call.
+|Audit, some reasoning, scope only through a guard.
+
+|Goal, justification, expected outcome
+|A few sentences per call.
+|Audit, an outcome to compare with what came back, scope only through a guard.
+
+|An access declaration
+|A list of features per call.
+|Scope by type, checked with no model in the loop, and a declaration that a reviewer reads instead of the code.
+|===
+
+Which filter a kind of task gets is chosen by evaluation, as surfaces are in <<agent-surfaces>>: the same tasks run with each filter, with the pass rate, the tokens, and the calls refused rightly and wrongly.
+
+===== A purpose the agent did not write
+
+An agent whose context was injected with instructions declares whatever intent fits the call it was steered to make.
+So an intent that the agent writes and nothing else checks is not a boundary.
+It becomes one when it is checked against a purpose the agent did not write: the user's request, a ticket, or the activity of a process that the agent takes part in (<<agentic-components>>).
+That is what the ticket does for the person's reason.
+
+A malicious agent may also declare broad access.
+A declaration is still much easier to check than code: it is short, it names features, and it can be compared with what the purpose allows, as a scope requested in OAuth is compared with the scope granted.
+A declaration beyond the purpose is refused, or sent to a person for approval.
+
+===== Access declarations
+
+Declared access is granular.
+It names features, each with read or write, rather than whole classes, much as EJB security annotations and deployment descriptors declare permissions apart from the code they apply to.
+
+Say an agent writes Java to compute something from a customer and their accounts.
+It declares that it reads a few features of `Customer` and `Account` and writes none.
+The code is not compiled by `javac` and not run as Java.
+It is parsed and compiled to operands and operators of `lang`, as the subset of Java in <<opgraph>> is.
+The model objects are wrapped in reactive objects of `lang`, and a view is projected from them by the declaration: a feature declared for reading can be read, one declared for writing can also be set, and nothing else is there.
+The listings below are illustrations and were never compiled.
+
+[source,yaml]
+----
+read:
+  Customer: [firstName, lastName, accounts]
+  Account: [number, status, balance]
+----
+
+[source,java]
+----
+BigDecimal total = BigDecimal.ZERO;
+for (Account account : customer.getAccounts()) {
+	if (account.getStatus() == AccountStatus.ACTIVE) {
+		total = total.add(account.getBalance());
+	}
+}
+customer.setFirstName("John"); // <1>
+account.getTransactions(); // <2>
+----
+<1> Does not compile: `firstName` is declared for reading only, so in the projected `Customer` it cannot be set.
+<2> Does not compile: transactions are not declared, so the projected `Account` has none, and no statements either.
+
+Both errors happen at compilation, before anything runs, and go back to the agent as a tool error it can correct.
+
+The projection is a policy filter of `lang`, as the views of <<model-clearance>> are, so the view the code gets is the declaration within what the agent is cleared for.
+A write goes through change recording and is validated before it is applied.
+
+What makes the check hold, as decided on 2026-12-01.
+
+* *There is nothing under the view to reach.* The program sees the projection of a reactive object, and not the model object it wraps, so there is no cast to a generated class and no reflective `eGet` to escape through.
+* *There are no class files and no JVM sandbox to rely on.* The program is operators of `lang`. It can call only what the library listed for the agent provides, and a call outside it fails at compilation with a message that says what to use instead. So there is no reflection, file or network unless an operator provides it, and an execution spends from a budget.
+* *Any surface, not only Java.* CEL, Cypher or JavaScript compiled to `lang` meets the same projection, so scope is checked at compilation in each of them, and a tool call is bounded by a typed operation, as <<opgraph>> says of agentic systems.
+* *Before inference.* A metamodel, a declaration and a program are enough to show the projection, a computation compiled against it, and the two errors above. Nothing in it needs the tool model or a language model, so it can be sketched and released first.
+
+===== Instances
+
+Features are columns, and instances are rows.
+Access to rows is bounded twice.
+
+* *By the context.* The agent's context already holds this customer, and it cannot see any other. That bound comes from the purpose and not from the agent.
+* *By the agent, narrowing.* Within it, the agent may declare that it is interested only in mortgage accounts, with a selector or a predicate in a small language such as CEL.
+
+A declaration of the second kind can only narrow, because it is evaluated over what the context already bounds.
+A predicate in CEL lowers into the expression model, so the source can apply it, as <<agent-surfaces>> says of conditions.
+
+One flavor declares bindings instead of predicates: an expression that selects, and the name of a variable that the program or query gets.
+
+[source,yaml]
+----
+read:
+  Customer: [firstName, lastName, accounts]
+  Account: [number, status, balance]
+bind:
+  mortgageAccounts: customer.accounts.filter(a, a.type == "MORTGAGE")
+----
+
+[source,java]
+----
+BigDecimal total = BigDecimal.ZERO;
+for (Account account : mortgageAccounts) {
+	total = total.add(account.getBalance());
+}
+----
+
+In Java the same selection could be written in the code.
+The binding is computed apart from it, and with another level of access: in CEL, which has no unbounded loops and no effects and always ends, so it is considered safer than the code that uses its result.
+The selector reads `Account.type`, and the program does not need to be granted it.
+
+For some languages a variable computed beforehand does more than save a line.
+It can make an XPath expression or a Cypher query simpler, and make possible a query that could not be written otherwise.
+
+Notes of an assistant, of 2026-12-01.
+
+* *A variable is a binding of <<bindings>>.* In `lang` a selection over reactive objects is a list binding, so `mortgageAccounts` changes when an account is opened or closed, and whatever was computed from it settles again. It is the same mechanism and not a variable of a new kind.
+* *The host languages already have the slot.* XPath has variables that the host binds, through `XPathVariableResolver` in the JDK, and Cypher has parameters. So a binding needs no change to either language, only a front end that knows the variable's type.
+* *A binding is read like a declaration.* It is a line in the intent, so a reviewer and a guard read the selection without reading the program, and a selection that the purpose already names, from a ticket for instance, can be supplied by the purpose and not written by the agent.
+
+===== Hidden from the tool's author
+
+The tool model already keeps *presentation* apart from *invocation*, and a filter sits between them.
+Presentation adds the intent to the schema the language model sees.
+Invocation checks and records the intent, and passes the tool only its own arguments.
+So a tool from the same JVM, from an MCP server or from a command line is filtered the same way, and its author does not know that it is.
+A tool whose schema already has a parameter of a name that a filter reserves is reported when the filter is applied.
+
+===== Prior art
+
+Purpose is an old subject of access control: Hippocratic databases (Agrawal and others, 2002), purpose-based access control (Byun, Bertino and Li, 2005), and purpose limitation in the GDPR.
+Permissions declared apart from code are old too: EJB method permissions, the policy files of Java's security manager, the permissions in an Android manifest, and OAuth scopes.
+EJB declares who may call a method, and a manifest declares what the code will use, which is the closer of the two.
+
+For agents, Conseca (Tsai and Bagdasarian, 2025) generates a policy from the trusted context of a task and enforces it on each action, Task Shield (Jia and others, 2024) checks that each call serves the user's goal, and CaMeL (Debenedetti and others, 2025) and Progent (Shi and others, 2025) restrict what a call may do by capabilities and by policies.
+Some assistants already have a tool take a short description of why it is called, and vendors of MCP gateways describe intent as an input to their policies.
+
+What this adds is pluggable filters chosen by evaluation, access declared as features of a model with read or write, programs in any language compiled to `lang` against a projection of the declaration, instances narrowed by bindings computed in a safer language, and the intent recorded as part of a session that is itself a model.
+
+===== The item
+
+[horizontal]
+Demonstration:: First, before inference: the computation above over the International Banking System, compiled to `lang` against the projection of its declaration, failing at compilation when it sets `firstName` or reads transactions. It is close to the first demonstration of <<opgraph>>, a condition in CEL and in Java with a feature that a policy hides. Then a session of the inference model with the call allowed and refused, each call recorded with its intent.
+Value and effort:: The value is in audit and scope for agents that hold tools over business data. Access declarations are small on top of `lang` and its Java front end, since a declaration is one more policy filter, and they can be released before inference. A filter that adds and records text is small once the tool model and inference exist.
+How to help:: Bring a computation that your agents do over business data, with the features it needs, and tell us which purposes your organization can already point to: tickets, requests, process activities.
+
+Not reviewed by a security specialist.
+It maps to public work and does not claim to defend against prompt injection.
+
 === Skill
 
 [horizontal]

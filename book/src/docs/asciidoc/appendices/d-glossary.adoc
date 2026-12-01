@@ -33,9 +33,11 @@ Format:: A way of writing a representation down: Markdown, AsciiDoc, HTML, SVG.
 
 Gradient ascent:: How the next step is chosen: from where things stand, the step with the most value for its time and effort, counting what it makes cheaper later.
 
+Graduation:: The move of a module from this repository to the runtime, when its identity is settled, it is documented, and something other than itself uses it.
+
 Handle (OpGraph):: Access to a feature or an operation, obtained once and then used, as a `VarHandle` or a `MethodHandle` is in Java: a feature handle, which is an attribute or a reference handle, or an operation handle. It offers ports. Not a handle of React Flow, which is a port. <<opgraph-handles>>.
 
-Graduation:: The move of a module from this repository to the runtime, when its identity is settled, it is documented, and something other than itself uses it.
+Instance (lang):: A typed reference: a Java value, an EObject or a Meta object, with its reified type as it was reached. Its state is read through bindings. <<lang-reactive-types>>.
 
 Item:: A thing on the roadmap, with an id, a status, what it depends on and how to help.
 
@@ -43,7 +45,7 @@ Kind (model):: A classification of an element as data, which may carry changes t
 
 Kind (widget):: A capability interface a view is written against, such as `Table`, provided per type of context.
 
-Lang:: The module of types and objects, operators and the virtual machine under the OpGraph model, which can be used without it. Its types are generic, reified and describe themselves. <<opgraph-layers>>.
+Lang:: The module of types and instances, operators and the virtual machine under the OpGraph model, which can be used without it. Its types are generic, reified and describe themselves. <<opgraph-layers>>.
 
 Lineage:: Of a waypoint, the waypoints an execution passed through to reach it. Of an element, the sequence of things asked for its view, nearest first: its class and superclasses, or what a lineage provider says.
 
@@ -57,7 +59,7 @@ NBOK:: The Nasdanika Body of Knowledge: the books, field notes, stories and exam
 
 North Star:: Agentic work on bounded, typed models, with state in Git and the safety of a transaction.
 
-Object protocol:: The types and objects of `lang`, as a language reaches them: providers of objects and their generic, reified types, with features, operations and policy filters, as EObject and EClass are for EMF. <<lang-types>>.
+Object protocol:: The types and instances of `lang`, as a language reaches them: providers of objects and their generic, reified types, with features, operations and policy filters, as EObject and EClass are for EMF. <<lang-types>>.
 
 Observed waypoint:: A waypoint whose root has a publisher of two events, arrived and left, so that an execution can be followed forward.
 
@@ -94,6 +96,8 @@ Target state:: The North Star drawn area by area: what people, teams and agents 
 Technology model:: A model of what a system or a format holds, in its own terms, for reading and writing.
 
 Transition state:: A state between the baseline and the target at which one can stop and still have something that works.
+
+Type (lang):: What Ecore calls a classifier: generic, reified, reactive in what it has and stable as an identity, and possibly closed, with its instances given ahead, which is how an enumeration is said. An entity type or a value type, and it may close its subtypes. <<lang-reactive-types>>.
 
 Viewpoint:: A way of looking that frames concerns. A view is what is built from a viewpoint for some elements.
 

@@ -38,7 +38,7 @@ Six layers, each of which can be used without the ones above it.
 |===
 |Layer |What it is |Module
 
-|Types and objects
+|Types and instances
 |A type system like Meta's, always generic and reified, with documentation as part of it. Ecore, Meta and selected Java classes are its providers. It can be used on its own, as Java's classes with their fields and methods are used for reflection.
 |`lang`
 
@@ -67,13 +67,13 @@ Six layers, each of which can be used without the ones above it.
 
 The layers are those of the executable graphs of the older Nasdanika, renamed.
 There, a value layer held the data, a graph layer of nodes and connections stood on it, and processors stood on the graph, with a layer of configuration that let a processor reach another that did not exist yet.
-Here types and objects are the values, the model is the graph, operators are the processors, and bindings and publishers do what the configuration did, since a subscription can be made before a value exists.
+Here types and instances are the values, the model is the graph, operators are the processors, and bindings and publishers do what the configuration did, since a subscription can be made before a value exists.
 
 `lang` holds the first three layers, which do not depend on the model.
 Operator providers and languages are in modules of their own, since they depend on it.
 
 [#lang-types]
-==== Types and objects
+==== Types and instances
 
 *Always generic, and reified.*
 The type system is like Meta's: type parameters, references to types with their arguments, wildcards and intersections.
@@ -115,13 +115,60 @@ A program also needs a library, and the `EList` and `EMap` of Ecore are not enou
 *A small library of collections and streams.*
 On top of them, `lang` has a small library of collections and streams of its own, backed by Java's, which respects the budget of an execution: each step over a sequence spends from it, and stops when it is spent.
 
-*Objects.*
-An object has features and operations, and it refers to its class.
+*Instances.*
+An instance of a class has features and operations, and it refers to its type.
 A feature is an attribute or a reference.
 Java and JavaScript do not tell the two apart, and a language such as Cypher needs to, since for it a reference is a relationship.
 The values of a feature are a sequence with operations of its own, such as add, remove and move, so a list is not an object of its own, as <<opgraph-handles>> says.
 
 A provider can be wrapped in a filter, which is a policy: which features are visible, which are read-only, what value a hidden feature gets on a new object, and how the parameters of an operation are bound to values or expressions.
+
+[#lang-reactive-types]
+===== Reactive throughout, and the names
+
+Decided on 2026-12-01: everything in `lang` is reactive, types, instances and operators, and there is no synchronous flavor beside each, such as a `ReactiveType` beside a `Type`.
+The current state of anything is read through a binding, which is a supplier as well as a publisher.
+The footprint is smaller, and being reactive throughout is what sets `lang` apart.
+
+The names follow Ecore without its `E` and without `Element`, and avoid the names of `java.lang`:
+
+* *`Type`* and *`Instance`*, where Ecore has a classifier and an object. An `Object` would hide `java.lang.Object` in every file that imports it, which Java imports everywhere, and Meta has a `Class` and an `Object` already.
+* *`Named`* and *`Typed`*, where Ecore has a named element and a typed element. A typed element has bounds, which is where "every value is a sequence with bounds" lives.
+* *Entity* and *value*, decided the same day, for the two kinds of type, where Ecore has a class and a data type. The instances of an entity type have identity and features. The instances of a value type have no identity and are compared by value. The names are those of domain-driven design, which architects know, and the meaning of a value type is that of .NET and of the value classes planned for Java. In Java they are `EntityType` and `ValueType`, since a bare `Value` would be lost among the value ports, `ValueBinding` and `ValueWaypoint`.
+
+*No low-level enumeration.*
+A type may declare that its instances are a closed set, given ahead and in order.
+An enumeration is such a type, and so is `Boolean`, with two instances.
+An enumeration of Ecore and one of Meta are projected to it, and so is a Java `enum`, whose constants may have fields and methods, which an enumeration of Ecore cannot have.
+
+*Closed subtypes.*
+Decided the same day: a type may also close its subtypes, as a sealed interface does in Java, so that the kinds of a thing are known as the values of an enumeration are.
+
+*Members are keyed.*
+Decided on 2026-12-01: the features of a type and the parameters of an operation are map bindings keyed by name, since they are most often reached by name, and parameters are bound by name only.
+The map keeps the order in which its keys were put, as the map bindings of <<bindings>> do, because order still matters: to `describe`, to compilers that map positions to names, and to forms and generated code.
+A feature and a parameter keep their names, since each is passed around on its own, in handles, messages, markers and descriptions.
+So a name is in two places, the key and the member.
+The operations of a type are a map binding keyed by an operation key, a record of the name of the operation and its parameter types by name, and not a map of names to lists of overloads, which would need reactivity at two levels, the name and the parameter types.
+
+*An assessment, as of 2026-12-01.*
+
+* *One color, not two.* With a synchronous and a reactive flavor of everything, every type, method and caller has to choose, which is the problem of colored functions as an API. With one, the only boundary is where code in plain Java reads the current value.
+* *Constant bindings keep it small.* Most of what a type has does not change once it is loaded: the features of an EClass, the operations of a Meta class. A binding that is complete when made, with nothing to notify, costs about what returning the value costs, so the machinery of reactivity is paid for only where something changes or loads asynchronously.
+* *Current is not complete.* For what loads asynchronously, such as the columns of a table, the current value may be empty yet. Tests, the command line and callers in plain Java need one sanctioned way to settle and then read: run the pump until it settles, then read the binding, on the pump and not from any thread, as the realm of a binding requires.
+* *Members are list bindings and map bindings.* The instances of a closed type are a list binding, in their order. Features, parameters and operations are map bindings, which are sketched in <<bindings>>, so `lang` starts on them and not on snapshots.
+* *The key is derived, so the two places cannot disagree.* A keyed map binding takes a member and keys it by the member's own name or signature, with no way to put a member under another key. Then the key is an index and not a second source of truth, and a check that the two are equal has nothing to find. .NET has such a collection, whose keys are taken from its items.
+* *A renamed member is re-keyed.* Decided on 2026-12-01: a name can change, as it can while Meta is edited, and the map then removes the old key and puts the new one, as one change. An operation is re-keyed when its name or a parameter's name or type changes, since parameter names are part of its key.
+* *Inherited members hide, in the order of C3.* Decided on 2026-12-01: all the features of a type merge those of its supertypes, and a feature of one name hides the features of that name further along the order of C3, the order that also serves lineages and names in scopes. So a subtype can redefine a feature it inherits, which Ecore reports as an error.
+* *Hiding needs two rules of its own.* A Java field is hidden by the type it is reached through, and not by the type of the object, while overriding implies the type of the object. Since an instance carries its type as reached, both are possible. Decided on 2026-12-01: hiding is resolved by the type of the instance, which is what redefining a feature means to someone who writes it. And a redefinition has to fit what it hides: a feature that can only be read may narrow its type, and one that can be written keeps it, so that a writer to the supertype's feature cannot put a value the subtype does not accept. A checker reports a redefinition that does not fit. A hidden feature stays reachable by a key that names the type that declares it, as `super` reaches it in Java.
+* *A feature is an accessor.* Since every value is a sequence, with one value a sequence of one, a feature is an accessor of a list binding, `<T> ListBinding<T>`, much as an operation with no parameters is. So a feature redefines as an operation would. Reading is covariant: a feature that can only be read may narrow its type, since whoever reads through the supertype still gets what it expects. Reading and writing together is invariant: a feature that can be written keeps its type, or the contract of writing through the supertype is broken. A feature that can only be read may be redefined as one that can be written, with a type as narrow as it likes, since nobody writes to it through the supertype. This is variance declared where a feature is declared, by whether it can be written, whatever is decided for variance elsewhere.
+* *Parameter names make overloads.* Since the key has the parameter types by name, two operations that differ only in the names of their parameters are two operations, as in Swift, where the labels of arguments are part of a function's name. That fits binding by name. Overloads in Java differ by the types of their parameters in order, so each projects to a key of its own, and the names come from the class file when it was compiled to keep them.
+* *A finding by name alone is a view.* An agent that asks for the operations named `doSomething` gets a binding derived from the one map, and not a second level that has to be kept in step.
+* *Features map to JSON Schema.* A map of features by name is the `properties` of a schema, which is what tool definitions for agents are made of, with no conversion.
+* *Identity is stable, and what it has is reactive.* A type is an identity that can be a key, be compared, and be referred to from a waypoint. Its members and its documentation are reactive. Otherwise a type could not be held without subscribing to it.
+* *An enumeration is a closed type, and closure is general.* A closed set of instances serves an enumeration, a boolean, and a singleton. Closing the subtypes of a type, as a sealed interface does in Java, is the same idea for types, and an agent and a checker gain from both: the values a parameter may take, and whether a switch is exhaustive. Ecore's three names for a literal, the name, the literal and the value, reduce to the instance's name and an optional value.
+* *An instance is a typed reference.* The arguments of a reified type come from the program or the feature through which an object was reached, and travel with the reference, as <<opgraph-assessment>> says. So an `Instance` is that pair: a Java value, an EObject or a Meta object, with its type as reached. A string from Java and an object of a model are then instances alike.
+* *Values and entities still differ.* Ecore separates a data type, whose values have no identity and are written as text, from a class, whose objects have identity and features. The difference matters to equality, and to what a waypoint copies and what it refers to, so it stays, as value types and entity types. A waypoint copies a value and refers to an entity.
 
 [#lang-operators]
 ==== Operators and operands
@@ -301,7 +348,7 @@ A program does not pass a feature to every read and write, as `eGet` and `eSet` 
 It obtains a *handle* once and uses it, as Java obtains a `VarHandle` for a field and a `MethodHandle` for a method.
 
 * A *feature handle* is an attribute handle or a reference handle. A reference handle also knows its target class, its opposite, and whether it contains, which is the difference a language such as Cypher needs.
-* An *operation handle* is obtained by the name of an operation and the types of its parameters, since Ecore allows several operations of one name.
+* An *operation handle* is obtained by an operation key, the name of an operation and the types of its parameters by name, since Ecore allows several operations of one name.
 
 A handle offers *ports*, the points where a program connects to it.
 
@@ -417,6 +464,7 @@ It can be read without being run, and a catalog of changes can be checked withou
 A program is known by running it, on each host.
 So the change sketch stays until an engine can record the writes of a program without applying them, and the choice is made then.
 
+[#opgraph-assessment]
 === Assessment
 
 An assessment as of November 2026, revised the same day after the decisions above.
@@ -531,7 +579,7 @@ Operators that a language made directly can be only if the source and the versio
 So an execution that may outlive its JVM goes through the model, or saves its source.
 
 *Types come first.*
-Types and objects with `describe` can be used alone, and they serve the primary goal before any operator exists: an agent explores models, through providers and policy, in a format it reads.
+Types and instances with `describe` can be used alone, and they serve the primary goal before any operator exists: an agent explores models, through providers and policy, in a format it reads.
 
 ifdef::editor-notes[]
 [IMPORTANT,caption="Editor's note"]
@@ -629,6 +677,10 @@ Settled on 2026-11-29: the end of an operand means no more values; a unary opera
 
 Settled on 2026-11-28: a retention policy is an interface, and correlation is a filter of an operator over its arguments by name. `ONCE` means used, and is one cardinality among others: a count, a quantity drawn down by partial matches, or a condition on the value. The order in which combinations fire is pluggable, with the oldest first by default.
 
+Settled on 2026-12-01: features and parameters are map bindings keyed by name, and operations by an operation key of the name and the parameter types by name, so parameter names are part of an operation's signature. A renamed member is re-keyed. An inherited feature is hidden by one of the same name earlier in the order of C3, resolved by the type of the instance, so that a subtype can redefine a feature, narrowing its type only if the feature can only be read. A feature is an accessor of a list binding.
+
+Settled on 2026-12-01: everything in `lang` is reactive; the names are `Type`, `Instance`, `Named` and `Typed`; the two kinds of type are entity types and value types; and a type may close its instances, which says an enumeration, and its subtypes.
+
 Settled on 2026-11-28: `lang` holds the first three layers, `describe` takes a depth and a number of items or a predicate of both, and `lang` has a small library of collections and streams that respects budgets.
 
 [#opgraph-order]
@@ -640,7 +692,7 @@ Ranked by value for effort, counting what each step makes cheaper, and after the
 |===
 |Step |Value |Effort |What it makes cheaper
 
-|Types and objects in `lang`: generic and reified, with the Ecore, Meta and Java providers, a policy filter, handles, and `describe` through the views of the documentation release.
+|Types and instances in `lang`: generic and reified, with the Ecore, Meta and Java providers, a policy filter, handles, and `describe` through the views of the documentation release.
 |High
 |Medium
 |Agents exploring models, documentation of types, every step below, the enforcement point of IAM, and schemas for agents.

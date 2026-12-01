@@ -15,6 +15,42 @@ They are here so that the first cut of the book has its history, and only what i
 |Date |Decision |Chapters
 
 |2026-12-01
+|The author's decision on access to instances, taking up the assistant's note on rows: the agent's context bounds which instances it sees, this customer and no other, and within that bound the agent may narrow, to mortgage accounts for instance, with selectors or predicates in a language such as CEL. One flavor declares bindings instead: an expression whose result is put in a variable that the program or query gets, computed in a language considered safer and with another level of access than the code, and for XPath and maybe Cypher simplifying queries or making some possible. The assistant's notes: such a variable is a list binding of `lang`, so it is reactive; XPath and Cypher already have variables or parameters bound by the host; a binding is read like a declaration and may be supplied by the purpose.
+|<<runtime-models>>, <<items>>
+
+|2026-12-01
+|The author's decisions on access declarations, after the notes below: it is all implemented with `lang`. Model objects are wrapped in reactive objects and the view is projected from them, and "compiled" means parsed and compiled to operands and operators of `lang`, not `javac` or Java compiled at run time, in Java as in the other languages. This replaces the assistant's note on checking class files: there are none, and the library of operators is what a program can reach. Access declarations can be sketched and released before inference. The section opens with calling the shot in pool: state the intent, and the work is guarded deterministically by what was declared.
+|<<runtime-models>>, <<items>>
+
+|2026-12-01
+|The author's decisions on intent on a tool call, after the assessment below. What an intent is made of is pluggable: a tool filter adds it, and filters are points in a design space, trading token cost against audit, reasoning and scope, chosen by evaluation as surfaces are. Concerns become access declarations, features with read or write, as EJB security annotations declare permissions apart from code: code an agent writes is compiled against views of the declaration, so a write or a reach beyond it fails at compilation, before it runs. A malicious agent may declare broad access, and a declaration is still easier to check and audit than code. The assistant's notes: views wrap model objects; with no security manager since Java 24, compiled code is checked for what it refers to with the class-file API; with OpGraph the declaration is a type environment for any surface; instances are the next granularity after features; scoped compilation can be sketched before inference.
+|<<runtime-models>>, <<items>>
+
+|2026-12-01
+|Intent on a tool call, from the author, prompted by a privileged access tool that asks for a reason: a goal, a justification, the concerns needed and the expected outcome, beside the arguments, for reasoning, audit and scope, added by the tool model so that a tool's author does not see it. The assistant's assessment: an intent the agent writes is a claim, and a boundary only when checked against a purpose it did not write, such as a request, a ticket or a process activity; concerns as classes of a model are checked deterministically before a guard model is needed; the intent is recorded in the session of inference. Planned with the tool model and inference, not before them.
+|<<runtime-models>>, <<items>>
+
+|2026-12-01
+|Hiding is resolved by the type of the instance, as overriding implies. A feature is an accessor of a list binding, `<T> ListBinding<T>`, much as an operation with no parameters is, so it redefines as an operation would: a feature that can only be read may narrow its type, and one that can be written keeps it, or the contract of writing is broken. The assessment adds that a feature that can only be read may be redefined as one that can be written, with a narrower type, since nobody writes to it through the supertype, and that this is variance declared by whether a feature can be written.
+|<<opgraph>>
+
+|2026-12-01
+|Parameter names are part of an operation's key and signature. A renamed member is re-keyed. An inherited feature is hidden by one of the same name earlier in the order of C3, as a field is in Java, so that a subtype can redefine a feature. The assessment: hiding is recommended by the type of the instance rather than the type it was reached through; a feature that can be written keeps its type when redefined, and one that can only be read may narrow it; and a hidden feature stays reachable by a key that names its declaring type. Open: by which type hiding is resolved.
+|<<opgraph>>
+
+|2026-12-01
+|The features of a type and the parameters of an operation are map bindings keyed by name, in the order their keys were put, and each keeps its name, so a name is in two places. The operations of a type are a map binding keyed by an operation key, the name and the parameter types by name, rather than names to lists of overloads, which would need reactivity at two levels. The assessment: the key is derived from the member, so the two places cannot disagree; a renamed member is re-keyed; inherited features of one name clash; parameter names make overloads, as argument labels do in Swift; a finding by name alone is a derived view; and features map to the properties of JSON Schema. Open: whether names are fixed once loaded, and what a clash of inherited features is.
+|<<opgraph>>
+
+|2026-12-01
+|The two kinds of type are entity types, whose instances have identity and features, where Ecore has a class, and value types, whose instances have no identity and are compared by value, where Ecore has a data type: `EntityType` and `ValueType` in Java, since a bare `Value` would be lost among value ports and value bindings. The names are those of domain-driven design, and a value type means what it means in .NET. A type may close its subtypes, as a sealed interface does, as well as its instances.
+|<<opgraph>>
+
+|2026-12-01
+|Everything in `lang` is reactive, types, instances and operators, with no synchronous flavor beside each, and current state is read through bindings: a smaller footprint and a clear difference. The names follow Ecore without `E` and `Element` and avoid `java.lang`: `Type` and `Instance`, `Named` and `Typed`. There is no low-level enumeration: a type may close its instances, given ahead and in order, which says an enumeration, a boolean and a Java `enum` with fields. The assessment: one color and not two; constant bindings keep it small; current is not complete, so there is one sanctioned way to settle and read; members are list bindings; a type is a stable identity with reactive members; closing subtypes is the same idea; an instance is a typed reference; and values and objects still differ, as kinds of type. "Types and objects" is now "types and instances". Open: the names of the two kinds, and closed subtypes.
+|<<opgraph>>
+
+|2026-12-01
 |List and map bindings are sketched, on one model of change: a value with one element is a collection of at most one, a list is a map keyed by position whose put and remove may shift, and the changes of all three are clear, put and remove, with move added for lists. A binding has two types, of its value and of its items: `Binding<T, E>`. A `ScalarBinding<T>` is `Binding<T, T>`, and `ValueBinding` stays the name of the scalar that can be set. `ReactiveList` and `ReactiveMap` are a list and a map that publish each change, and are useful on their own. A `ListBinding` or `MapBinding` has one as its value and publishes batches of changes, the first a reset. A subscriber's slot keeps changes until they outgrow the collection, and then a reset, so that a scalar is the case where every change is a reset. Revises the design of 2026-11-11, in which a list binding published the list as its value and changes through a second publisher. Of the first proposal, three things are not taken: a list is stored as an array and not as a map, a change of a list is not a change of a map with a shift flag, and a null is refused and does not mean a removal without a shift.
 |<<bindings>>, <<bindings-collections>>, <<opgraph>>
 
