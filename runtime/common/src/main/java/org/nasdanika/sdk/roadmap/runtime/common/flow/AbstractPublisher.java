@@ -8,17 +8,20 @@ import java.util.concurrent.Flow;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.Consumer;
 
 /**
- * The publisher half of a {@link Binding}: subscribers, each with a slot that says "changed since
- * you last looked", and delivery through an executor.
+ * The delivery half of bindings and reactive collections: subscribers, each with a slot that holds
+ * what it has not been told yet, and delivery through an executor.
  *
  * <h2>Back pressure is coalescing, not blocking</h2>
  *
- * A source calls {@link #changed()}, which marks each subscriber's slot and returns. It never waits
- * for a subscriber, so a setter inside an EMF notification is never held back. When a subscriber has
- * demand, it is given the value as it is <i>then</i>, read with {@link #get()}. A source that changes
- * a thousand times between two requests costs a thousand writes of one flag, and one delivery.
+ * A source records a change in each slot and calls {@link #changed()}, which schedules delivery and
+ * returns. It never waits for a subscriber, so a setter inside an EMF notification is never held
+ * back. When a subscriber has demand, its slot is asked for the next item with
+ * {@link Slot#poll()}. What a slot keeps between deliveries is the subclass's choice, and it is
+ * bounded: a scalar keeps one flag, and a collection keeps its changes until they outgrow the
+ * collection, and then a reset.
  *
  * <h2>The executor is the realm</h2>
  *
@@ -28,11 +31,9 @@ import java.util.concurrent.atomic.AtomicLong;
  * made, and nothing is delivered until somebody pumps, which is how a frame loop sets the pace.
  * Without an executor, signals are delivered on the thread that made the change.
  *
- * @param <T> The type of the value
+ * @param <E> The type of the items
  */
-public abstract class AbstractBinding<T> implements Binding<T> {
-
-	private static final Object NONE = new Object();
+public abstract class AbstractPublisher<E> implements Flow.Publisher<E> {
 
 	private final Executor executor;
 	private final List<Slot> slots = new CopyOnWriteArrayList<>();
@@ -41,13 +42,18 @@ public abstract class AbstractBinding<T> implements Binding<T> {
 	/**
 	 * @param executor Delivers signals to subscribers. Null to deliver on the thread that made the change
 	 */
-	protected AbstractBinding(Executor executor) {
+	protected AbstractPublisher(Executor executor) {
 		this.executor = executor == null ? Runnable::run : executor;
 	}
 
 	/**
-	 * Tells subscribers that {@link #get()} may now return another value. Never blocks, and may be
-	 * called from any thread.
+	 * @return A slot for a new subscriber, holding the first item it is owed
+	 */
+	protected abstract Slot createSlot(Flow.Subscriber<? super E> subscriber);
+
+	/**
+	 * Tells every subscriber that there may be something new for it. Never blocks, and may be called
+	 * from any thread.
 	 */
 	protected void changed() {
 		for (Slot slot: slots) {
@@ -56,20 +62,25 @@ public abstract class AbstractBinding<T> implements Binding<T> {
 	}
 
 	/**
+	 * Visits the slots of the current subscribers, for a source that records a change in each.
+	 */
+	protected void forEachSlot(Consumer<? super Slot> action) {
+		slots.forEach(action);
+	}
+
+	/**
 	 * Called once, by the first {@link #close()}, before subscribers are completed. Release what the
-	 * binding holds upstream here.
+	 * publisher holds upstream here.
 	 */
 	protected void onClose() {
 
 	}
 
-	@Override
 	public boolean isClosed() {
 		return closed.get();
 	}
 
 	// tag::close[]
-	@Override
 	public void close() {
 		if (closed.compareAndSet(false, true)) {
 			onClose();
@@ -81,9 +92,9 @@ public abstract class AbstractBinding<T> implements Binding<T> {
 	// end::close[]
 
 	@Override
-	public void subscribe(Flow.Subscriber<? super T> subscriber) {
+	public void subscribe(Flow.Subscriber<? super E> subscriber) {
 		Objects.requireNonNull(subscriber, "subscriber");
-		Slot slot = new Slot(subscriber);
+		Slot slot = createSlot(subscriber);
 		slots.add(slot); // Before onSubscribe, so that a change made during it is not missed
 		subscriber.onSubscribe(slot);
 		if (isClosed()) {
@@ -98,23 +109,32 @@ public abstract class AbstractBinding<T> implements Binding<T> {
 		return slots.size();
 	}
 
-	private final class Slot implements Flow.Subscription {
+	/**
+	 * A subscriber's subscription, and what it has not been told yet.
+	 */
+	protected abstract class Slot implements Flow.Subscription {
 
-		private final Flow.Subscriber<? super T> subscriber;
+		private final Flow.Subscriber<? super E> subscriber;
 		private final AtomicLong requested = new AtomicLong();
 		private final AtomicInteger wip = new AtomicInteger();
-		private final AtomicBoolean dirty = new AtomicBoolean(true); // The value at subscription is the first item
 		private volatile boolean cancelled;
 		private volatile boolean completing;
 		private volatile Throwable failure;
 
 		// Touched only by the drain loop
-		private Object last = NONE;
 		private boolean done;
 
-		Slot(Flow.Subscriber<? super T> subscriber) {
+		protected Slot(Flow.Subscriber<? super E> subscriber) {
 			this.subscriber = subscriber;
 		}
+
+		/**
+		 * Takes the next item this subscriber is owed. Called by the drain loop only, one call at a time
+		 * per slot, and only when the subscriber has demand.
+		 *
+		 * @return The item, or null if there is nothing new
+		 */
+		protected abstract E poll();
 
 		@Override
 		public void request(long n) {
@@ -132,8 +152,10 @@ public abstract class AbstractBinding<T> implements Binding<T> {
 			slots.remove(this);
 		}
 
-		void signal() {
-			dirty.set(true);
+		/**
+		 * Schedules delivery. A subclass that keeps a flag sets it, then calls this.
+		 */
+		protected void signal() {
 			schedule();
 		}
 
@@ -180,22 +202,22 @@ public abstract class AbstractBinding<T> implements Binding<T> {
 				subscriber.onError(error);
 				return;
 			}
-			if (requested.get() > 0 && dirty.compareAndSet(true, false)) {
-				T value;
+			while (requested.get() > 0 && !cancelled) {
+				E item;
 				try {
-					value = Objects.requireNonNull(get(), "A binding's value is never null");
+					item = poll(); // <1>
 				} catch (RuntimeException e) {
 					end();
 					subscriber.onError(e);
 					return;
 				}
-				if (!value.equals(last)) { // <1>
-					last = value;
-					if (requested.get() != Long.MAX_VALUE) {
-						requested.decrementAndGet();
-					}
-					subscriber.onNext(value);
+				if (item == null) {
+					break;
 				}
+				if (requested.get() != Long.MAX_VALUE) {
+					requested.decrementAndGet();
+				}
+				subscriber.onNext(item);
 			}
 			if (completing && !done && !cancelled) {
 				end();

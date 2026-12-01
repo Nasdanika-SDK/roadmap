@@ -2,12 +2,12 @@
 == Bindings
 
 [horizontal]
-Capability:: A value that can be read now and followed as it changes, the same type for a static document, a live screen, an input field and a wire between two computations. Later also for what a component needs in order to run, such as a language model or a cache.
-Demonstration:: `BindingTests` in `runtime/common`, and the views of <<widgets>>, which take a binding wherever they take a value.
+Capability:: A value that can be read now and followed as it changes, the same type for a static document, a live screen, an input field and a wire between two computations. A list or a map is followed by its changes. Later also for what a component needs in order to run, such as a language model or a cache.
+Demonstration:: `BindingTests` and `CollectionBindingTests` in `runtime/common`, and the views of <<widgets>>, which take a binding wherever they take a value.
 Status:: [.sketch]#SKETCH# in `runtime/common`, package `org.nasdanika.sdk.roadmap.runtime.common.flow`, beside where `Flows` and `Pump` are in the runtime.
 Depends on:: The runtime's `common` module: `Pump`, and EMF core for the bridge.
 Value and effort:: High for small. Widgets, the terminal, live telemetry and executable graphs all need it, and it is a few classes.
-How to help:: Try it under load and from several threads, and say where the rules below surprise you. List bindings are the next piece, and they are open.
+How to help:: Try it under load and from several threads, and say where the rules below surprise you. The bridge from a many-valued feature of a model to a list binding is the next piece.
 
 === Why
 
@@ -30,18 +30,32 @@ One type serves all of them.
 include::{flow-main}/Binding.java[tag=binding,indent=0]
 ----
 
+A binding has two types: `T` of its value, and `E` of the items its subscribers receive.
+For a scalar binding they are the same, since each item is a value.
+
+.A scalar binding publishes its values
+[source,java]
+----
+include::{flow-main}/ScalarBinding.java[tag=scalar,indent=0]
+----
+
+For a list or a map the value is the collection, and an item is a batch of its changes, as <<bindings-collections>> shows.
+Most of this chapter is about scalar bindings, because the rules are easiest to see there.
+
 Each supertype is a decision.
 
 *`Supplier`,* so the current value is `get()`.
 Wherever code takes a supplier of a value, a table column or a lambda, it takes a binding, and a format that renders once calls `get()` and never subscribes.
 
 *`Flow.Publisher`,* so a binding is followed by subscribing, and the operators of `Flows` apply to it.
-The first item is the value at subscription, and every item after it is a change.
+The first item brings a subscriber up to date with the value at subscription, and every item after it says what changed.
 
 *`Closeable`,* the runtime's own, which declares no checked exception.
 A binding may hold a subscription to another binding or an adapter on a model object, and closing releases it.
 
 === The value now, and then each change
+
+The first item of a scalar binding is its value at subscription.
 
 .The first item is the value at subscription
 [source,java]
@@ -67,7 +81,7 @@ A binding cannot do that.
 An EMF notification is delivered inside the setter, so holding it back would freeze whatever is changing the model, and dropping it would lose a change.
 
 A binding does neither.
-It keeps the latest value, and a subscriber that has demand gets the value as it is then.
+A scalar binding keeps the latest value, and a subscriber that has demand gets the value as it is then.
 
 .A slow subscriber gets the latest value, not a backlog
 [source,java]
@@ -86,7 +100,16 @@ The whole mechanism is one method, run for a subscriber whenever something may h
 .Serving a subscriber
 [source,java]
 ----
-include::{flow-main}/AbstractBinding.java[tag=step,indent=0]
+include::{flow-main}/AbstractPublisher.java[tag=step,indent=0]
+----
+<1> The subscriber's slot gives the next item the subscriber is owed, or nothing. What a slot keeps between deliveries is what tells a scalar from a collection.
+
+For a scalar, a slot keeps one flag, "changed since you last looked", and reads the value when it is asked:
+
+.The slot of a scalar binding
+[source,java]
+----
+include::{flow-main}/AbstractScalarBinding.java[tag=poll,indent=0]
 ----
 <1> A subscriber is not told about a value equal to the last one it received.
 
@@ -182,6 +205,7 @@ include::{flow-test}/BindingTests.java[tag=emf,indent=0]
 
 A many-valued feature is bound as an unmodifiable copy of its list.
 A subscriber is told that the list changed and reads it again, which is what a screen does on each frame anyway.
+A list binding of the feature, which says what changed, is [.planned]#PLANNED#: <<bindings-collections>> has the list binding, and the bridge to it is not built.
 
 === Closing
 
@@ -196,6 +220,173 @@ include::{flow-test}/BindingTests.java[tag=close,indent=0]
 
 A subscriber that cancels leaves the binding open for the others.
 The owner of a binding closes it, as the owner of any resource does.
+
+Closing a list or map binding completes its subscribers and stops its batches.
+The collection stays as it is, and its own subscribers go on.
+
+[#bindings-collections]
+=== Lists and maps
+
+A binding whose value is a list tells its subscribers that the list changed, and not what changed in it.
+A screen that draws the whole list on each frame needs no more.
+A page in a browser, a list of a thousand rows and a copy of the list on another machine need more: they patch what they have, and for that they need the changes.
+
+==== One model of change
+
+At the lowest level every feature is a collection, and a feature with one value is a collection of at most one, as <<lang-types>> says: every value is a sequence.
+A list is a map keyed by position, whose put and remove may shift the keys after them.
+So the changes of a map, a list and a scalar are of the same three kinds: clear, put and remove.
+
+[cols="2,2,3",options="header"]
+|===
+|Change of a map |Change of a list |What it does to a list
+
+|`Clear`
+|`Clear`
+|Removes every element. A batch that starts with it is a reset.
+
+|`Put(key, value)`
+|`Add(index, element)`
+|Puts with a shift: inserts, and the elements at and after the index move up.
+
+|`Put(key, value)`
+|`Set(index, element)`
+|Puts with no shift: replaces the element there.
+
+|`Remove(key)`
+|`Remove(index)`
+|Removes with a shift: the elements after the index move down.
+
+|
+|`Move(from, to)`
+|Removes and puts again as one change, as EMF's `move` does, so that a target keeps what it knows of the element, such as the row it drew for it.
+|===
+
+A scalar is the case where every change is a reset.
+That is why a scalar binding keeps only the latest value: a reset makes everything before it irrelevant.
+
+==== Reactive collections and their bindings
+
+A `ReactiveList` is a `List` that publishes its changes one at a time, and a `ReactiveMap` is a `Map` that does the same.
+Each is useful on its own, wherever code wants a collection that can be followed.
+
+A list binding has a reactive list as its value, and publishes batches of the list's changes:
+
+.A list binding publishes batches of changes
+[source,java]
+----
+include::{flow-main}/ListBinding.java[tag=list-binding,indent=0]
+----
+
+.And so does a map binding
+[source,java]
+----
+include::{flow-main}/MapBinding.java[tag=map-binding,indent=0]
+----
+
+So a subscriber chooses its grain: the binding for what changed since it last looked, in one batch, or the collection for each change on its own.
+
+.A list binding starts with a reset and then says what changed
+[source,java]
+----
+include::{flow-test}/CollectionBindingTests.java[tag=list-first,indent=0]
+----
+<1> The first batch is a reset: a clear, then the list at subscription.
+<2> Changing the list is changing the binding. There is no setter beside the list's own methods.
+<3> Setting an element equal to the one there changes nothing, and nobody is told, as with a scalar.
+
+Like the value of a scalar binding, a collection holds no nulls.
+A list with an absent element is not a list with a hole: absent is empty, as <<lang-types>> says.
+
+==== Back pressure, again
+
+A slot of a collection keeps the changes its subscriber has not been told about, and a subscriber with demand gets them all as one batch.
+
+.On a pump, a subscriber gets one batch per look
+[source,java]
+----
+include::{flow-test}/CollectionBindingTests.java[tag=list-batch,indent=0]
+----
+<1> Three changes, and nothing has been delivered.
+<2> The pump is drained, and the subscriber gets the three changes as one batch.
+
+What a slot keeps is bounded.
+When the changes a subscriber has missed are more than a reset would be, the slot drops them and keeps a reset instead, read from the collection when the subscriber next asks:
+
+.Keeping a change for a subscriber
+[source,java]
+----
+include::{flow-main}/ChangePublisher.java[tag=add,indent=0]
+----
+<1> A reset is pending, and it will be read from the collection as it is then, which includes this change.
+<2> The changes outgrew the collection, so a copy of the collection is cheaper.
+
+.Changes that outgrow the list become a reset
+[source,java]
+----
+include::{flow-test}/CollectionBindingTests.java[tag=list-reset,indent=0]
+----
+<1> A subscriber that takes one batch at a time.
+<2> A window of the last three readings: a thousand readings in, almost all of them out again.
+<3> The subscriber asks again, and gets the window as it is now, not two thousand changes.
+
+A slow subscriber of a collection therefore costs at most a copy of the collection, and a slow subscriber of a scalar costs one flag.
+It is the same rule.
+
+A target that patches what it shows applies each change to its own copy, and the copy is equal to the list each time it has caught up:
+
+.Keeping a copy
+[source,java]
+----
+include::{flow-test}/CollectionBindingTests.java[tag=replica,indent=0]
+----
+
+A test applies ten thousand random changes and checks the copy against the list, through a pump, through a slow subscriber, and change by change.
+
+==== Each change on its own
+
+.A reactive list without a binding
+[source,java]
+----
+include::{flow-test}/CollectionBindingTests.java[tag=list-each,indent=0]
+----
+<1> A reactive list on its own, with no binding.
+<2> The first changes are the reset, one at a time.
+
+==== Values computed from a collection
+
+A list binding is a binding, so the computed bindings of `Bindings` apply to it.
+
+.A count that follows a list
+[source,java]
+----
+include::{flow-test}/CollectionBindingTests.java[tag=list-derived,indent=0]
+----
+<1> The list changed, its size did not, and the badge is not told.
+
+==== Maps
+
+.A map binding
+[source,java]
+----
+include::{flow-test}/CollectionBindingTests.java[tag=map,indent=0]
+----
+<1> A put of the value already there changes nothing. So does the removal of a key that is not there.
+
+The entries of a reactive map keep the order in which their keys were first put, so a reset lists them in that order.
+Changes made through the views of a map, its keys, values and entries, are published too.
+
+==== What the first design proposed, and what changed
+
+The design came as one implementation, a map, with the list and the scalar wrapping it.
+The model of change above is that design.
+Three things in the code differ from it.
+
+* *A list is stored as an array, not as a map keyed by integers.* Shifting the keys of a map costs a put for each key after the index. What the three share is the publisher: the slots, keeping changes until they outgrow the collection, and delivery through an executor.
+* *A change of a list is not a change of a map with a shift flag.* A subscriber written for maps would apply a shifting put as a plain put and get a wrong list. So the two kinds of change are separate types, and the table above is where they correspond.
+* *Setting an element to null is not a removal without a shift.* A list with holes has a size that its keys do not tell. The collection refuses nulls instead, as a binding does.
+
+A scalar keeps its own slot with one flag, since a scalar that wrapped a map would deliver a batch with one put, where `Binding<T, T>` promises the value.
 
 [#bindings-capabilities]
 === Bindings that provide capabilities
@@ -267,7 +458,10 @@ The configurations of a system are then the alternatives, and the performance th
 === What is not there yet
 
 * [.planned]#PLANNED# *Bindings that provide capabilities,* with quality attributes, as the section above describes.
-* [.planned]#PLANNED# *List bindings.* A binding of a list tells that the list changed, not what changed in it. A list binding with a second publisher of changes, whose first item is a reset with the whole list, is designed and not built. It matters for targets that patch what they show, such as a page in a browser.
+* [.planned]#PLANNED# *A many-valued feature as a list binding.* The bridge from EMF binds such a feature as a copy of its list. A list binding of the feature, with changes from EMF's add, remove, move and set notifications, and writes that go to the feature, is next. A screen that shows a list kept in a model is its first user.
+* [.planned]#PLANNED# *Operators over collections:* elements mapped, filtered or sorted, keeping the changes, so that a view of a list is patched and not built again.
+* [.planned]#PLANNED# *Old values in changes.* A removal says where, not what was there. A target that keeps an index by element needs what, and has it in its copy.
+* [.planned]#PLANNED# *Very large collections.* A reset is a copy of the whole collection, so streaming a very large sequence is still open, as <<opgraph>> notes.
 * [.planned]#PLANNED# *Input written through a transaction.* An input field's state is a binding already. Writing it to a model should go through a command inside a model transaction: recorded, validated, and rolled back on cancel.
 * [.planned]#PLANNED# *Telemetry of bindings,* with spans per screen and per control, and the sanitizer for values.
 * [.planned]#PLANNED# *Bindings over the wire:* server-sent events for a browser, and notifications for an agent.
@@ -281,3 +475,7 @@ Spreadsheets and dataflow tools, for cells that follow other cells.
 Service Component Architecture, for properties and wires between components, which bindings take one step further: a wired property keeps following its source.
 OSGi services, for required and optional references, their cardinality, and components that come and go as their references do.
 Hystrix and the circuit breakers after it, for a provider that is taken out of use when it fails.
+JavaFX's `ObservableList` and `ObservableMap`, for collections that say what changed in them.
+EMF's notifications, for add, remove, move and set as the changes of a many-valued feature.
+JSON Patch, RFC 6902, whose add, remove, replace and move are the changes of a list, and a candidate for batches sent over the wire.
+The data model of XPath 2.0, for one value as a sequence of one.

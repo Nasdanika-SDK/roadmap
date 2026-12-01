@@ -149,7 +149,9 @@ class BindingTests {
 	void aMappedBindingMapsBothSides() {
 		// tag::map[]
 		ValueBinding<Integer> cents = Bindings.value(1999);
-		Binding<String> label = Bindings.map(cents, value -> "$%d.%02d".formatted(value / 100, value % 100));
+		ScalarBinding<String> label = Bindings.map(
+				cents,
+				value -> "$%d.%02d".formatted(value / 100, value % 100));
 
 		assertThat(label.get()).isEqualTo("$19.99"); // <1>
 
@@ -170,7 +172,7 @@ class BindingTests {
 		// tag::combine[]
 		ValueBinding<Integer> quantity = Bindings.value(2);
 		ValueBinding<Integer> price = Bindings.value(5);
-		Binding<Integer> total = Bindings.combine(quantity, price, (q, p) -> q * p);
+		ScalarBinding<Integer> total = Bindings.combine(quantity, price, (q, p) -> q * p);
 
 		Collector<Integer> collector = new Collector<>(Long.MAX_VALUE);
 		total.subscribe(collector);
@@ -184,7 +186,7 @@ class BindingTests {
 	@Test
 	void aMappedBindingEndsWhenItsSourceEnds() {
 		ValueBinding<Integer> cents = Bindings.value(1999);
-		Binding<String> label = Bindings.map(cents, String::valueOf);
+		ScalarBinding<String> label = Bindings.map(cents, String::valueOf);
 		Collector<String> collector = new Collector<>(Long.MAX_VALUE);
 		label.subscribe(collector);
 
@@ -261,7 +263,10 @@ class BindingTests {
 		EClass account = EcoreFactory.eINSTANCE.createEClass(); // <1>
 		account.setName("Account");
 
-		Binding<Optional<String>> name = Bindings.of(account, EcorePackage.Literals.ENAMED_ELEMENT__NAME, String.class);
+		ScalarBinding<Optional<String>> name = Bindings.of(
+				account,
+				EcorePackage.Literals.ENAMED_ELEMENT__NAME,
+				String.class);
 		Collector<Optional<String>> collector = new Collector<>(Long.MAX_VALUE);
 		name.subscribe(collector);
 
@@ -279,7 +284,7 @@ class BindingTests {
 	@SuppressWarnings("rawtypes")
 	void aManyValuedFeatureIsReadAgainWhenItChanges() {
 		EClass account = EcoreFactory.eINSTANCE.createEClass();
-		Binding<Optional<List>> features = Bindings.of(account, EcorePackage.Literals.ECLASS__ESTRUCTURAL_FEATURES, List.class);
+		ScalarBinding<Optional<List>> features = Bindings.of(account, EcorePackage.Literals.ECLASS__ESTRUCTURAL_FEATURES, List.class);
 		Collector<Optional<List>> frame = new Collector<>(1);
 		features.subscribe(frame);
 

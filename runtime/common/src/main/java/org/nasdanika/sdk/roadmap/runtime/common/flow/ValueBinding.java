@@ -5,7 +5,7 @@ import java.util.concurrent.Executor;
 import java.util.function.UnaryOperator;
 
 /**
- * A binding that holds its value and can be set: the source end of a chain of bindings, and the
+ * A scalar binding that holds its value and can be set: the source end of a chain of bindings, and the
  * state of an input control.
  *
  * <p>
@@ -14,7 +14,7 @@ import java.util.function.UnaryOperator;
  *
  * @param <T> The type of the value
  */
-public final class ValueBinding<T> extends AbstractBinding<T> {
+public final class ValueBinding<T> extends AbstractScalarBinding<T> {
 
 	private static final String NULL_VALUE = "A binding's value is never null: bind an Optional for a value that can be absent";
 

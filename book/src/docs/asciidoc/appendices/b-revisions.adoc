@@ -14,6 +14,10 @@ They are here so that the first cut of the book has its history, and only what i
 |===
 |Date |Decision |Chapters
 
+|2026-12-01
+|List and map bindings are sketched, on one model of change: a value with one element is a collection of at most one, a list is a map keyed by position whose put and remove may shift, and the changes of all three are clear, put and remove, with move added for lists. A binding has two types, of its value and of its items: `Binding<T, E>`. A `ScalarBinding<T>` is `Binding<T, T>`, and `ValueBinding` stays the name of the scalar that can be set. `ReactiveList` and `ReactiveMap` are a list and a map that publish each change, and are useful on their own. A `ListBinding` or `MapBinding` has one as its value and publishes batches of changes, the first a reset. A subscriber's slot keeps changes until they outgrow the collection, and then a reset, so that a scalar is the case where every change is a reset. Revises the design of 2026-11-11, in which a list binding published the list as its value and changes through a second publisher. Of the first proposal, three things are not taken: a list is stored as an array and not as a map, a change of a list is not a change of a map with a shift flag, and a null is refused and does not mean a removal without a shift.
+|<<bindings>>, <<bindings-collections>>, <<opgraph>>
+
 |2026-11-30
 |Fine-tuning is a capital cost, paid once per release, and the context and retrieval an operating cost, paid per request. They compete and complement each other on a continuum, and each task has its own best point, chosen by evaluation, volume of requests and time between releases. In a configuration of a training set, the unit of generation and the number of entries are separate choices, and the number can grow with the size of the unit: a class generated as a whole gets entries by its features, operations and parameters.
 |<<model-tuning>>, <<training-sets>>

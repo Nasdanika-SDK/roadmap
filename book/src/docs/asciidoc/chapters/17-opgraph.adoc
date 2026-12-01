@@ -602,7 +602,7 @@ And four about handles and ports, from <<opgraph-handles>>:
 * How a writer reports a write that was refused, by a policy, a validation or an invariant, since a subscriber returns nothing. A port of its outcome, or errors as values.
 * What completion and an error mean to a writer. Recommended: a writer that completes stops writing and leaves the value as it is, and an error is reported and changes nothing.
 * A direct set beside the writers, for a write that happens once, such as an assignment in a program, which would otherwise need a publisher of one value.
-* Access by index and streaming for very large sequences, so that no port forces a snapshot. This is the design of list bindings with changes, still open in <<bindings>>.
+* Access by index and streaming for very large sequences, so that no port forces a snapshot. List bindings with changes are sketched in <<bindings-collections>>, and their reset is a copy of the whole list, so this is still open.
 
 And two about types and operators, from <<opgraph-layers>>:
 

@@ -1,6 +1,8 @@
 package org.nasdanika.sdk.roadmap.runtime.common.flow;
 
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.Executor;
@@ -15,10 +17,12 @@ import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.common.notify.impl.AdapterImpl;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.EStructuralFeature;
+import org.nasdanika.sdk.roadmap.runtime.common.flow.ReactiveList.ListChange;
+import org.nasdanika.sdk.roadmap.runtime.common.flow.ReactiveMap.MapChange;
 
 /**
- * Factories of {@link Binding}s: values that can be set, values computed from other bindings, and
- * the bridge to EMF notifications.
+ * Factories of {@link Binding}s: values that can be set, lists and maps, values computed from other
+ * bindings, and the bridge to EMF notifications.
  *
  * <p>
  * The operators of {@link org.nasdanika.sdk.runtime.common.flow.Flows} apply to a binding, because a
@@ -48,12 +52,46 @@ public final class Bindings {
 	}
 
 	/**
+	 * A binding of a list that starts with the given elements, delivering to subscribers on the thread
+	 * that changes the list.
+	 */
+	public static <E> ListBinding<E> listOf(Collection<? extends E> initial) {
+		return listOf(initial, null);
+	}
+
+	/**
+	 * A binding of a list that starts with the given elements. The list and the binding deliver to
+	 * their subscribers through the executor.
+	 */
+	public static <E> ListBinding<E> listOf(Collection<? extends E> initial, Executor executor) {
+		return new DefaultListBinding<>(new DefaultReactiveList<>(initial, executor), executor);
+	}
+
+	/**
+	 * A binding of a map that starts with the given entries, delivering to subscribers on the thread
+	 * that changes the map.
+	 */
+	public static <K, V> MapBinding<K, V> mapOf(Map<? extends K, ? extends V> initial) {
+		return mapOf(initial, null);
+	}
+
+	/**
+	 * A binding of a map that starts with the given entries. The map and the binding deliver to their
+	 * subscribers through the executor.
+	 */
+	public static <K, V> MapBinding<K, V> mapOf(Map<? extends K, ? extends V> initial, Executor executor) {
+		return new DefaultMapBinding<>(new DefaultReactiveMap<>(initial, executor), executor);
+	}
+
+	/**
 	 * A binding computed from another: a converter. The new binding follows the source, and closing
 	 * it stops following without closing the source, which it does not own. It ends when the source
 	 * ends.
 	 */
 	// tag::map[]
-	public static <T, R> Binding<R> map(Binding<T> source, Function<? super T, ? extends R> mapper) {
+	public static <T, R> ScalarBinding<R> map(
+			Binding<T, ?> source,
+			Function<? super T, ? extends R> mapper) {
 		Objects.requireNonNull(mapper, "mapper");
 		return derive(() -> mapper.apply(source.get()), source);
 	}
@@ -62,7 +100,7 @@ public final class Bindings {
 	/**
 	 * A binding computed from two others.
 	 */
-	public static <A, B, R> Binding<R> combine(Binding<A> first, Binding<B> second, BiFunction<? super A, ? super B, ? extends R> combiner) {
+	public static <A, B, R> ScalarBinding<R> combine(Binding<A, ?> first, Binding<B, ?> second, BiFunction<? super A, ? super B, ? extends R> combiner) {
 		Objects.requireNonNull(combiner, "combiner");
 		return derive(() -> combiner.apply(first.get(), second.get()), first, second);
 	}
@@ -75,14 +113,14 @@ public final class Bindings {
 	 * @param value Computes the value from the sources' current values. Side-effect free
 	 * @param sources The bindings the value depends on. The new binding ends when all of them have
 	 */
-	public static <R> Binding<R> derive(Supplier<? extends R> value, Binding<?>... sources) {
+	public static <R> ScalarBinding<R> derive(Supplier<? extends R> value, Binding<?, ?>... sources) {
 		return derive(value, null, sources);
 	}
 
 	/**
 	 * As {@link #derive(Supplier, Binding...)}, delivering to subscribers through the executor.
 	 */
-	public static <R> Binding<R> derive(Supplier<? extends R> value, Executor executor, Binding<?>... sources) {
+	public static <R> ScalarBinding<R> derive(Supplier<? extends R> value, Executor executor, Binding<?, ?>... sources) {
 		Objects.requireNonNull(value, "value");
 		return new DerivedBinding<>(value, executor, sources);
 	}
@@ -99,7 +137,10 @@ public final class Bindings {
 	 * @param type The type of the value: the feature's instance class, or {@code List} for a many-valued feature
 	 */
 	// tag::emf[]
-	public static <T> Binding<Optional<T>> of(EObject object, EStructuralFeature feature, Class<T> type) {
+	public static <T> ScalarBinding<Optional<T>> of(
+			EObject object,
+			EStructuralFeature feature,
+			Class<T> type) {
 		return of(object, feature, type, null);
 	}
 	// end::emf[]
@@ -107,20 +148,20 @@ public final class Bindings {
 	/**
 	 * As {@link #of(EObject, EStructuralFeature, Class)}, delivering to subscribers through the executor.
 	 */
-	public static <T> Binding<Optional<T>> of(EObject object, EStructuralFeature feature, Class<T> type, Executor executor) {
+	public static <T> ScalarBinding<Optional<T>> of(EObject object, EStructuralFeature feature, Class<T> type, Executor executor) {
 		Objects.requireNonNull(object, "object");
 		Objects.requireNonNull(feature, "feature");
 		Objects.requireNonNull(type, "type");
 		return new FeatureBinding<>(object, feature, type, executor);
 	}
 
-	private static final class DerivedBinding<R> extends AbstractBinding<R> {
+	private static final class DerivedBinding<R> extends AbstractScalarBinding<R> {
 
 		private final Supplier<? extends R> value;
 		private final List<Follower> followers;
 		private final AtomicInteger live;
 
-		DerivedBinding(Supplier<? extends R> value, Executor executor, Binding<?>[] sources) {
+		DerivedBinding(Supplier<? extends R> value, Executor executor, Binding<?, ?>[] sources) {
 			super(executor);
 			this.value = value;
 			this.live = new AtomicInteger(sources.length);
@@ -185,7 +226,7 @@ public final class Bindings {
 
 	}
 
-	private static final class FeatureBinding<T> extends AbstractBinding<Optional<T>> {
+	private static final class FeatureBinding<T> extends AbstractScalarBinding<Optional<T>> {
 
 		private final EObject object;
 		private final EStructuralFeature feature;
@@ -221,6 +262,50 @@ public final class Bindings {
 		@Override
 		protected void onClose() {
 			object.eAdapters().remove(adapter);
+		}
+
+	}
+
+	private static final class DefaultListBinding<E> extends ChangePublisher<ListChange<E>, List<ListChange<E>>> implements ListBinding<E> {
+
+		private final DefaultReactiveList<E> list;
+
+		DefaultListBinding(DefaultReactiveList<E> list, Executor executor) {
+			super(list, list::reset, ChangePublisher::batch, executor);
+			this.list = list;
+			list.attach(this);
+		}
+
+		@Override
+		public ReactiveList<E> get() {
+			return list;
+		}
+
+		@Override
+		protected void onClose() {
+			list.detach(this);
+		}
+
+	}
+
+	private static final class DefaultMapBinding<K, V> extends ChangePublisher<MapChange<K, V>, List<MapChange<K, V>>> implements MapBinding<K, V> {
+
+		private final DefaultReactiveMap<K, V> map;
+
+		DefaultMapBinding(DefaultReactiveMap<K, V> map, Executor executor) {
+			super(map, map::reset, ChangePublisher::batch, executor);
+			this.map = map;
+			map.attach(this);
+		}
+
+		@Override
+		public ReactiveMap<K, V> get() {
+			return map;
+		}
+
+		@Override
+		protected void onClose() {
+			map.detach(this);
 		}
 
 	}
