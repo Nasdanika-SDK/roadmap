@@ -108,6 +108,8 @@ describe(format, budget)          // <4>
 
 The description is a publisher, as the members of a type are.
 
+Decided on 2026-12-08: types and operators describe themselves through one `Described`, and Java types may be adapted to it.
+
 *Providers.*
 Ecore and Meta come first.
 A program also needs a library, and the `EList` and `EMap` of Ecore are not enough, so the third provider is Java, for selected classes: maps, lists and other collections, and streams, which are enough for a simple program.
@@ -170,6 +172,118 @@ The operations of a type are a map binding keyed by an operation key, a record o
 * *An instance is a typed reference.* The arguments of a reified type come from the program or the feature through which an object was reached, and travel with the reference, as <<opgraph-assessment>> says. So an `Instance` is that pair: a Java value, an EObject or a Meta object, with its type as reached. A string from Java and an object of a model are then instances alike.
 * *Values and entities still differ.* Ecore separates a data type, whose values have no identity and are written as text, from a class, whose objects have identity and features. The difference matters to equality, and to what a waypoint copies and what it refers to, so it stays, as value types and entity types. A waypoint copies a value and refers to an entity.
 
+[#lang-reclassification]
+===== Instances that change type
+
+An idea of 2026-12-08, from the author, and not a decision.
+
+Since the members of a type are bindings, a type can change while a program runs.
+The idea goes one step further: an instance can change its type, and the program sees it happen and acts on it.
+The author's examples:
+
+* *A level, and a boost.* In a game, a player who reaches the next level gains abilities for good, and a boost gives some of them for a while.
+* *A line that is crossed.* A warship that passes a point changes from tactical to strategic, and other protocols apply to it from then on.
+* *A level of alert.* DEFCON changes, at once, what everyone at that level may do.
+
+Java has nothing like it.
+An object never changes its class.
+A Java agent, as monitoring products use, can redefine a loaded class through `java.lang.instrument`, but only the bodies of its methods, and the code that is running is not told.
+
+*An assessment, as of 2026-12-08.*
+
+* *Half of it is decided already.* The members of a type are bindings, and a renamed member is re-keyed, as <<lang-reactive-types>> says, so a type that changes is what "reactive throughout" means. What is new is an instance whose type changes.
+* *Two types for an instance, as in Java.* An instance is a typed reference: a value with its type as reached, from the feature or the program that reached it. That type stays fixed, as the declared type of a variable does in Java. Beside it, the type the instance is classified as now is a binding, always a subtype of the type as reached. A program checked against the type as reached stays correct whatever the instance becomes, and only what it reached through a narrower type can go away.
+* *Reclassify within closed subtypes.* A type that closes its subtypes says which states an instance may move between: a draft, a submitted and an approved application. A program narrows with a switch over them, which the checker knows to be exhaustive. Research on reclassification in statically typed languages keeps them sound with this restriction.
+* *Handles end, and do not break.* A handle is obtained under the policy of the moment, as <<opgraph-handles>> says. When an instance leaves the type a handle was obtained through, the handle's ports end, as an operand ends in <<lang-completion>>, and its writers are refused. So a change of type is a case of what the design handles already. _Revised on 2026-12-08:_ a handle ends only when its feature goes away, since a feature that moves between types keeps its proxy, as the author decided below. _Revised later the same day:_ a feature is replaced when the type changes, so a handle to the one replaced ends, as this point first said.
+* *One pump, so no race.* A change of type and an invocation are both commands on the pump, so one comes before the other. An operation with an effect is checked against the type at the moment it is invoked, and never between the two.
+* *A change of type is an event, and it is recorded.* It is kept in a waypoint, like any other value. An audit can then answer why an agent could invoke `disburse` at 10:02: the application was approved at 10:01, by whom, and on what event.
+* *Coordinates are the triggers.* The warship is a subject whose coordinate left a region, in the sense of <<lang-coordinates>>: a jurisdiction is a dimension, and crossing a line is an event of the coordinate. A boost is a classification for a region of time, and it ends when the coordinate leaves the region, as a bid expires. An alert level is a dimension of the coordinate of a scope, in <<lang-scenarios>>, which policy filters read: raising it narrows what every program in the scope may do, and a scenario can play a higher level without raising it.
+* *Kinds and subtypes divide the work.* A kind, in <<core-nano-models>>, is a classification that can stop applying, and it sets values in the structure its host has and never adds to it. So a kind can change what is visible, what is read-only and what a value is, through a policy filter. A change that adds features "wants to be a class", which here is a closed subtype. Kinds change policy and values, and subtypes change structure. _Revised on 2026-12-08:_ a kind may reclassify, as the author decided below.
+* *Agents see their tools follow the state.* Features map to JSON Schema, so the tools offered to an agent for an instance follow its type: an agent is offered `disburse` on an approved application only, and is not offered what it may not do. MCP has a notification that the list of tools changed, which is how a client learns of it.
+* *The uses in an enterprise.* The lifecycle of a document, a claim or an incident, where today the state pattern and checks spread through the code say what each state allows. Data that crosses a border, where other rules apply. Access raised for a while and lowered on its own, as just-in-time access and break-glass access are. A freeze of changes during an incident, which is an alert level.
+* *The cost is small now, and large later.* If the classified type is a binding from the first step, constant for most instances, it costs what a constant binding costs, as <<lang-reactive-types>> says. Adding it after handles, checkers and waypoints assume a fixed type would touch all of them. So the recommendation is to make it a binding in the first step of <<opgraph-order>>, and to leave reclassification itself, its triggers and its checks, until a use asks for them.
+* *It is harder to read.* A program whose instances change type under it is harder to reason about, which is the usual objection to Smalltalk's `become:`. Closed subtypes, an exhaustive switch and a record of every change keep it readable.
+
+Prior art, from memory and not from a search:
+
+* *CLOS:* `change-class` changes the class of an instance, and `update-instance-for-different-class` carries its slots over, which a program can specialize. `update-instance-for-redefined-class` does the same when a class itself changes. The closest to both halves of the idea.
+* *Smalltalk, Python and JavaScript:* `become:`, assigning `__class__`, and `Object.setPrototypeOf`. Dynamic, with no checker.
+* *Fickle:* a language like Java in which objects of state classes, under a root class, are reclassified, and which stays statically typed.
+* *Typestate:* the state of an object as part of its type, as in Plaid, and the pattern in Rust where a transition consumes a value and returns one of another type.
+* *Roles, and dynamic classification in UML:* Object Teams for Java, and instances in UML that gain and lose classifiers, which Ecore does not have.
+* *Context-oriented programming:* layers of behavior activated and deactivated while a program runs. The closest to an alert level.
+* *Entity component systems in games:* an entity gains and loses components, and the systems that apply to it follow. The closest to a boost.
+* *Hot code loading in Erlang:* a process is given `code_change` to convert its state to the new code. Running code that reacts to a change.
+* *HotSwap and `java.lang.instrument` in Java,* and the enhanced redefinition of the JetBrains Runtime: code replaced, and not reacted to.
+* *The state pattern:* what Java programs do today.
+* *Objects as open maps:* JavaScript objects, `ExpandoObject` and `dynamic` in C#, Groovy's `Expando`, and the `__dict__` of Python beside its `__slots__`. Features added by name, with no type.
+* *Gradual typing,* as in TypeScript and Python's type hints: typed and untyped code in one language, with checks where the two meet.
+* *`additionalProperties` in JSON Schema:* a schema that says what it knows and lets the rest through, or not.
+
+Settled on 2026-12-08, by the author, after the assessment above:
+
+* *The type of an instance is a binding from the start.* It is constant for most instances, and part of the first step of <<opgraph-order>>.
+* *A kind may reclassify,* in the same way as coordinates and occupancy do: a kind applies to an instance for a region, and the instance is classified by it while it is in the region.
+
+Being thought about by the author:
+
+* *Several types at once, and no type.* An instance may be classified as several types, or as none: an object that is only a handle, a moniker, or a map of untyped features.
+* *Untyped values go to a map.* If an object with no type is a map of keys to values, as in JavaScript, the values of features that no type of the instance declares go to that map. One language could then be untyped, as JavaScript is, typed with one type, as Java is, or typed with several, so that a program needs no helper classes of its own. Operations would go to a map as well, keyed by the name of the operation and the names of its parameters, with their types where they are given, since a parameter may be untyped too.
+
+*Notes on the author's answers, as of 2026-12-08.*
+
+* *No type is the top type, not the absence of one.* If an instance with no type is an instance of a top type whose features are an open map, every instance is a subtype of it, and "the classified type is a subtype of the type as reached" still holds. An instance reached as the top type may become anything, and one reached through a closed type moves only among its subtypes. So the restriction that keeps programs sound applies exactly where a program relied on a type.
+* *The structure is already there.* Features are a map binding keyed by name. An open map is the same map with no type declaring its keys, so a provider for untyped objects adds no new kind of binding, and a handle to an untyped feature is a handle like any other.
+* *The open map answers what happens to values.* The values of a feature that a type stops declaring stay in the open map, so a boost that ends and comes back finds them, and the open decision on them is settled by this if it is adopted.
+* *Several types need the order of C3.* Two types of one instance may declare a feature of one name. Hiding is already resolved in the order of C3, and a hidden feature is reached by a key that names its type, so several types need only an order among them: the order of their classification, or one declared by the kinds that brought them.
+* *A key with optional types needs a rule of dispatch.* Two operations of one name, one with typed parameters and one with an untyped parameter of the same name, both match a call. The most specific is chosen, as in Java, and the untyped one is the fallback. An operation whose parameters are all untyped is then a JavaScript function.
+* *An untyped feature has no classification, so it fails closed.* Classifications of sensitivity, in <<model-clearance>>, are on features of types. A view for an agent treats a feature that no type declares as withheld unless a policy says otherwise, as errors fail closed in <<iam-conditions>>. Access declarations by name still work on it. _Revised on 2026-12-08:_ the features of the top type are denied to agents as a whole, as the author decided below, which is one rule and not a rule for each feature.
+* *Gradual, with checks at the boundary.* The checker checks what is typed, and a value that comes from the open map into a typed place is checked when it arrives, as gradual typing does. Agents get typed surfaces by default, because their tools are made from types, and an untyped map is for scripts and for data that has no schema yet.
+* *Data before its schema.* An object loaded from JSON with no schema is an open map, and it can be classified later, when a type is inferred or assigned, with no copy. That is how a model can grow from data, which is a use beyond the program.
+
+Settled later on 2026-12-08, by the author, after the notes above:
+
+* *An open map is the features of the top type.* Values are still in features. The subtypes have lists of features that are declared, and the top type has a list that changes, of features that may be untyped. A feature wraps a value.
+* *Client code holds feature proxies.* Features are interfaces, so code deals with proxies of them, whose declaring type and type are bindings. A feature can then move from the top type to a declared type, or back, and gain or lose its type, and code that holds it sees the change. _Revised later the same day:_ a feature is replaced, and does not move, as the author decided below.
+* *Agents never see the features of the top type.* They are denied as a whole.
+* *JSON objects are instances of the top type,* with a feature for each property, and can be classified later.
+
+*Notes on the decision, as of 2026-12-08.*
+
+* *Every value is in a feature, so nothing new is needed below.* Handles, ports, writers and waypoints see features only, whether declared or not. An open map that is not made of features would have needed a second kind of access, and this one does not.
+* *The top type is last in every order of C3.* So a declared feature of a name hides a feature of the top type of that name, by the rule of hiding already decided, and classifying an instance as a type that declares a name moves the feature, and its proxy, from the top type to that type. _Revised later the same day:_ it replaces the binding with a feature.
+* *The top type's features belong to the instance.* A declared feature is a member of a type and is the same for all its instances. A feature of the top type exists for one instance, as an own property of an object does in JavaScript, beside those of its prototype. So the list that changes is a binding of the instance, and the features of the top type, as a type, are empty.
+* *Moving a feature can fail.* A value of the top type that does not fit the type of the feature it moves to, such as text where a date is declared, is converted, refused, or kept in the top type and hidden by the declared feature. That is a decision of its own.
+* *Policy follows the proxy.* Since policy is applied when a handle is obtained, and a proxy may move from the top type, which agents are denied, to a declared type, which they may be allowed, or back, what an agent sees is a binding as well. A feature that moves into the top type disappears from the agent's view, and its handles end for the agent. _Revised later the same day:_ with replacement there is no proxy to follow, and what an agent sees is the features in the map of the instance, which is a binding already.
+* *Denying the top type is simpler than classifying each feature,* and safe by default: what no type declares, no agent sees, and a feature is shown to an agent by declaring it.
+* *Operations can follow the same shape:* the top type has operations of the instance, keyed by name and the names of parameters, with types where given.
+* *EMF has done this for XML.* A document with no schema is loaded into demand-created features of a demand package, and wildcards of XML Schema go into feature maps of `AnyType`, which hold pairs of a feature and a value. Jackson's `@JsonAnySetter` and `@JsonAnyGetter` put unknown properties of a Java object in a map beside its declared ones.
+
+Settled later still on 2026-12-08, by the author, after the notes above:
+
+* *Replacement, not a change of declaring type.* A feature whose type and declaring type change is more confusing than a feature that is replaced, and harder to react to. So a feature does not move between types.
+* *An untyped instance has a map of bindings.* An instance of the top type, or perhaps one with no declared type, has a map of bindings keyed by name. A binding has no declaring type.
+* *A typed instance has features, and a feature extends a binding,* adding its declaring type. When an instance gets a type, the bindings of the names that the type declares are replaced with features of that type.
+* *A name for a member with no declaring type,* such as "slot", was considered, with a feature as its subclass that has a declaring type. A binding is enough, and avoids a name that would sit beside `Binding`.
+
+*Notes on the replacement, as of 2026-12-08.*
+
+* *A replacement is a change the map already publishes.* The members of an instance are a map binding, and setting a key to a new value is one of its changes. A program that reacts to a change of type reacts to that change, with nothing new to learn, and the binding that was replaced ends, as does a handle to it. This is where the first assessment stood, that handles end and do not break.
+* *The value is carried over.* The new feature starts with the value of the binding it replaces, and the change is one event, so nobody sees the name with no value between the two. A value that does not fit the declared type is still open.
+* *It works in both directions.* When a boost ends, its features are replaced with bindings that keep their values, so the boost finds them when it comes back.
+* *Two things are now called a feature.* A feature declared by a type is a member of the type and is the same for all its instances; it is the accessor that <<lang-reactive-types>> describes. A feature of an instance is what that accessor returns for one instance: a binding with a declaring type. EMF tells them apart as `EStructuralFeature` and `Setting`, and CLOS as a slot definition and a slot. A name for each is needed, and "slot" may yet serve for the second.
+* *The top type may not need to be a type.* If an instance with no declared type is an instance with a map of bindings and no features, then the top type is only the bound of "the type as reached" that reclassification needs, and has nothing of its own.
+* *Agents see features only.* A binding with no declaring type is never shown to an agent, which is the rule of denying the top type, said without the top type.
+* *Mixed instances come for free.* A typed instance may keep bindings for names that no type declares, as a JavaScript object of a class may have properties of its own, so data with more in it than its type says is loaded without loss.
+
+ifdef::editor-notes[]
+[IMPORTANT,caption="Editor's note"]
+====
+The assessment, the notes on the author's answers and the prior art were drafted by an assistant on 2026-12-08 and are not reviewed.
+Nothing in this section was built or run.
+====
+endif::[]
+
 [#lang-operators]
 ==== Operators and operands
 
@@ -193,6 +307,66 @@ Reading a feature, setting it and invoking an operation are operators, and so ar
 An operation handle, below, is an operator bound to its object.
 An operator is implemented by a provider, which may be synchronous or reactive.
 A synchronous one, as for `+`, is wrapped in a mapped binding, so that to the virtual machine every operator is reactive.
+
+*Compiled to the runtime's `Operator`.*
+Decided on 2026-12-08: the operators of `lang` compile to the runtime's `Operator`, a construct of a lower level, with input, output and error ports addressed by name, by position or by type, several outputs that are alternatives, and error ports for errors of the business.
+Operands are bound by name at the level of `lang`, and the compiler resolves names to ports.
+How `Operator` is wired is in <<operator-wiring>>.
+
+[#lang-operations]
+===== Operations, wired
+
+An idea of 2026-12-08, from the author, and not a decision.
+
+An operation of `lang` has the shape of the runtime's `Operator`: parameters, which are input ports, returns, of which there may be several, which are output ports, and exceptions, which are error ports.
+The difference is in what can be done with them.
+The parameters, returns and exceptions of an operation describe themselves, and have no methods to bind or connect them, as a `Method` in Java's reflection describes and does not run.
+An `Instance` has a method `wire(Operation, Consumer<Operator>)`, the reactive counterpart of a synchronous `invoke`, which gives the consumer an operator for the operation on that instance to bind and connect.
+Wiring is binding and connecting, which is why it is not called either.
+
+.Wiring an operation of an instance, not compiled
+[source,java]
+----
+account.wire(withdraw, operator -> {                        // <1>
+	operator.input("amount").bind(amounts);                  // <2>
+	ledger.input("entry").bind(operator.output("receipt"));  // <3>
+	notices.input(0).bind(operator.error(InsufficientFunds.class));
+});                                                         // <4>
+----
+<1> `withdraw` is a description, found among the operations of the account's type. The account makes the operator, under the policy of the moment.
+<2> A parameter is an input port, bound to a publisher of amounts.
+<3> A return is an output port, here connected to another operator, `ledger`.
+<4> When the consumer returns, the wiring is complete, and the instance can check it and start the operator.
+
+*An assessment, as of 2026-12-08.*
+
+* *It keeps the split of Java's reflection, for good reasons.* A description is what an agent reads, a checker checks and a policy judges, and it can be handed out freely, since it does nothing. Acting goes through the instance, which is where the policy for that object applies, as a handle is obtained in <<opgraph-handles>>.
+* *One shape from Java methods to diagrams.* Parameters, returns and exceptions are the ports of an `Operator`, so an operation needs no translation to be run, and the operators of `lang` compile to `Operator`, as decided, with nothing between. A wiring script of <<operator-wiring>> can then wire the operations of instances, and not only operators from a catalog.
+* *The descriptive part of a port is there already.* `Operator.Port` has a name and a type and nothing else, and binding and connecting are on its input, output and error ports. So a parameter, a return and an exception of an operation can be ports of that one interface, described through `Described`. `java.lang.reflect.Type` is an interface with one default method, so a type of `lang` can implement it, and a port carries a type of `lang` with no adapter.
+* *Several returns are alternatives, and closure makes them.* Java and Ecore have one return type. A return type that closes its subtypes, as <<lang-reactive-types>> allows, projects to an output port for each subtype, as a switch over them would split it. A declared exception of Java, and an `eException` of Ecore, projects to an error port, matched by type as a `catch` clause matches. An exception that is not declared is a failure of the wiring, `onError`, and not an error of the business.
+* *A consumer, not a return value, because it is a scope.* When the consumer returns, the instance knows that the wiring is complete. It can then settle demand in the second of the ways that the Javadoc of `Operator` lists: check that every output and error port is connected, or turn errors that nobody connected into exceptions, and only then start, without handing the caller a `Component` to start. A callback that bounds a setup is familiar from Spring's `TransactionTemplate` and from `ScopedValue.where(...).run(...)`. It also lets the instance call the consumer later, on the pump, when the operation is resolved asynchronously, as members of a type may be.
+* *Pure and with effects, from the declaration.* A pure operation keeps the latest value of each parameter and is computed again when one changes, `ONE` in the terms of <<lang-joins>>. An operation with an effect uses each complete set of arguments once, `ONCE`, with a waypoint for each invocation, as <<opgraph-handles>> requires. The retention policies are chosen by the instance from what the operation declares, and the caller does not choose them.
+* *Features do not need it.* A feature of an instance is a binding already, read by subscribing and written by writers, so `wire` is for operations.
+* *Reclassification fits.* If the type of an instance changes and an operation goes, or is replaced by one that overrides it, the ports of the operator end, as a replaced feature does. Whether the consumer is called again with the new operator is open.
+* *The name.* "Wire" is recommended. It is what the consumer does, and it is the word of the Javadoc of `Operator`, "the wiring logic", and of the wiring scripts. A wire in the glossary is a drawn connection whose end follows a value, which is a noun and a narrower thing, and the two can live together. Considered: "apply", which this chapter uses for operators and operands and which Java's `Function.apply` makes synchronous; "patch", how modules of a modular synthesizer are connected, but taken by changes and diffs; "open", which suggests something to close; and "harness", as in the wiring harness of a car, apt and obscure.
+* *It is small.* `Operator` is a sketch in the runtime already. What is new is the descriptive side of operations in `lang`, and an implementation of `wire` for each provider, which for Java is a method called when the arguments of an invocation are complete.
+
+This revises <<opgraph-handles>>: the operator that `wire` gives is what an operation handle was, with input ports bound to publishers in place of writers for the arguments, output ports in place of one result port, and error ports.
+
+Prior art, from memory and not from a search:
+
+* *`Method` and `invoke` in Java's reflection,* `MethodInfo.Invoke` in .NET, and `MethodHandle`: a description, and acting on it apart.
+* *LabVIEW:* a function is a node with terminals for its inputs and outputs, and with error in and error out terminals that are wired as the data is.
+* *Callbacks that bound a setup:* Spring's `TransactionTemplate`, `ScopedValue.where(...).run(...)`, and builders that take a lambda, as Kotlin's do.
+* *Patching a modular synthesizer:* modules described by their jacks, and patched with cables.
+
+ifdef::editor-notes[]
+[IMPORTANT,caption="Editor's note"]
+====
+The assessment and the prior art were drafted by an assistant on 2026-12-08 and are not reviewed.
+Nothing in this section was built or run.
+====
+endif::[]
 
 [#lang-joins]
 ===== Joining operands
@@ -341,6 +515,14 @@ A scope may inherit from more than one scope, as an anonymous class in Java sees
 *Markers are in the model.*
 A compiler that generates the OpGraph model leaves markers on it, so that an error, or a step of an execution, is traced to a line and a column of the source.
 
+*A program is a script or a compiled model, and its state is apart.*
+Decided on 2026-12-08: a program is run as a script, as Groovy is, or compiled to a model of OpGraph, as Java is compiled to class files.
+The state of an execution is saved apart from the program, and refers to the OpGraph model.
+
+Which state is kept is the choice of a type of waypoint, decided the same day.
+A script compiled directly to operators runs on transient waypoints, which are not saved, so its execution ends with its JVM.
+A script compiled to a model runs on waypoints that store their state and point to the element of the OpGraph model they belong to, so its execution can continue in another JVM.
+
 [#opgraph-handles]
 ==== Handles and ports
 
@@ -353,7 +535,7 @@ It obtains a *handle* once and uses it, as Java obtains a `VarHandle` for a fiel
 A handle offers *ports*, the points where a program connects to it.
 
 * A feature handle has a *value port*, which is a binding of the value, and it gives out *writers*, subscribers that set it. Each writer is new, since a subscriber may be subscribed to only one publisher, and so each write is attributed to whoever wrote it.
-* An operation handle has a port for each argument, which is a writer, and a *result port*.
+* An operation handle has a port for each argument, which is a writer, and a *result port*. _Proposed on 2026-12-08:_ the operator that `wire` gives, with input, output and error ports, in place of an operation handle, as <<lang-operations>> says.
 
 There is no bare type named handle or port in OpGraph, only feature handles, operation handles and the ports they offer.
 The words agree with diagrams: a port of a diagram node, which React Flow calls a handle, is where a connection attaches, and it maps to a port of OpGraph when a diagram is compiled.
@@ -446,6 +628,85 @@ With every language on one runtime, which languages an agent is offered is an ev
 
 SpEL stays in Java annotations, as <<evaluator-spel>> says, and is not compiled to OpGraph.
 Annotations are written by people or reviewed by them, and they run against Java objects.
+
+[#operator-wiring]
+=== Wiring operators, for agents
+
+[horizontal]
+Capability:: Operators of the runtime that describe themselves to an agent, and a short script in a subset of Java in which the agent wires them, checked before it runs.
+Demonstration:: None yet. An agent is given a catalog of operators, reads their descriptions, and writes a script that wires a cook to a plate and a bin. The script is checked, shown as a diagram, and run.
+Status:: [.planned]#PLANNED#. An idea of 2026-12-08, not a decision.
+Depends on:: The runtime's `Operator`, sketched in its `common` module in December 2026 and not released, the `Described` interface that the runtime plans for operators and their ports, and a catalog of operators, through the capability framework.
+Value and effort:: High for small to medium. It reaches agents before `lang` does, and its parser and checker are the first part of the subset of Java.
+How to help:: Bring a flow that you would want an agent to assemble from parts you trust, and say which parts it may use.
+
+The idea, from the author: expose operators to agents, so that they can inspect them through their descriptions and wire them in a simple language rather than in Java.
+Such a language may be easier for agents than Java, and easier to implement to start with.
+It may be a subset of Java, or close to Java.
+
+The unit that is wired is the runtime's `Operator`.
+It generalizes standard input, output and error to any number of input, output and error ports, addressed by name, by position or by type, as named parameters, Java parameters and `catch` clauses are.
+Several outputs are alternatives, as the outgoing connections of a node in a diagram are.
+An error port publishes errors of the business, such as a failed validation, as items, and an `onError` means that the wiring failed.
+
+.A wiring script, not compiled
+[source,java]
+----
+var cook = catalog.create("cook");                  // <1>
+var plate = catalog.create("plate");
+var bin = catalog.create("bin");
+plate.input("food").bind(cook.output("friedEggs")); // <2>
+plate.input(0).bind(cook.output("omelet"));         // <3>
+bin.input(Burnt.class).bind(cook.error(0));         // <4>
+----
+<1> An operator from the catalog that the agent was given. Nothing else can be made.
+<2> A port by name.
+<3> A port by position, which the checker resolves to a name, so that a trace shows names.
+<4> A port by type, as a `catch` clause matches an exception.
+
+*An assessment, as of 2026-12-08.*
+
+* *The idea has merit, because wiring is a much smaller language than programming.* A wiring script has declarations, ports and connections, and no expressions, control flow or library. The catalog is the library, and the descriptions are its documentation. The large part of the subset of Java, the library that an agent reaches for without asking, as <<opgraph-assessment>> says, is not needed.
+* *It reaches agents before `lang`.* Ports carry a `java.lang.reflect.Type`, so a script can be checked without the type system of `lang`, on the runtime's flows. That puts it ahead of the subset of Java in <<opgraph-order>>, and its parser and checker, with markers at a line and a column, are the first part of that step.
+* *A script is checked before it runs.* The types fit, every output and error port is connected or deliberately turned into an exception, and each position and type resolves to one port. That is the wiring logic that the contract of `Operator` leaves to the layer above it, so that nothing is dropped in silence, and it is the first of the ways of settling demand that its Javadoc lists. The agent gets an error with a line, a column and the names of the ports, which it fixes in a turn.
+* *A script can be reviewed on a drawing.* A script is a graph, so it can be drawn as a diagram and generated from one. A person reviews what an agent wired on a drawing, and the way of working of <<drawn-screens>> applies: draw, run with nothing connected, then connect.
+* *It is safer than code.* The agent composes the operators it was offered and nothing else, as a program of `lang` reaches only what the protocol exposes. With intent on a tool call, in <<tool-intent>>, the script is its own declaration of what it uses.
+* *A subset of Java, not a language close to Java.* Recommended, for the reasons this chapter chose a subset of Java: what is written in it is Java, and agents write Java fluently. It also has an oracle. Facades generated from the descriptions, with a method for each port typed from the port's type, let `javac` check a script in tests, and the checker's verdict is compared with it. A syntax close to Java, such as `cook.friedEggs -> plate.food`, is shorter and loses both.
+* *A parser of its own.* The subset is a few kinds of statement, so a parser written by hand brings no dependency, as Meta's text syntax does.
+
+Considered and not recommended as the language, though each has a place:
+
+* *Tool calls* to create, bind and connect, one call each. No parser is needed and each call is checked as it is made. But it takes many turns, and there is nothing to review until the calls are recorded. It could be a step before the script, recorded into the same model.
+* *JSON or YAML.* The JDK has no parser for either, so it is a dependency outside the foundation, and agents write a graph less reliably in JSON than in code.
+* *DOT or Mermaid.* Compact, and agents know them, but they have no types, and ports are awkward in both.
+
+Settled on 2026-12-08, by the author, after the assessment above:
+
+* *`Operator` is the low level, under `lang`.* The operators of `lang` compile to the runtime's `Operator`. So binding by name only, in <<lang-operators>>, holds at the level of `lang`, and a compiler resolves names to the ports of the operators it makes. Wiring scripts work at the lower level, which is why they can come first.
+* *One `Described`.* Types and operators describe themselves through one `Described`, and Java types may be adapted to it.
+* *`lang` has a module of its own,* with the reactive type system.
+* *A program is a script or a compiled model.* It is run as a script, as Groovy is, or compiled to a model of OpGraph, as Java is compiled to class files. The state of an execution is saved apart from the program, and refers to the OpGraph model.
+
+* *State by type of waypoint.* A script compiled directly runs on transient waypoints, and one compiled to a model on waypoints that store their state and point to its elements, as <<lang-vm>> says.
+
+To be decided: whether the wiring language is part of `lang`, or a module of its own, as the other languages are in <<opgraph-layers>>.
+
+ifdef::editor-notes[]
+[IMPORTANT,caption="Editor's note"]
+====
+The assessment was drafted by an assistant on 2026-12-08 and is not reviewed.
+Nothing in this section was built or run.
+====
+endif::[]
+
+Prior art, from memory and not from a search:
+
+* *Pipelines of the Unix shell:* programs wired by their standard input and output, with standard error apart. The origin of the shape.
+* *Flow-based programming:* components with named ports, wired by a network definition kept apart from the code of the components.
+* *Port maps of VHDL:* ports associated by name or by position, in the same statement.
+* *The graph DSL of Akka Streams, and the Java DSL of Apache Camel:* wiring written in the host language, which its compiler checks.
+* *Side outputs in Apache Beam and Apache Flink:* an operation with several tagged outputs.
+* *Node-RED:* flows wired on a drawing and saved as data.
 
 [#opgraph-changes]
 === Changes in OpGraph
@@ -577,6 +838,7 @@ How operators were made is not the virtual machine's concern, until an execution
 Operators made from the OpGraph model can be.
 Operators that a language made directly can be only if the source and the version of the compiler are saved with the execution.
 So an execution that may outlive its JVM goes through the model, or saves its source.
+_Revised on 2026-12-08:_ it goes through the model, on waypoints that store their state and point to elements of the model, and a script compiled directly runs on transient waypoints, as <<lang-vm>> says.
 
 *Types come first.*
 Types and instances with `describe` can be used alone, and they serve the primary goal before any operator exists: an agent explores models, through providers and policy, in a format it reads.
@@ -673,6 +935,30 @@ And five about ending, coordinates and scenarios, from <<lang-completion>>, <<la
 * What a scope with two parents does when they give a dimension different values: an error, recommended to start, or a rule of order.
 * How a scope says that it is a scenario, and what an operation with an effect does in one: simulated, refused, or given by the scenario.
 
+And four about instances that change type, from <<lang-reclassification>>:
+
+* Whether an instance may be classified as several types at once, and as none, an object that is a handle, a moniker or an open map of untyped features. The author is thinking about it.
+* What happens when the value of a binding does not fit the feature that replaces it: converted, refused, or kept in the binding, which is then not replaced.
+* The order among several types of one instance, for hiding by C3, and the rule of dispatch between operations with typed and untyped parameters of the same names.
+* Who else may reclassify, beside kinds and coordinates: an operation with an effect is recommended, so that it is declared, traced and subject to policy.
+
+Settled on 2026-12-08: the type an instance is classified as is a binding from the start, constant for most instances, and a kind may reclassify, in the same way as coordinates and occupancy do.
+Settled later the same day: an open map is the features of the top type, which may be untyped; client code holds feature proxies whose declaring type and type are bindings; agents never see the features of the top type; JSON objects are instances of it.
+Settled later still: features are replaced and do not move; an untyped instance has a map of bindings by name, and a typed one has features, which extend bindings with a declaring type and replace the bindings of the names its type declares.
+
+And five about operations, from <<lang-operations>>, an idea of 2026-12-08:
+
+* The name of `wire`. "Wire" is recommended.
+* Whether the consumer is called once, recommended to start, or again each time reclassification replaces the operation, so that `wire` is a subscription to operators.
+* Whether a type of `lang` implements `java.lang.reflect.Type`, recommended, so that ports carry types of `lang`.
+* What an operation that returns nothing publishes: one item that says it is done, for each invocation, recommended, since an invocation with an effect needs an end with a waypoint, or nothing, completing.
+* Whether an operation of a type, with no instance, is wired from its `Type`.
+
+And two from the replacement:
+
+* Names for a feature declared by a type and a feature of an instance, which the replacement made two things. "Slot" was considered for one.
+* Whether the top type is a type with anything of its own, or only the bound that reclassification needs.
+
 Settled on 2026-11-29: the end of an operand means no more values; a unary operator ends with it, and an operator with several operands ends when no more firings are possible, cancelling the subscriptions that are left. Expiry is driven by events of coordinates in the sense of occupancy, with time as one dimension, the end of which is the end of the journey, and with filters on subscriptions and subscriptions to single dimensions. So a window by time counts the time of the coordinate. The coordinate of an execution is in its scope, and a scope within it derives its occupancy from the scope around it, for alternatives, scenarios and the exploration of designs.
 
 Settled on 2026-11-28: a retention policy is an interface, and correlation is a filter of an operator over its arguments by name. `ONCE` means used, and is one cardinality among others: a count, a quantity drawn down by partial matches, or a condition on the value. The order in which combinations fire is pluggable, with the oldest first by default.
@@ -692,7 +978,7 @@ Ranked by value for effort, counting what each step makes cheaper, and after the
 |===
 |Step |Value |Effort |What it makes cheaper
 
-|Types and instances in `lang`: generic and reified, with the Ecore, Meta and Java providers, a policy filter, handles, and `describe` through the views of the documentation release.
+|Types and instances in `lang`: generic and reified, with the type of an instance a binding, the Ecore, Meta and Java providers, a policy filter, handles, and `describe` through the views of the documentation release.
 |High
 |Medium
 |Agents exploring models, documentation of types, every step below, the enforcement point of IAM, and schemas for agents.

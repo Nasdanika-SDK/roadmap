@@ -69,7 +69,7 @@ OpGraph:: The model of a program that every language on the SDK is compiled to: 
 
 Polymorphic user interface:: A user interface assembled from views chosen by the class of what they show, or by its lineage from another provider, and by the format asked for.
 
-Port (OpGraph):: A point where a program connects to a handle: the value port and the writers of a feature, the argument ports and the result port of an operation. A port carries a sequence, and one value is a sequence of one. A port of a diagram node maps to one. <<opgraph-handles>>.
+Port (OpGraph):: A point where a program connects to a handle: the value port and the writers of a feature, and the input, output and error ports of the operator that `wire` gives for an operation, <<lang-operations>>. A port carries a sequence, and one value is a sequence of one. A port of a diagram node maps to one. <<opgraph-handles>>.
 
 Provider:: An implementation behind an interface that views are written against: TamboUI is a provider of the terminal context.
 
@@ -78,6 +78,8 @@ Pump:: The runtime's queue of work drained by one thread at a time. The realm of
 Reactive enterprise:: An enterprise model used to route information: a model changes, and stakeholders whose view changed get the new view, at a pace by role. <<reactive-enterprise>>.
 
 Realm:: A space of state that is reached only through commands, so that its rules hold.
+
+Reclassification (lang):: An instance changing the type it is classified as while a program runs, a binding that stays a subtype of the type it was reached as, which does not change. Triggered by kinds and coordinates as occupancy is. <<lang-reclassification>>.
 
 Reset:: A batch of changes that starts with a clear and holds the whole collection: the first item of a list or map binding, and what a subscriber that fell behind gets instead of a backlog.
 
@@ -94,6 +96,8 @@ Surface:: A context that is an area: a terminal in cells, a diagram page in pixe
 Target state:: The North Star drawn area by area: what people, teams and agents will be able to do, and what stands in each place today.
 
 Technology model:: A model of what a system or a format holds, in its own terms, for reading and writing.
+
+Top type (lang):: The type of which every instance is an instance, and perhaps only the bound that reclassification needs. An instance with no declared type has a map of bindings by name, with no declaring type, which are never shown to agents; when it gets a type, the bindings of the names the type declares are replaced with features, which extend bindings. An object loaded from JSON with no schema is such an instance. <<lang-reclassification>>.
 
 Transition state:: A state between the baseline and the target at which one can stop and still have something that works.
 
