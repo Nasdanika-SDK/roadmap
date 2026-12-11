@@ -400,6 +400,7 @@ Predefined retention policies:
 A retention policy is an interface, not a single function, since it says several things: what the operand keeps when a value arrives and what it lets go, whether it is ready, whether an arrival causes a firing, and what a firing takes from it and what it leaves.
 The predefined policies are implementations of it.
 Since every value is a sequence, an operand that gives several values gives one sequence, and the operator does not change.
+_Revised on 2026-12-09:_ retention is a mapping that aggregates, ahead of the port, as <<lang-retention-mapping>> says.
 
 *Correlation is a filter.*
 Retention decides what each operand holds.
@@ -446,6 +447,67 @@ A filter that compares a property of each operand also lowers into the expressio
 When several combinations pass a filter, one has to be chosen, and the oldest first is the predictable default, with the order pluggable for cases such as an order book.
 A car that takes its tires one at a time and an assembly that takes four tires in one firing are both possible: the first is a capacity on the car, and the second is a count of values that one operand gives to one firing.
 And a value that nothing correlates with stays until its retention policy lets it go, at which point it should be reported and not dropped in silence, as the aggregator of Enterprise Integration Patterns reports a group that timed out.
+
+[#lang-retention-mapping,reftext="Retention as aggregating mapping"]
+*Retention as aggregating mapping.*
+A change of design from the author, on 2026-12-09, to be made first in the runtime's `Operator`.
+Retention is not a policy inside the operator.
+It is a mapping that aggregates: a publisher emits single items, and a retention mapper receives them and assembles them into a sequence, as the retention policy says.
+It keeps a window to its size, or removes the items that are further than some distance from the item that just arrived: in time, or in space or jurisdiction, by a predicate over the coordinates of the two.
+The mapper may emit a new aggregate each time, a list, or be a binding that emits the changes, set, add and remove, of a reactive list.
+An operator consumes an item by removing it, with `Iterator.remove()` or `List.remove()`.
+
+So an input port declares that it takes several values, with a multiplicity, and the retention mapper assembles that input.
+A predictor such as a regression says that it takes a sequence of at least 10 items and at most 25.
+Its mapper emits the first binding when it has 10 items, and keeps at most 25 after that.
+The ports of `Operator` get a lower and an upper bound, and their publishers carry `List<X>` in place of `X`.
+This fits `lang`, where a scalar is a sequence of one.
+
+*An assessment, as of 2026-12-09.*
+
+* *Ports become typed elements.* A port with a type and bounds is what a feature and a parameter of `lang` are, so a port, a parameter and a feature say multiplicity in one way, as `ETypedElement` does in Ecore. A port of one value is the case with both bounds 1.
+* *The bounds say readiness and capacity.* The lower bound is when an input is ready, and the upper bound is how much it holds. Both are descriptions, so an agent and a checker read "10 to 25" from the port, and a checker can compare a mapper with the port it feeds.
+* *A default mapper follows from the bounds.* An input that keeps the last _n_ values needs no policy written, since the upper bound says _n_. A mapper is written only for what bounds cannot say: a window by time or by another distance, or an order other than the oldest first.
+* *The retention mapper is composable and lives on the connection.* It is a processor of its own, tested alone and used outside operators, such as for a view of the last 25 readings. A diagram already puts the retention policy on the connection that reaches a port, which is where a mapper sits. The operator is simpler: it sees a sequence.
+* *The binding is the form to choose.* A binding is a supplier and a publisher, so an operator that wants a snapshot reads the current list, and one that computes incrementally, such as a running regression, applies the changes. The value of a `ListBinding` of the runtime is a `ReactiveList`, which can be changed, so consumption by `remove` comes with it, and the mapper sees the removal as a change and knows what it holds. One form serves both, and emitting a new list each time is not needed beside it.
+* *`ONE` and `ONCE` become one bound and two acts.* Both hold one value. The difference is whether the operator removes it after a firing, so consumption is the act of the operator, which matches the defaults already decided: an operation that only computes reads, and one with an effect consumes. A partial fill sets the item to what is left, with `set`, and the lineage of fills is kept as before.
+* *Eviction needs events of coordinates as well as arrivals.* A window by time shrinks when time passes and nothing arrives, and a bid expires at noon whether or not another bid comes. So a mapper by distance subscribes to the coordinate, as in <<lang-coordinates>>, and measures from the current coordinate, of which the newest item is a special case.
+* *What retention no longer says goes elsewhere.* Whether an arrival causes a firing, such as a payment that fires on a request and not on a change to the account, is a declaration of the port, or of the operator. Correlation across operands and the order of combinations stay filters and orders of the operator, over the sequences it is given, and their cost is still the product of what the inputs hold.
+* *Evicted items are reported.* A mapper that lets an item go reports it, as before. A mapper can itself be an `Operator`, with an input of items, an output of the binding, and an output of the items it evicted, so that the wiring logic connects the evicted items or turns them into exceptions, as for any port.
+* *Outputs carry sequences too, and empty is done.* An output that publishes `List<X>` gives several values in one production, and the mapper of the input it reaches takes them as items. An empty sequence is a production with no values, which is what an operation that returns nothing publishes for each invocation, so that open decision has an answer.
+* *Ending is the end of the binding.* An input whose upstream ended completes its binding and keeps what it holds, and it can still contribute while it holds enough for its lower bound, which is the question that <<lang-completion>> asks of a retention policy.
+* *One mutable list, two writers, one realm.* The mapper adds and evicts and the operator removes, on one list. That is safe on the pump, in the realm of the binding, and each change is recorded.
+* *The cost is to Java callers of `Operator`.* A port of one value is a publisher of lists of one. Keeping the type of a port the type of its elements, with the bounds beside it, as Ecore keeps `eType` beside its bounds, keeps descriptions short, and a convenience for ports with both bounds 1 keeps simple wiring simple.
+
+_Revised on 2026-12-09:_ this replaces the retention policy as an interface inside the operator, which the paragraphs above describe, and the predefined policies become mappers, or bounds and acts of the operator.
+
+Settled on 2026-12-09, by the author, after the assessment above:
+
+* *A mapper is an `Operator`,* with an output of the items it evicted, beside the output of its binding.
+* *An empty sequence means done,* as `Mono<Void>` and `CompletionStage<Void>` do: it is what an operation that returns nothing publishes for each invocation.
+* *A mapper has a context input,* which carries time and the other coordinates. It reacts to a change of the coordinate by evicting items, whether or not an item arrived.
+* *A mapper may keep shadow items.* It may hold more than it shows: with an upper bound of 25, it may hold 50 items, or all that were emitted so far, and show only 25. When an item is consumed, one is added from the shadow buffer. _Revised later the same day:_ by demand, and not by a buffer, as settled below.
+
+*Notes on the decisions, as of 2026-12-09.*
+
+* *Done is an item, not the end.* `Mono<Void>` says done by completing, since it is one call. An operator serves many invocations, so each says done with an empty sequence of its own, with its waypoint, and the stream goes on. A failure is an item on an error port, as before.
+* *The context input is bound from the scope by default.* The coordinate of an execution is in its scope, as <<lang-scenarios>> says, so the wiring logic binds the context input of a mapper to it unless the input was bound otherwise. A scenario then plays a mapper at another time, or in another jurisdiction, with no change to the wiring. The context input holds the latest coordinate, which is an input with both bounds 1 that the mapper reads and does not consume.
+* *Two disciplines, a window and a queue.* An input that only reads, such as the regression's, keeps the newest items, and an arrival pushes the oldest out, so it needs no shadow items. An input that consumes, such as orders taken one at a time, shows the head of a queue and is refilled from it, which is where shadow items serve. Which discipline an input has follows from whether its operator consumes.
+* *What is shown is the first items of the buffer, in the mapper's order.* The oldest first by default, and the best price first for an order book, as a market shows the top levels of its book and holds the rest. Promotion on consumption follows the same order.
+* *Eviction applies to the shadow buffer too.* An item that expired while in the shadow is evicted and reported, and is never promoted. Otherwise an expired bid would reach the operator.
+* *A bounded shadow buffer is demand.* When the buffer is full, the mapper can stop requesting from its source, since `Flow` lets a subscriber say how many items it wants. A source that honors demand then is the shadow buffer, and the mapper holds nothing extra. A buffer is needed for a source that does not wait, and what happens when it is full, the oldest or the newest evicted and reported, is a choice of the mapper.
+
+Settled later on 2026-12-09, by the author, after the notes above:
+
+* *Shadow items are demand, not a buffer.* A consuming mapper requests as many items as its upper bound, 25, at first, and then as many as were consumed. The publisher decides what to send.
+
+*Notes on demand, as of 2026-12-09.*
+
+* *The order is the publisher's.* Since the publisher decides what to send, the order in which items are promoted, the oldest first or the best price first, is the publisher's, and a mapper that consumes keeps no order of its own.
+* *An eviction is replaced as a consumption is.* An item evicted because the coordinate moved, such as a bid that expired, leaves a gap as a consumed item does, so the mapper requests one more for it. An item already sent cannot be taken back, so it is evicted and reported, and its replacement requested.
+* *A reading window requests everything.* The regression's input keeps the newest items and needs every one that arrives, so it requests without limit and pushes the oldest out. Demand bounds only an input that consumes.
+* *A buffer is an operator of its own.* A source that does not honor demand, such as events that arrive when they happen, is put behind a buffering operator, as `onBackpressureBuffer` does in Reactor, where the wiring needs one. Its overflow, the oldest or the newest evicted and reported, is that operator's, and the mapper stays simple.
+* *Outstanding demand is state.* An execution that continues in another JVM has to request again what was requested and not received, so the demand of a mapper is kept in its waypoint, with what it holds.
 
 [#lang-completion]
 ===== The end of an operand
@@ -946,12 +1008,21 @@ Settled on 2026-12-08: the type an instance is classified as is a binding from t
 Settled later the same day: an open map is the features of the top type, which may be untyped; client code holds feature proxies whose declaring type and type are bindings; agents never see the features of the top type; JSON objects are instances of it.
 Settled later still: features are replaced and do not move; an untyped instance has a map of bindings by name, and a typed one has features, which extend bindings with a declaring type and replace the bindings of the names its type declares.
 
+And five about retention as mapping, from <<lang-retention-mapping>>, of 2026-12-09:
+
+* Whether a mapper emits a list binding only, recommended, or also a new list each time.
+* Where a port says whether an arrival causes a firing: on the port, recommended, since a diagram shows it there, or on the operator.
+* What a mapper by distance measures from: the current coordinate, recommended, with the newest item as a special case, or the newest item only. _Settled on 2026-12-09:_ a mapper has a context input with time and the other coordinates.
+* Whether a mapper is an `Operator`, with an output of the items it evicted, recommended, or a processor of its own kind. _Settled on 2026-12-09:_ an `Operator`.
+* What a full shadow buffer does: stops requesting from its source, recommended where the source honors demand, or evicts and reports the oldest or the newest. _Settled on 2026-12-09:_ shadow items are demand, and a buffer for a source that does not honor demand is an operator of its own.
+* Whether the type of a port is the type of its elements, with bounds beside it, recommended, or `List<X>` itself.
+
 And five about operations, from <<lang-operations>>, an idea of 2026-12-08:
 
 * The name of `wire`. "Wire" is recommended.
 * Whether the consumer is called once, recommended to start, or again each time reclassification replaces the operation, so that `wire` is a subscription to operators.
 * Whether a type of `lang` implements `java.lang.reflect.Type`, recommended, so that ports carry types of `lang`.
-* What an operation that returns nothing publishes: one item that says it is done, for each invocation, recommended, since an invocation with an effect needs an end with a waypoint, or nothing, completing.
+* What an operation that returns nothing publishes: one item that says it is done, for each invocation, recommended, since an invocation with an effect needs an end with a waypoint, or nothing, completing. _Answered on 2026-12-09_ by retention as mapping, if it holds: an empty sequence for each invocation. _Settled the same day_ by the author, as `Mono<Void>` and `CompletionStage<Void>` say done.
 * Whether an operation of a type, with no instance, is wired from its `Type`.
 
 And two from the replacement:

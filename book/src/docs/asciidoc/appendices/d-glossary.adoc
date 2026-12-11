@@ -85,7 +85,7 @@ Reset:: A batch of changes that starts with a clear and holds the whole collecti
 
 Resolve:: To find what implements an element of a diagram. Kept apart from "bind", which is for values.
 
-Retention policy:: How an operand of an operator holds the events that arrive on it: the latest value kept (`ONE`), each value used once (`ONCE`) or with another capacity, a count, a quantity or a condition, all values, or a window, and whether an arrival causes a firing. An interface, of which those are implementations. Which combinations of what operands hold may fire is a filter of the operator. <<lang-joins>>.
+Retention policy:: How an operand of an operator holds the events that arrive on it: the latest value kept (`ONE`), each value used once (`ONCE`) or with another capacity, a count, a quantity or a condition, all values, or a window, and whether an arrival causes a firing. An interface, of which those are implementations. Which combinations of what operands hold may fire is a filter of the operator. <<lang-joins>>. Since 2026-12-09, a mapping ahead of a port with bounds, which aggregates items into a list binding and from which the operator consumes by removing. The mapper is an operator with a context input of coordinates, an output of evicted items, and, for an input that consumes, demand of its upper bound at first and then of what was consumed or evicted. <<lang-retention-mapping>>.
 
 Sketch:: Code in this repository, built and tested, and not settled.
 
