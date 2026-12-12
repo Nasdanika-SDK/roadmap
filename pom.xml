@@ -5,7 +5,7 @@
 	<groupId>org.nasdanika.sdk.roadmap</groupId>
 	<artifactId>parent</artifactId>
 	<!-- The release of the Nasdanika SDK Runtime the roadmap is built on: what is here comes after it -->
-	<version>2026.11.0</version>
+	<version>2027.2.0-SNAPSHOT</version>
 	<packaging>pom</packaging>
 	<name>Nasdanika SDK Roadmap</name>
 	<description>
@@ -52,7 +52,7 @@
 
 				mvn verify -Dnasdanika.runtime.version=<version installed from the runtime>
 		-->
-		<nasdanika.runtime.version>2026.11.0</nasdanika.runtime.version>
+		<nasdanika.runtime.version>2027.2.0-SNAPSHOT</nasdanika.runtime.version>
 		<!-- TamboUI is 0.x: one property, one place to change, and only the tui, commander and explorer modules see it -->
 		<tamboui.version>0.7.0</tamboui.version>
 		<!--
