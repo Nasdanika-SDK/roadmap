@@ -183,7 +183,8 @@ The SDK book argues them; here they are in one line each.
 After them the book has two parts.
 
 *Runtime* is what comes next in the runtime itself.
-The order of its chapters is the order of dependency: bindings and waypoints go into `common`, widgets are built on bindings, the terminal on widgets, and the commander and the explorer on the terminal and on volumes.
+The order of its chapters is the order of dependency: bindings and waypoints, which have graduated to the runtime's `common` module, widgets built on bindings, the terminal on widgets, and the commander and the explorer on the terminal and on volumes.
+
 Screens drawn in Draw.io, and the list of what is designed and waiting, close the part.
 
 *Models* is the larger and the slower part.

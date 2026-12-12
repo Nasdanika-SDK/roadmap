@@ -23,6 +23,9 @@ the code. Do not trust a chapter over a test: the test runs with every build.
 - **SKETCH**: there is code here, built and tested, and it is not settled.
 - **PLANNED**: designed or intended, not built. A chapter may show code for a planned item. Such
   code was never compiled, and the text says so.
+- **Graduated**: moved to the runtime, in whole or in part, as bindings and waypoints have, to the
+  runtime's `common` module. Its chapter says where the code and its documentation are now, and
+  keeps only what is still planned.
 - The Xcore files in `models/core/sketches`, `models/runtime`, `models/tower` and
   `models/technology` are pre-SDK models kept to be read. They are not part of the build.
 
@@ -35,7 +38,8 @@ the code. Do not trust a chapter over a test: the test runs with every build.
 - Dependencies on the runtime and on third parties have no versions here. The runtime's bill of
   materials manages them. TamboUI is the exception, with its version in the root `pom.xml`.
 - The foundation is Java, EMF core and the OpenTelemetry API. Do not add a reactive library. Flows are
-  `java.util.concurrent.Flow` with the runtime's `Flows` and `Pump`.
+  `java.util.concurrent.Flow` with the runtime's `Flows`, `Pump` and bindings.
+
 - Only `runtime/tui`, `runtime/commander` and `runtime/explorer` may import TamboUI. Neutral terminal widgets are written
   against `TerminalContext` in `runtime/widget`.
 - Tabs for indentation in Java. Keep lines that a chapter quotes short: the PDF wraps a listing line

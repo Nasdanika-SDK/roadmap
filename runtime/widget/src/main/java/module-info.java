@@ -8,7 +8,6 @@ import org.nasdanika.sdk.runtime.common.capability.CapabilityFactory;
 module org.nasdanika.sdk.roadmap.runtime.widget {
 
 	requires transitive org.nasdanika.sdk.runtime.common;
-	requires transitive org.nasdanika.sdk.roadmap.runtime.common;
 
 	exports org.nasdanika.sdk.roadmap.runtime.widget;
 	exports org.nasdanika.sdk.roadmap.runtime.widget.markdown;

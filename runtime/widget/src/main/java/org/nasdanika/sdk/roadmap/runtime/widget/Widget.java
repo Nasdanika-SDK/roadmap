@@ -13,7 +13,7 @@ package org.nasdanika.sdk.roadmap.runtime.widget;
  * <p>
  * State that outlives one rendering, such as a scroll position or a selection, is not the widget's.
  * The screen owns it and the widget reads it, usually through a
- * {@link org.nasdanika.sdk.roadmap.runtime.common.flow.Binding}.
+ * {@link org.nasdanika.sdk.runtime.common.flow.Binding}.
  *
  * @param <R> What rendering gives back, specific to the format: nothing, the rows used in a
  * terminal, the elements built in a document model for further refinement

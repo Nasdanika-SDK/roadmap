@@ -158,7 +158,7 @@ The operations of a type are a map binding keyed by an operation key, a record o
 * *One color, not two.* With a synchronous and a reactive flavor of everything, every type, method and caller has to choose, which is the problem of colored functions as an API. With one, the only boundary is where code in plain Java reads the current value.
 * *Constant bindings keep it small.* Most of what a type has does not change once it is loaded: the features of an EClass, the operations of a Meta class. A binding that is complete when made, with nothing to notify, costs about what returning the value costs, so the machinery of reactivity is paid for only where something changes or loads asynchronously.
 * *Current is not complete.* For what loads asynchronously, such as the columns of a table, the current value may be empty yet. Tests, the command line and callers in plain Java need one sanctioned way to settle and then read: run the pump until it settles, then read the binding, on the pump and not from any thread, as the realm of a binding requires.
-* *Members are list bindings and map bindings.* The instances of a closed type are a list binding, in their order. Features, parameters and operations are map bindings, which are sketched in <<bindings>>, so `lang` starts on them and not on snapshots.
+* *Members are list bindings and map bindings.* The instances of a closed type are a list binding, in their order. Features, parameters and operations are map bindings, which are in the runtime's `common` module (<<bindings>>), so `lang` starts on them and not on snapshots.
 * *The key is derived, so the two places cannot disagree.* A keyed map binding takes a member and keys it by the member's own name or signature, with no way to put a member under another key. Then the key is an index and not a second source of truth, and a check that the two are equal has nothing to find. .NET has such a collection, whose keys are taken from its items.
 * *A renamed member is re-keyed.* Decided on 2026-12-01: a name can change, as it can while Meta is edited, and the map then removes the old key and puts the new one, as one change. An operation is re-keyed when its name or a parameter's name or type changes, since parameter names are part of its key.
 * *Inherited members hide, in the order of C3.* Decided on 2026-12-01: all the features of a type merge those of its supertypes, and a feature of one name hides the features of that name further along the order of C3, the order that also serves lineages and names in scopes. So a subtype can redefine a feature it inherits, which Ecore reports as an error.
@@ -974,7 +974,8 @@ And four about handles and ports, from <<opgraph-handles>>:
 * How a writer reports a write that was refused, by a policy, a validation or an invariant, since a subscriber returns nothing. A port of its outcome, or errors as values.
 * What completion and an error mean to a writer. Recommended: a writer that completes stops writing and leaves the value as it is, and an error is reported and changes nothing.
 * A direct set beside the writers, for a write that happens once, such as an assignment in a program, which would otherwise need a publisher of one value.
-* Access by index and streaming for very large sequences, so that no port forces a snapshot. List bindings with changes are sketched in <<bindings-collections>>, and their reset is a copy of the whole list, so this is still open.
+* Access by index and streaming for very large sequences, so that no port forces a snapshot. List bindings with changes are in the runtime's `common` module (<<bindings-collections>>), and
+ their reset is a copy of the whole list, so this is still open.
 
 And two about types and operators, from <<opgraph-layers>>:
 

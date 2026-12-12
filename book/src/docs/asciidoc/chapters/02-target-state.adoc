@@ -158,7 +158,7 @@ Missing:: References by id that the build checks, and the first two repositories
 Target:: A model, a diagram or a graph can be executed, and what it did can be followed on the picture it was drawn as. That holds for a process, for an architecture diagram whose elements have behavior, and for a reactive graph that rolls cost up and carries risk along dependencies.
 Why it matters:: A diagram that only describes a system is correct until the system changes. A diagram that is the system, or drives it, cannot fall behind it.
 Today:: The diagram is a picture and the behavior is in code somewhere else. Workflow engines run what is drawn, in designers of their own. For rolled-up cost and propagated risk the incumbent is a spreadsheet, which is a reactive graph that nobody can review.
-Have:: [.sketch]#SKETCH# <<waypoints>> and <<bindings>>.
+Have:: <<waypoints>> and <<bindings>>, graduated to the runtime's `common` module and not yet in a release.
 Missing:: [.planned]#PLANNED# <<opgraph>>, with diagrams compiled to it, and reactive compute graphs as its programs.
 
 [#agentic-components]
@@ -215,7 +215,7 @@ An assessment of the picture above, as of November 2026.
 
 *Most of it is assembly.*
 Every section has something under "Have", and nothing under "Missing" is an invention.
-The enterprise vocabulary, occupancy, kinds, waypoints and bindings are sketched and tested, the diagram models are released, and the decision models exist before the SDK.
+The enterprise vocabulary, occupancy and kinds are sketched and tested, waypoints and bindings have graduated to the runtime, the diagram models are released, and the decision models exist before the SDK.
 The work is to migrate, connect and demonstrate.
 
 *The incumbent decides the first step.*
@@ -302,8 +302,9 @@ What this pulls:
 
 * *Views by class,* [.planned]#PLANNED#: the function that finds a view for an object by its class, through the capability framework. <<explorer>> has the place where it plugs in.
 * *An AsciiDoc context,* [.planned]#PLANNED# in <<widgets>>, with files split by policy and the `Include` kind.
-* *<<bindings>>,* [.sketch]#SKETCH#: a value in a view is a supplier, which a binding is, so the views written for a static page are ready for a live screen. Widgets and bindings graduate together, since the references are the consumer that the rule of <<taking-part>> asks for.
-* *<<waypoints>>* may come along, if rendering turns out to be a traversal worth recording: which element produced which section. Nothing waits for them.
+* *<<bindings>>,* graduated to the runtime's `common` module in December 2026: a value in a view is a supplier, which a binding is, so the views written for a static page are ready for a live screen. Widgets graduate with the references, which are the consumer that the rule of <<taking-part>> asks for.
+* *<<waypoints>>,* in the runtime's `common` module too, may be used if rendering turns out to be a traversal worth recording: which element produced which section. Nothing waits for them.
+
 
 [#document-model-release]
 ==== The document model

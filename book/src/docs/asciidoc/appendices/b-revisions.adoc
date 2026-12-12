@@ -14,7 +14,12 @@ They are here so that the first cut of the book has its history, and only what i
 |===
 |Date |Decision |Chapters
 
+|2026-12-12
+|The author's decision: bindings and waypoints graduate to the runtime's `common` module, packages `org.nasdanika.sdk.runtime.common.flow` and `org.nasdanika.sdk.runtime.common.waypoint`, in its development version 2027.2.0-SNAPSHOT, and the roadmap's `runtime/common` module is removed, with `runtime/widget` using them from the runtime. The assistant's notes: what the two chapters showed, with its listings, moves to the common module's Zephyr Book, _Matching and Wiring_, as the rule for graduation says; the chapters stay, with their anchors, for what is planned, the history of the design and the open questions, so an item can graduate in part; the items `runtime.binding`, `runtime.binding.list` and `runtime.waypoint` leave <<items>>, and the items that depended on them depend on runtime `common`; in the runtime, `Operator.InputPort.follow` takes a `Binding` in place of a supplier that is also a publisher, and `bind` recognizes a binding by that type; open: whether `Pump` implements `ExclusiveRealm` itself.
+|<<bindings>>, <<waypoints>>, <<direction>>, <<target-state>>, <<opgraph>>, <<items>>, <<building>>
+
 |2026-12-09
+
 |The author's decision that shadow items are demand and not a buffer: a consuming mapper requests its upper bound at first, then as many as were consumed, and the publisher decides what to send. The assistant's notes: the order of promotion is the publisher's; an evicted item is replaced by a request as a consumed one is; a reading window requests without limit; a source that does not honor demand goes behind a buffering operator of its own, which owns overflow; outstanding demand is kept in the waypoint of the mapper.
 |<<opgraph>>
 

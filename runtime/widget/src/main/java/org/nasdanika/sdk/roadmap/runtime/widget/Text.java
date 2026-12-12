@@ -11,7 +11,7 @@ import java.util.function.Supplier;
  *
  * <p>
  * A value is a {@link Supplier}, so a
- * {@link org.nasdanika.sdk.roadmap.runtime.common.flow.Binding} is a value: a static format reads it
+ * {@link org.nasdanika.sdk.runtime.common.flow.Binding} is a value: a static format reads it
  * when it renders, and a live one reads it on every frame.
  *
  * @param <C> The type of the context

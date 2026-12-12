@@ -14,13 +14,10 @@ An item has an id that does not change when its title does, so that another plan
 |===
 |Id |Item |Status |Where |Depends on
 
-|`runtime.binding` |Bindings |[.sketch]#SKETCH# |<<bindings>>, `runtime/common` |Runtime `common`
-|`runtime.binding.list` |List and map bindings with changes, and reactive lists and maps |[.sketch]#SKETCH# |<<bindings-collections>>, `runtime/common` |`runtime.binding`
-|`runtime.binding.list.emf` |A many-valued feature of a model as a list binding |[.planned]#PLANNED# |<<bindings>> |`runtime.binding.list`
-|`runtime.binding.capability` |Bindings that provide capabilities, with quality attributes |[.planned]#PLANNED# |<<bindings-capabilities>> |`runtime.binding`
-|`runtime.waypoint` |Waypoints, state, realms, telemetry, observation |[.sketch]#SKETCH# |<<waypoints>>, `runtime/common` |Runtime `common`
-|`runtime.waypoint.git` |Waypoints in Git, and escalation |[.planned]#PLANNED# |<<waypoints>> |`runtime.waypoint`, a Git volume
-|`runtime.widget` |Widgets, kinds and Markdown |[.sketch]#SKETCH# |<<widgets>>, `runtime/widget` |`runtime.binding`
+|`runtime.binding.list.emf` |A many-valued feature of a model as a list binding |[.planned]#PLANNED# |<<bindings>> |Runtime `common` (list bindings)
+|`runtime.binding.capability` |Bindings that provide capabilities, with quality attributes |[.planned]#PLANNED# |<<bindings-capabilities>> |Runtime `common` (bindings)
+|`runtime.waypoint.git` |Waypoints in Git, and escalation |[.planned]#PLANNED# |<<waypoints>> |Runtime `common` (waypoints), a Git volume
+|`runtime.widget` |Widgets, kinds and Markdown |[.sketch]#SKETCH# |<<widgets>>, `runtime/widget` |Runtime `common` (bindings)
 |`runtime.widget.asciidoc` |An AsciiDoc context with files split by policy |[.planned]#PLANNED# |<<widgets>> |`runtime.widget`
 |`runtime.widget.html` |An HTML context with Bootstrap |[.planned]#PLANNED# |<<widgets>> |`runtime.widget`
 |`runtime.widget.interaction` |Actions, selection, input, tree and form |[.planned]#PLANNED# |<<widgets>> |`runtime.widget`
@@ -44,7 +41,7 @@ An item has an id that does not change when its title does, so that another plan
 |`runtime.volume.mail` |A mail folder as a read-only volume, filtered by sender at the server |[.planned]#PLANNED# |<<accounting-intake>> |Runtime `volume`, `runtime.volume.watch`
 |`runtime.volume.projection` |A model as files for any assistant, with writes and commands turned into changes |[.planned]#PLANNED# |<<designed-and-waiting>>, <<direction-audience>> |Runtime `volume`, `model.core.change`, `runtime.cli.commands`
 |`runtime.autosave` |Model auto-save on change recording |[.planned]#PLANNED# |<<designed-and-waiting>> |Runtime `cli`
-|`runtime.graph` |Reactive compute graphs, as programs of OpGraph |[.planned]#PLANNED# |<<designed-and-waiting>> |`runtime.binding`, `runtime.waypoint`, `runtime.opgraph`
+|`runtime.graph` |Reactive compute graphs, as programs of OpGraph |[.planned]#PLANNED# |<<designed-and-waiting>> |Runtime `common` (bindings, waypoints), `runtime.opgraph`
 |`runtime.graph.simulation` |Simulation on drawings: a calculator on each element, deterministic, random or trained, composed into an architecture or a process |[.planned]#PLANNED# |<<graph-simulation>> |`runtime.graph`, runtime Draw.io model, `model.neural` for trained calculators
 |`runtime.graph.learning` |Graphs that learn: four bindings on a connection, nodes that predict, learn, propagate targets or gradients |[.planned]#PLANNED# |<<learning-graphs>> |`runtime.graph.simulation`, `model.neural`
 |`runtime.cli.commands` |Commands over what is built |[.planned]#PLANNED# |<<designed-and-waiting>> |Runtime `cli`
@@ -60,12 +57,12 @@ An item has an id that does not change when its title does, so that another plan
 |`runtime.evaluator.cel` |CEL, the default language of evaluators, compiled to OpGraph and checked against EClasses and Meta classes, with functions for moving through a model |[.planned]#PLANNED# |<<evaluator-cel>> |`runtime.opgraph`, Meta
 |`runtime.evaluator.spel` |SpEL in annotations, first in selection annotations |[.planned]#PLANNED# |<<evaluator-spel>> |Runtime capability framework
 |`runtime.evaluator.js` |JavaScript: a subset compiled to OpGraph, or GraalJS in a sandbox |[.planned]#PLANNED# |<<evaluator-js>> |`runtime.opgraph`
-|`runtime.opgraph.protocol` |Types and instances of `lang`: generic and reified, with the type of an instance a binding, with `describe` in pluggable formats, Ecore, Meta and selected Java classes as providers, policy filters, and feature and operation handles whose ports carry sequences |[.planned]#PLANNED# |<<lang-types>>, <<opgraph-handles>> |Runtime core model, Meta, `runtime.binding`, `runtime.binding.list`
-|`runtime.opgraph` |Operators of `lang`, with operands bound by name, and its virtual machine on a pump, in memory, reactive and checkpointed |[.planned]#PLANNED# |<<lang-operators>>, <<lang-vm>> |`runtime.opgraph.protocol`, `runtime.binding`, `runtime.waypoint`, runtime `common` (`Operator`, which the operators of `lang` compile to)
+|`runtime.opgraph.protocol` |Types and instances of `lang`: generic and reified, with the type of an instance a binding, with `describe` in pluggable formats, Ecore, Meta and selected Java classes as providers, policy filters, and feature and operation handles whose ports carry sequences |[.planned]#PLANNED# |<<lang-types>>, <<opgraph-handles>> |Runtime core model, Meta, runtime `common` (bindings, list bindings)
+|`runtime.opgraph` |Operators of `lang`, with operands bound by name, and its virtual machine on a pump, in memory, reactive and checkpointed |[.planned]#PLANNED# |<<lang-operators>>, <<lang-vm>> |`runtime.opgraph.protocol`, runtime `common` (bindings, waypoints, and `Operator`, which the operators of `lang` compile to)
 |`runtime.opgraph.operations` |Operations of `lang` in the shape of `Operator`, described by their parameters, returns and exceptions, and wired from an instance with `wire`, the reactive counterpart of `invoke` |[.planned]#PLANNED# |<<lang-operations>> |`runtime.opgraph.protocol`, runtime `common` (`Operator`, `Described`)
 |`runtime.opgraph.reclassification` |Instances that change type, on an operation, an event of a coordinate or a kind that applies for a region, recorded in waypoints, perhaps with several types or none and an open map of untyped features, with handles that end when the instance leaves their type and tools for agents that follow it |[.planned]#PLANNED# |<<lang-reclassification>> |`runtime.opgraph.protocol`, `runtime.opgraph`
 |`runtime.opgraph.java` |A subset of Java compiled to OpGraph, tested against `javac` |[.planned]#PLANNED# |<<opgraph>> |`runtime.opgraph`
-|`runtime.operator.retention` |Ports of `Operator` with lower and upper bounds, carrying sequences, and retention mappers, themselves operators with a context input and an output of evicted items, that aggregate items into list bindings by size or by a distance over coordinates, refilled by demand, and from which an operator consumes by removing |[.planned]#PLANNED# |<<lang-retention-mapping>> |Runtime `common` (`Operator`), `runtime.binding.list`
+|`runtime.operator.retention` |Ports of `Operator` with lower and upper bounds, carrying sequences, and retention mappers, themselves operators with a context input and an output of evicted items, that aggregate items into list bindings by size or by a distance over coordinates, refilled by demand, and from which an operator consumes by removing |[.planned]#PLANNED# |<<lang-retention-mapping>> |Runtime `common` (`Operator`, list bindings)
 |`runtime.operator.wiring` |Operators described to agents and wired in a subset of Java, checked before they run |[.planned]#PLANNED# |<<operator-wiring>> |Runtime `common` (`Operator`, `Described`), a catalog of operators through the capability framework
 |`runtime.agent.surfaces` |Surfaces offered to an agent, chosen by evaluation |[.planned]#PLANNED# |<<agent-surfaces>> |`model.tool`, `runtime.inference`, `runtime.evaluator.cel`, `model.core.chart`
 |`runtime.agentic.clearance` |Classifications on features, identifiers as tokens and values withheld in views for agents, and language models requested by clearance, local ones among them |[.planned]#PLANNED# |<<model-clearance>> |`model.core.role`, `runtime.telemetry.sanitizer`, `runtime.inference`
@@ -83,7 +80,7 @@ An item has an id that does not change when its title does, so that another plan
 |`model.core.occupancy` |Occupancy |[.sketch]#SKETCH# |<<core-nano-models>>, `models/core` |`model.core.related`, `model.core.change`
 |`model.core.kind` |Kind |[.sketch]#SKETCH# |<<core-nano-models>>, `models/core` |`model.core.change`, `model.core.occupancy`
 |`model.core.enterprise` |Enterprise |[.sketch]#SKETCH# |<<core-nano-models>>, `models/core` |Runtime core model
-|`model.core.enterprise.reactive` |The reactive enterprise: views emitted to stakeholders as a model changes, at a pace by role |[.planned]#PLANNED# |<<reactive-enterprise>> |`model.core.enterprise`, `model.core.role`, `runtime.binding`, `runtime.ui.views`
+|`model.core.enterprise.reactive` |The reactive enterprise: views emitted to stakeholders as a model changes, at a pace by role |[.planned]#PLANNED# |<<reactive-enterprise>> |`model.core.enterprise`, `model.core.role`, runtime `common` (bindings), `runtime.ui.views`
 |`model.core.document` |Document, with frames of data, in the next release in place of `Documented`, `Section` and `Content` |[.sketch]#SKETCH# |<<core-nano-models>>, <<document-model-release>>, `models/core` |`model.core.enterprise`
 |`model.core.chart` |Chart: a frame of data and its series, as a block of a document, in the next release |[.sketch]#SKETCH# |<<chart-nano-model>>, <<document-model-release>>, `models/core` |`model.core.document`
 |`model.svg.chart` |Charts written to the runtime's SVG model, with a scatter's size, shade and border from columns |[.sketch]#SKETCH# |<<chart-svg>>, `models/svg/chart` |`model.core.chart`, runtime SVG model
@@ -107,8 +104,8 @@ An item has an id that does not change when its title does, so that another plan
 |`model.tower.assembler` |Products on projections of the tower |[.planned]#PLANNED# |<<model-tower>> |`model.tower`, `runtime.ui.browser`
 |`model.tower.decision.whatif` |What-if exploration of decisions against constraints: policies, regulations, technology stacks |[.planned]#PLANNED# |<<target-application>> |`model.tower`, `model.core.kind`, `runtime.ui.browser`
 |`model.tower.accounting.intake` |Statements into the ledger: downloads, notification messages, balances asserted with their sources, proposals from an agent |[.planned]#PLANNED# |<<accounting-intake>> |`model.tower`, `runtime.volume.watch`, `runtime.volume.mail` for messages, `runtime.agentic` for proposals
-|`model.opgraph` |The OpGraph model: programs saved with markers and documented, operator providers that make operators from it, and diagrams compiled to it, as the design before the SDK carries into it |[.planned]#PLANNED# |<<opgraph>>, <<opgraph-layers>> |`runtime.opgraph`, `runtime.waypoint`, `runtime.screens`
-|`model.nsml` |NSML on the SDK |[.planned]#PLANNED# |<<nsml>> |`runtime.waypoint`
+|`model.opgraph` |The OpGraph model: programs saved with markers and documented, operator providers that make operators from it, and diagrams compiled to it, as the design before the SDK carries into it |[.planned]#PLANNED# |<<opgraph>>, <<opgraph-layers>> |`runtime.opgraph`, runtime `common` (waypoints), `runtime.screens`
+|`model.nsml` |NSML on the SDK |[.planned]#PLANNED# |<<nsml>> |Runtime `common` (waypoints)
 |`model.technology` |Technology models: coverage, Excel, Git, GitHub, GitLab, Java, Jira, SQL |[.planned]#PLANNED# |<<technology-models>>, `models/technology` |`runtime.volume.system`
 |===
 

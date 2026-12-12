@@ -18,7 +18,6 @@ names and behavior may change. Nothing is published to Maven Central from this r
 
 | Path | What it is | Status |
 |---|---|---|
-| `runtime/common` | Bindings: values that are read now and followed as they change. Waypoints: the history of an execution, with state, realms and telemetry | Sketch |
 | `runtime/widget` | One API for many formats: views written against kinds, rendered as Markdown, GitHub Flavored Markdown and on a terminal | Sketch |
 | `runtime/tui` | The terminal on TamboUI, and screenshots of screens as SVG | Sketch |
 | `runtime/commander` | Nasdanika Commander: two panels over volumes, with the classic keys | Sketch, usable |
@@ -29,6 +28,10 @@ names and behavior may change. Nothing is published to Maven Central from this r
 | `book` | The book and the site | |
 
 The book describes each item: why, what it is, how it is used, what is not there yet, and how to help.
+
+Bindings and waypoints have graduated: they are in the runtime's `common` module, packages
+`org.nasdanika.sdk.runtime.common.flow` and `org.nasdanika.sdk.runtime.common.waypoint`, and the
+modules here use them from there.
 
 ## Build
 

@@ -9,14 +9,14 @@ import java.util.Optional;
 import java.util.function.Supplier;
 
 import org.junit.jupiter.api.Test;
-import org.nasdanika.sdk.roadmap.runtime.common.flow.Bindings;
-import org.nasdanika.sdk.roadmap.runtime.common.flow.ValueBinding;
 import org.nasdanika.sdk.roadmap.runtime.widget.markdown.GfmContext;
 import org.nasdanika.sdk.roadmap.runtime.widget.markdown.MarkdownContext;
 import org.nasdanika.sdk.roadmap.runtime.widget.markdown.MarkdownKinds;
 import org.nasdanika.sdk.roadmap.runtime.widget.terminal.GridContext;
 import org.nasdanika.sdk.roadmap.runtime.widget.terminal.TerminalContext;
 import org.nasdanika.sdk.runtime.common.capability.CapabilityLoader;
+import org.nasdanika.sdk.runtime.common.flow.Bindings;
+import org.nasdanika.sdk.runtime.common.flow.ValueBinding;
 
 /**
  * The widget API by example: kinds asked for by context type, the formats in the module, and the
