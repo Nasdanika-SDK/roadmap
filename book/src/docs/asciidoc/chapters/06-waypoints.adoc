@@ -19,7 +19,7 @@ What stays here is how the design changed on the way into the SDK, what is desig
 * *Lineage.* A waypoint is a value, as a commit is in Git: it is never changed, it knows its parents, a step forward makes a new one, and two lines of work join in a merge. A retry is a sibling of the failed attempt, which stays in the graph.
 * *Settling as a rule over lineage.* A value that carries its lineage can tell that it has settled: it came back to where it has been with the state it had there. Stopping on the tenth pass or when a budget is spent are rules over the same history.
 * *State.* A state waypoint carries a value that never changes, and a join computes its state from the waypoints it joins.
-* *Realms.* State that cannot be passed by value, such as a resource set, is reached only through commands, over a lock or as tasks of a pump.
+* *Realms.* State that cannot be passed by value, such as a resource set, is reached only through commands, over a lock or on a pump, which is a realm itself.
 * *Telemetry.* A step forward is a child span and a join links to the spans it joins, so the tree of waypoints is the tree of spans.
 * *Observation.* A waypoint knows its parents and not its children. An observed root publishes where the execution arrives and what it leaves, so an execution can be followed forward, and a waypoint that nobody observes pays nothing.
 
@@ -32,7 +32,7 @@ Four things are different here.
 * *No reactive library.* On virtual threads a blocking call is cheap, which is also why `Flows` has no time operators. Methods are synchronous. Work that leaves the process, such as a call to a model provider, returns a `CompletionStage` tracked by the pump. That removed about half of the interface.
 * *Telemetry is in the core.* The OpenTelemetry API is part of the foundation, and the pump already carries the context.
 * *One way to add what a waypoint carries.* `facet(Class)`, as `capability(Class)` is for volumes. Composed interfaces multiply with every facet, so there are none beyond the four in the package.
-* *A package in `common`,* not a module, since the pump should be a realm and bindings may carry waypoints. It becomes a module of its own if it grows.
+* *A package in `common`,* not a module, since the pump is a realm and bindings may carry waypoints. In the sketch, outside the runtime, a realm wrapped a pump. In the runtime, `Pump` implements `ExclusiveRealm`, so the package `flow` depends on `waypoint`. It becomes a module of its own if it grows.
 
 === Designed, not built
 
@@ -112,4 +112,3 @@ With a waypoint per step, "why does this target element exist" is answered by wa
 * Whether a recorder that builds the map of children is part of the package. Here it is a few lines of a test.
 * Whether a waypoint has an identity of its own, or only where it is persisted. Here equality is identity, as it is for commits.
 * Whether the realm's `adapt` needs a snapshot form beside the lens, for a view that is expensive to compute.
-* Whether `Pump` implements `ExclusiveRealm` itself, now that both are in `common`. The sketch could not change `Pump` from outside the runtime, so `Realms.pump` wrapped one, and the runtime still does.
