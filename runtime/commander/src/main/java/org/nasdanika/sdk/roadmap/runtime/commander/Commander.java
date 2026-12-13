@@ -9,13 +9,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-import org.nasdanika.sdk.roadmap.runtime.tui.TamboUIContext;
-import org.nasdanika.sdk.roadmap.runtime.widget.Variant;
-import org.nasdanika.sdk.roadmap.runtime.widget.terminal.TextStyle;
+import org.nasdanika.sdk.runtime.tui.TamboUIContext;
 import org.nasdanika.sdk.runtime.volume.Content;
 import org.nasdanika.sdk.runtime.volume.GenericVolume;
 import org.nasdanika.sdk.runtime.volume.GenericVolume.Entry;
 import org.nasdanika.sdk.runtime.volume.Volume;
+import org.nasdanika.sdk.runtime.widget.Variant;
+import org.nasdanika.sdk.runtime.widget.terminal.TextStyle;
 
 import dev.tamboui.layout.Constraint;
 import dev.tamboui.layout.Layout;

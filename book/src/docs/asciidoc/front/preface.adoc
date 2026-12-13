@@ -52,8 +52,8 @@ The second is how the next step is chosen, which I call gradient ascent: from wh
 
 The book is built on a runtime release and carries its version, {revnumber}.
 The date on the title page says when this copy was built.
-A module graduates from the roadmap to the runtime by dropping `roadmap` from its names: `org.nasdanika.sdk.roadmap.runtime.widget` becomes `org.nasdanika.sdk.runtime.widget`.
-When it does, its chapter leaves this book and its tests become the examples of the runtime's books.
+A module graduates from the roadmap to the runtime by dropping `roadmap` from its names: `org.nasdanika.sdk.roadmap.runtime.widget` became `org.nasdanika.sdk.runtime.widget`.
+When it does, its tests become the examples of the runtime's books, and its chapter keeps only what is still planned, or leaves this book if nothing is.
 
 [NOTE]
 .A first cut

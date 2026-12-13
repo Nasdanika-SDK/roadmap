@@ -30,7 +30,7 @@ Some requests that work, with the paths as they are in this repository:
 Build me a commander for the entries of a zip file, based on the Nasdanika SDK Roadmap, chapter "Nasdanika Commander" and `runtime/commander`. One panel over a `Volume` for the zip file and one over the current directory. Add tests in the style of `CommanderTests`: keys pressed, the screen read from a buffer.
 
 [quote]
-Using `runtime/widget` in the Nasdanika SDK Roadmap, write a view of my `Invoice` class with a section, a table of line items and a total. Render it as GitHub Flavored Markdown and on a 100 by 30 terminal, as `RoadmapViewTests` in `tests/widgets` does, and write both renderings to `target`.
+Using the `widget` module of the Nasdanika SDK Runtime, write a view of my `Invoice` class with a section, a table of line items and a total. Render it as GitHub Flavored Markdown and on a 100 by 30 terminal, as `RoadmapViewTests` in `tests/widgets` does, and write both renderings to `target`.
 
 [quote]
 Add a `Tree` kind to the widget module for `TerminalContext`, following how `Table` is done in `TerminalKinds`. Rows are read only when they are shown. Do not add it for Markdown: a view should find that it is missing and use a nested list.

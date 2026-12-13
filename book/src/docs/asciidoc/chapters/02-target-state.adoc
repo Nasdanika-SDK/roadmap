@@ -187,7 +187,7 @@ Missing:: [.planned]#PLANNED# The tool model, in which MCP is one way to invoke 
 Target:: Status is shown on the architecture diagrams, the same ones that were drawn to design the thing. While it is built: system A is green and done, system B is blue and in progress, system C is amber and at risk. While it runs: the live state of each element. For live monitoring the diagram may be a page in a web portal, drawn with React Flow, where Draw.io is the form for editing.
 Why it matters:: The picture of what was designed, the report of how far it is and the dashboard of how it runs are today three pictures of one system, kept by three groups, and they disagree. One picture with three sources of color does not.
 Today:: A status deck with colored boxes, drawn again every week by hand. Dashboards of an issue tracker, which know work items and not the architecture. Monitoring dashboards, which know hosts and services and not the design.
-Have:: [.available]#AVAILABLE# The Draw.io model, the React and React Flow models, and the telemetry model. [.sketch]#SKETCH# Logical colors in <<widgets>>: success, primary, warning and danger are already what a view names instead of green, blue, amber and red.
+Have:: [.available]#AVAILABLE# The Draw.io model, the React and React Flow models, and the telemetry model. Logical colors in <<widgets>>, graduated to the runtime's `widget` module and not yet in a release: success, primary, warning and danger are already what a view names instead of green, blue, amber and red.
 Missing:: [.planned]#PLANNED# A source of status while building: the work model, or a snapshot of a tracker from <<technology-models>>. Live telemetry and bindings over the wire for status while running. The mapping from a status to the style of an element.
 
 The method's remaining phases need less than it seems, because the repository is Git.
@@ -202,7 +202,7 @@ With occupancy, a system planned for next year and a system retired last year ar
 Target:: An assistant works on the models with the tool that fits the question: an overview in Markdown to get its bearings, CEL for navigation, selection, conditions and computed values, Cypher for questions that cross many relationships, and JavaScript in a sandbox where none of those will do. Which of them it is offered for a kind of task is decided by evaluation. It can work on very large models, with Cypher over reactive graphs, because it is given a semantic context: the part of the model it may see, and no more.
 Why it matters:: A large model does not fit in a context window, and should not be put there. An assistant given files guesses at structure. An assistant given a query language and a bounded view asks, and what it may see is decided by the view and not by its good behavior.
 Today:: Assistants read documents. Text is retrieved from wikis and office files by similarity and placed in the prompt, and the answer is as good as the page that happened to be retrieved, which may be the one nobody kept. Some build a graph by extracting it from text. Here the graph is the source and the text is generated from it.
-Have:: [.sketch]#SKETCH# Markdown from the same views as everything else, in <<widgets>>.
+Have:: Markdown from the same views as everything else, in <<widgets>>, graduated to the runtime's `widget` module and not yet in a release.
 Missing:: [.planned]#PLANNED# CEL and sandboxed JavaScript for models, the Cypher model and engine, the tool model, and the choice of surfaces by evaluation, in <<runtime-models>>. Views that bound what an agent sees, from the mapping language of <<nsml>>. MCP and inference, in <<designed-and-waiting>>. Language models as subjects of access, cleared for some data and not for other, in <<model-clearance>>.
 
 This is where the target state meets the North Star.
@@ -215,7 +215,7 @@ An assessment of the picture above, as of November 2026.
 
 *Most of it is assembly.*
 Every section has something under "Have", and nothing under "Missing" is an invention.
-The enterprise vocabulary, occupancy and kinds are sketched and tested, waypoints and bindings have graduated to the runtime, the diagram models are released, and the decision models exist before the SDK.
+The enterprise vocabulary, occupancy and kinds are sketched and tested, waypoints, bindings, widgets and the terminal have graduated to the runtime, the diagram models are released, and the decision models exist before the SDK.
 The work is to migrate, connect and demonstrate.
 
 *The incumbent decides the first step.*
@@ -302,7 +302,7 @@ What this pulls:
 
 * *Views by class,* [.planned]#PLANNED#: the function that finds a view for an object by its class, through the capability framework. <<explorer>> has the place where it plugs in.
 * *An AsciiDoc context,* [.planned]#PLANNED# in <<widgets>>, with files split by policy and the `Include` kind.
-* *<<bindings>>,* graduated to the runtime's `common` module in December 2026: a value in a view is a supplier, which a binding is, so the views written for a static page are ready for a live screen. Widgets graduate with the references, which are the consumer that the rule of <<taking-part>> asks for.
+* *<<bindings>>,* graduated to the runtime's `common` module in December 2026: a value in a view is a supplier, which a binding is, so the views written for a static page are ready for a live screen. Widgets graduated in December 2026 too, ahead of the references, with the commander and the explorer as the consumers that the rule of <<taking-part>> asks for, and the references are to be their first consumer in the runtime.
 * *<<waypoints>>,* in the runtime's `common` module too, may be used if rendering turns out to be a traversal worth recording: which element produced which section. Nothing waits for them.
 
 

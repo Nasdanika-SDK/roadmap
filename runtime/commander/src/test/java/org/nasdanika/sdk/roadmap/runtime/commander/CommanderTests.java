@@ -13,7 +13,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.nasdanika.sdk.roadmap.runtime.commander.Commander.Mode;
-import org.nasdanika.sdk.roadmap.runtime.tui.Screenshots;
+import org.nasdanika.sdk.runtime.tui.Screenshots;
 import org.nasdanika.sdk.runtime.volume.Volume;
 
 import dev.tamboui.buffer.Buffer;

@@ -10,9 +10,9 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.nasdanika.sdk.roadmap.runtime.explorer.jvm.ModuleViews;
 import org.nasdanika.sdk.roadmap.runtime.explorer.jvm.ModulesVolume;
-import org.nasdanika.sdk.roadmap.runtime.widget.Kinds;
-import org.nasdanika.sdk.roadmap.runtime.widget.markdown.GfmContext;
-import org.nasdanika.sdk.roadmap.runtime.widget.markdown.MarkdownContext;
+import org.nasdanika.sdk.runtime.widget.Kinds;
+import org.nasdanika.sdk.runtime.widget.markdown.GfmContext;
+import org.nasdanika.sdk.runtime.widget.markdown.MarkdownContext;
 
 /**
  * The views the explorer shows, rendered as Markdown: what is browsed in a terminal is also a page

@@ -158,7 +158,6 @@
 								<copy todir="${manuscript.dir}/images" failonerror="true">
 									<fileset dir="${roadmap.root}/runtime/commander/target/screenshots" includes="*.svg"/>
 									<fileset dir="${roadmap.root}/runtime/explorer/target/screenshots" includes="*.svg"/>
-									<fileset dir="${roadmap.root}/runtime/tui/target/screenshots" includes="*.svg"/>
 									<fileset dir="${roadmap.root}/models/svg/chart/target/screenshots" includes="*.svg"/>
 									<fileset dir="${roadmap.root}/tests/widgets/target/showcase" includes="*.svg"/>
 								</copy>

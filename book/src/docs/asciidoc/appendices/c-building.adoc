@@ -9,8 +9,6 @@
 pom.xml                     the parent: the runtime's bill of materials, versions, the modules
 AGENTS.md                   how the repository is laid out, for AI assistants
 runtime/                    what is on the roadmap for the runtime, as code
-  widget/                   widgets, kinds, Markdown and the neutral terminal context
-  tui/                      the terminal on TamboUI, and screenshots
   commander/                Nasdanika Commander
   explorer/                 Nasdanika Explorer
 models/
@@ -81,14 +79,14 @@ Code in a chapter comes from a tagged region of a source file or a test:
 
 [source,text]
 ----
-\include::{widget-test}/WidgetTests.java[tag=plain,indent=0]
+\include::{showcase-test}/RoadmapViewTests.java[tag=view,indent=0]
 ----
 
 A callout is a numbered comment at the end of a line of the source.
 Code that is not compiled anywhere, such as a design for something not built, is shown as such and said to be so.
 
 *A test is named for what it shows.*
-`aPlainStringIsNeverMarkup` is a sentence of the chapter it is quoted in.
+`copyingOverAnExistingFileAsksFirst` is a sentence of the chapter it is quoted in.
 
 *Status labels,* [.sketch]#SKETCH# and [.planned]#PLANNED#, on anything that is not in a released runtime.
 The preface says what each means.
@@ -117,21 +115,21 @@ The module moves to the runtime's repository, and `roadmap` is dropped from its 
 Its tests become tests of the runtime, and its chapter becomes a chapter of the runtime's books, with its listings following the tests.
 Here, its row in <<items>> is removed, its chapter is replaced by a line in <<direction>> that says where it went, and <<revisions>> records the release it went into.
 
-An item can graduate in part, as bindings and waypoints did in December 2026: what is built goes, and what is planned stays.
+An item can graduate in part, as bindings, waypoints, widgets and the terminal did in December 2026: what is built goes, and what is planned stays.
 Then its chapter stays too, with its anchors, says what graduated and where it is described, and keeps what is planned, and the items that stay depend on the runtime module in place of the item that left.
 
 
 === TamboUI on the module path
 
 TamboUI {tamboui-version} keeps its exporters in packages that its core module does not export.
-The `tui` module's screenshots use them, so wherever that code runs on the module path, three options are needed.
+The runtime's `tui` module takes screenshots with them, so wherever it does that on the module path, as in the tests of the commander, the explorer and `tests/widgets`, three options are needed.
 The root `pom.xml` has them as the `tamboui.exports` property:
 
 [source,text]
 ----
---add-exports=dev.tamboui.core/dev.tamboui.export=org.nasdanika.sdk.roadmap.runtime.tui
---add-exports=dev.tamboui.core/dev.tamboui.export.svg=org.nasdanika.sdk.roadmap.runtime.tui
---add-exports=dev.tamboui.core/dev.tamboui.export.text=org.nasdanika.sdk.roadmap.runtime.tui
+--add-exports=dev.tamboui.core/dev.tamboui.export=org.nasdanika.sdk.runtime.tui
+--add-exports=dev.tamboui.core/dev.tamboui.export.svg=org.nasdanika.sdk.runtime.tui
+--add-exports=dev.tamboui.core/dev.tamboui.export.text=org.nasdanika.sdk.runtime.tui
 ----
 
 The jars of the commander and the explorer run on the class path, where they are not needed.

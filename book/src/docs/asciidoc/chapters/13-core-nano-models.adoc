@@ -379,7 +379,7 @@ The runtime already has most of what they need.
 
 |Terminal
 |The bar chart, chart and sparkline widgets of TamboUI.
-|TamboUI, which `runtime/tui` already uses
+|TamboUI, which the runtime's `tui` module already uses
 
 |HTML
 |An ECharts option, which the older Nasdanika had a Java layer for, or Recharts through the runtime's React model, for hover and zoom.

@@ -6,12 +6,12 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import org.nasdanika.sdk.roadmap.runtime.widget.ItemList;
-import org.nasdanika.sdk.roadmap.runtime.widget.Kinds;
-import org.nasdanika.sdk.roadmap.runtime.widget.Section;
-import org.nasdanika.sdk.roadmap.runtime.widget.Table;
-import org.nasdanika.sdk.roadmap.runtime.widget.Text;
-import org.nasdanika.sdk.roadmap.runtime.widget.Widget;
+import org.nasdanika.sdk.runtime.widget.ItemList;
+import org.nasdanika.sdk.runtime.widget.Kinds;
+import org.nasdanika.sdk.runtime.widget.Section;
+import org.nasdanika.sdk.runtime.widget.Table;
+import org.nasdanika.sdk.runtime.widget.Text;
+import org.nasdanika.sdk.runtime.widget.Widget;
 
 /**
  * The views of a {@link ModuleNode}: a module as its name with what it exports, requires and

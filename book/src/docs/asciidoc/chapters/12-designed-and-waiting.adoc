@@ -378,7 +378,7 @@ Open: where the data lives, in the repository of nasdanika.com or in one of its 
 Capability:: Stories and tutorials are part of the body of knowledge, with nasdanika.com as the original and copies elsewhere. The body of knowledge is an enterprise model: kinds of work are viewpoints, works are views, publications are messages, readers are stakeholders, and concepts are semantic elements, later capabilities. It answers where a concept is explained, what is missing, and what went stale.
 Demonstration:: The list of stories, the feed, a map of concepts and a report of gaps on nasdanika.com, generated from the model.
 Status:: [.planned]#PLANNED#, after the next release.
-Depends on:: Nothing for the first step. Then `model.core.enterprise` and `model.core.document`, views from `runtime.ui.views` and `runtime.widget` for what is generated, and `model.tower` for capabilities.
+Depends on:: Nothing for the first step. Then `model.core.enterprise` and `model.core.document`, views from `runtime.ui.views` and the runtime's `widget` module for what is generated, and `model.tower` for capabilities.
 Value and effort:: The first step is small and gives every new piece one original and a wider reach. No model has to be written, and the data grows a piece at a time. Its value is that it answers questions a set of pages cannot, and that it shows the approach on something every reader can check.
 How to help:: Say where you looked for a concept and did not find it; say which channel you read.
 

@@ -4,6 +4,6 @@
  */
 module org.nasdanika.sdk.roadmap.tests.widgets {
 
-	requires org.nasdanika.sdk.roadmap.runtime.tui;
+	requires org.nasdanika.sdk.runtime.tui;
 
 }

@@ -11,21 +11,21 @@ import java.util.Optional;
 import java.util.function.Supplier;
 
 import org.junit.jupiter.api.Test;
-import org.nasdanika.sdk.roadmap.runtime.tui.Screenshots;
-import org.nasdanika.sdk.roadmap.runtime.tui.TamboUIContext;
-import org.nasdanika.sdk.roadmap.runtime.widget.Badge;
-import org.nasdanika.sdk.roadmap.runtime.widget.ItemList;
-import org.nasdanika.sdk.roadmap.runtime.widget.Kinds;
-import org.nasdanika.sdk.roadmap.runtime.widget.Link;
-import org.nasdanika.sdk.roadmap.runtime.widget.Section;
-import org.nasdanika.sdk.roadmap.runtime.widget.Table;
-import org.nasdanika.sdk.roadmap.runtime.widget.Text;
-import org.nasdanika.sdk.roadmap.runtime.widget.Variant;
-import org.nasdanika.sdk.roadmap.runtime.widget.Widget;
-import org.nasdanika.sdk.roadmap.runtime.widget.markdown.GfmContext;
-import org.nasdanika.sdk.roadmap.runtime.widget.markdown.MarkdownContext;
-import org.nasdanika.sdk.roadmap.runtime.widget.terminal.GridContext;
-import org.nasdanika.sdk.roadmap.runtime.widget.terminal.TerminalContext;
+import org.nasdanika.sdk.runtime.tui.Screenshots;
+import org.nasdanika.sdk.runtime.tui.TamboUIContext;
+import org.nasdanika.sdk.runtime.widget.Badge;
+import org.nasdanika.sdk.runtime.widget.ItemList;
+import org.nasdanika.sdk.runtime.widget.Kinds;
+import org.nasdanika.sdk.runtime.widget.Link;
+import org.nasdanika.sdk.runtime.widget.Section;
+import org.nasdanika.sdk.runtime.widget.Table;
+import org.nasdanika.sdk.runtime.widget.Text;
+import org.nasdanika.sdk.runtime.widget.Variant;
+import org.nasdanika.sdk.runtime.widget.Widget;
+import org.nasdanika.sdk.runtime.widget.markdown.GfmContext;
+import org.nasdanika.sdk.runtime.widget.markdown.MarkdownContext;
+import org.nasdanika.sdk.runtime.widget.terminal.GridContext;
+import org.nasdanika.sdk.runtime.widget.terminal.TerminalContext;
 
 import dev.tamboui.buffer.Buffer;
 
@@ -40,6 +40,7 @@ class RoadmapViewTests {
 	enum Status {
 
 		AVAILABLE(Variant.SUCCESS),
+		GRADUATED(Variant.INFO),
 		SKETCH(Variant.WARNING),
 		PLANNED(Variant.SECONDARY);
 
@@ -56,10 +57,10 @@ class RoadmapViewTests {
 	}
 
 	static final List<Item> ITEMS = List.of(
-			new Item("Bindings", "runtime/common", Status.SKETCH),
-			new Item("Waypoints", "runtime/common", Status.SKETCH),
-			new Item("Widgets", "runtime/widget", Status.SKETCH),
-			new Item("Terminal on TamboUI", "runtime/tui", Status.SKETCH),
+			new Item("Bindings", "runtime/common", Status.GRADUATED),
+			new Item("Waypoints", "runtime/common", Status.GRADUATED),
+			new Item("Widgets", "runtime/widget", Status.GRADUATED),
+			new Item("Terminal on TamboUI", "runtime/tui", Status.GRADUATED),
 			new Item("Nasdanika Commander", "runtime/commander", Status.SKETCH),
 			new Item("Screens drawn in Draw.io", "none yet", Status.PLANNED));
 	// end::data[]
@@ -115,10 +116,10 @@ class RoadmapViewTests {
 
 				| Item | Module | Status |
 				| --- | --- | --- |
-				| Bindings | runtime/common | **SKETCH** |
-				| Waypoints | runtime/common | **SKETCH** |
-				| Widgets | runtime/widget | **SKETCH** |
-				| Terminal on TamboUI | runtime/tui | **SKETCH** |
+				| Bindings | runtime/common | **GRADUATED** |
+				| Waypoints | runtime/common | **GRADUATED** |
+				| Widgets | runtime/widget | **GRADUATED** |
+				| Terminal on TamboUI | runtime/tui | **GRADUATED** |
 				| Nasdanika Commander | runtime/commander | **SKETCH** |
 				| Screens drawn in Draw.io | none yet | **PLANNED** |
 
@@ -140,10 +141,10 @@ class RoadmapViewTests {
 
 				Built on runtime 2026.11.0.
 
-				- Bindings, SKETCH
-				- Waypoints, SKETCH
-				- Widgets, SKETCH
-				- Terminal on TamboUI, SKETCH
+				- Bindings, GRADUATED
+				- Waypoints, GRADUATED
+				- Widgets, GRADUATED
+				- Terminal on TamboUI, GRADUATED
 				- Nasdanika Commander, SKETCH
 				- Screens drawn in Draw.io, PLANNED
 

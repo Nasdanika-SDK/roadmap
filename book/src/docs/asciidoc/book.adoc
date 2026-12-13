@@ -44,10 +44,6 @@ ifndef::leanpub-url[:leanpub-url: https://leanpub.com/nasdanika-sdk-roadmap]
 ifndef::roadmap-repo[:roadmap-repo: https://github.com/Nasdanika-SDK/roadmap]
 
 // Where the listings come from: tagged regions of the modules' sources and tests
-:widget-main: {roadmap-root}/runtime/widget/src/main/java/org/nasdanika/sdk/roadmap/runtime/widget
-:widget-test: {roadmap-root}/runtime/widget/src/test/java/org/nasdanika/sdk/roadmap/runtime/widget
-:tui-main: {roadmap-root}/runtime/tui/src/main/java/org/nasdanika/sdk/roadmap/runtime/tui
-:tui-test: {roadmap-root}/runtime/tui/src/test/java/org/nasdanika/sdk/roadmap/runtime/tui
 :commander-main: {roadmap-root}/runtime/commander/src/main/java/org/nasdanika/sdk/roadmap/runtime/commander
 :commander-test: {roadmap-root}/runtime/commander/src/test/java/org/nasdanika/sdk/roadmap/runtime/commander
 :explorer-main: {roadmap-root}/runtime/explorer/src/main/java/org/nasdanika/sdk/roadmap/runtime/explorer

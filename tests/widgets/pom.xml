@@ -18,7 +18,7 @@
 
 	<dependencies>
 		<dependency>
-			<groupId>org.nasdanika.sdk.roadmap.runtime</groupId>
+			<groupId>org.nasdanika.sdk.runtime</groupId>
 			<artifactId>tui</artifactId>
 		</dependency>
 	</dependencies>
@@ -29,7 +29,7 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
 				<configuration>
-					<!-- The tui module's screenshots use TamboUI's exporters: see tamboui.exports in the root pom -->
+					<!-- The runtime's tui module takes screenshots with TamboUI's exporters: see tamboui.exports in the root pom -->
 					<argLine>${tamboui.exports}</argLine>
 				</configuration>
 			</plugin>

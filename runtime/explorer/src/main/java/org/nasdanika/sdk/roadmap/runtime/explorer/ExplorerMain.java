@@ -3,8 +3,8 @@ package org.nasdanika.sdk.roadmap.runtime.explorer;
 import org.nasdanika.sdk.roadmap.runtime.explorer.jvm.ModuleNode;
 import org.nasdanika.sdk.roadmap.runtime.explorer.jvm.ModuleViews;
 import org.nasdanika.sdk.roadmap.runtime.explorer.jvm.ModulesVolume;
-import org.nasdanika.sdk.roadmap.runtime.widget.Kinds;
-import org.nasdanika.sdk.roadmap.runtime.widget.terminal.TerminalContext;
+import org.nasdanika.sdk.runtime.widget.Kinds;
+import org.nasdanika.sdk.runtime.widget.terminal.TerminalContext;
 
 import dev.tamboui.backend.jline3.JLineBackend;
 import dev.tamboui.tui.TuiConfig;

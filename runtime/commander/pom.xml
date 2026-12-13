@@ -24,7 +24,7 @@
 
 	<dependencies>
 		<dependency>
-			<groupId>org.nasdanika.sdk.roadmap.runtime</groupId>
+			<groupId>org.nasdanika.sdk.runtime</groupId>
 			<artifactId>tui</artifactId>
 		</dependency>
 		<dependency>

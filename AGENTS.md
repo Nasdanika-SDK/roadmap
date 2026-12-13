@@ -24,7 +24,7 @@ the code. Do not trust a chapter over a test: the test runs with every build.
 - **PLANNED**: designed or intended, not built. A chapter may show code for a planned item. Such
   code was never compiled, and the text says so.
 - **Graduated**: moved to the runtime, in whole or in part, as bindings and waypoints have, to the
-  runtime's `common` module. Its chapter says where the code and its documentation are now, and
+  runtime's `common` module, and widgets and the terminal, to its `widget` and `tui` modules. Its chapter says where the code and its documentation are now, and
   keeps only what is still planned.
 - The Xcore files in `models/core/sketches`, `models/runtime`, `models/tower` and
   `models/technology` are pre-SDK models kept to be read. They are not part of the build.
@@ -33,15 +33,16 @@ the code. Do not trust a chapter over a test: the test runs with every build.
 
 - Java 25, JPMS: every module has a `module-info.java`. Tests are patched into their module.
 - Group, module name and packages are the runtime's with `roadmap` added:
-  `org.nasdanika.sdk.roadmap.runtime.widget`. Keep that mapping exact, since a module graduates by
+  `org.nasdanika.sdk.roadmap.runtime.commander`. Keep that mapping exact, since a module graduates by
   dropping `roadmap`.
 - Dependencies on the runtime and on third parties have no versions here. The runtime's bill of
   materials manages them. TamboUI is the exception, with its version in the root `pom.xml`.
 - The foundation is Java, EMF core and the OpenTelemetry API. Do not add a reactive library. Flows are
   `java.util.concurrent.Flow` with the runtime's `Flows`, `Pump` and bindings.
 
-- Only `runtime/tui`, `runtime/commander` and `runtime/explorer` may import TamboUI. Neutral terminal widgets are written
-  against `TerminalContext` in `runtime/widget`.
+- Only `runtime/commander` and `runtime/explorer` may import TamboUI here, besides the runtime's `tui`
+  module. Neutral terminal widgets are written against `TerminalContext` in the runtime's `widget`
+  module.
 - Tabs for indentation in Java. Keep lines that a chapter quotes short: the PDF wraps a listing line
   past 96 characters.
 - A region a chapter quotes is marked with `// tag::name[]` and `// end::name[]`, and a callout is a
@@ -56,7 +57,7 @@ the code. Do not trust a chapter over a test: the test runs with every build.
 ```
 mvn verify                             # everything, including the book
 mvn verify -Dasciidoctor.skip=true     # without the book
-mvn -pl runtime/widget -am verify      # one module and what it needs
+mvn -pl runtime/commander -am verify   # one module and what it needs
 ```
 
 A warning from Asciidoctor fails the build: a missing tag, a broken cross-reference, a missing image.

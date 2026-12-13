@@ -13,9 +13,10 @@
 	<name>Nasdanika SDK Roadmap: Runtime</name>
 	<description>
 		What is on the roadmap for the Nasdanika SDK Runtime, as code. Each module mirrors the runtime
-		module it would graduate to: org.nasdanika.sdk.roadmap.runtime.widget becomes
-		org.nasdanika.sdk.runtime.widget by dropping "roadmap" from its names. Bindings and waypoints
-		have graduated to the runtime's common module.
+		module it would graduate to: org.nasdanika.sdk.roadmap.runtime.commander becomes
+		org.nasdanika.sdk.runtime.commander by dropping "roadmap" from its names. Bindings and
+		waypoints have graduated to the runtime's common module, widgets and the terminal to its
+		widget and tui modules.
 	</description>
 
 	<modules>

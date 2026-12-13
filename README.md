@@ -18,9 +18,8 @@ names and behavior may change. Nothing is published to Maven Central from this r
 
 | Path | What it is | Status |
 |---|---|---|
-| `runtime/widget` | One API for many formats: views written against kinds, rendered as Markdown, GitHub Flavored Markdown and on a terminal | Sketch |
-| `runtime/tui` | The terminal on TamboUI, and screenshots of screens as SVG | Sketch |
 | `runtime/commander` | Nasdanika Commander: two panels over volumes, with the classic keys | Sketch, usable |
+| `runtime/explorer` | Nasdanika Explorer: a tree, and a view of what is selected, in a terminal and as Markdown | Sketch |
 | `models/core` | Core nano-models: related, change, occupancy, kind, enterprise, document, chart, example | Sketch |
 | `models/svg/chart` | Charts written to the runtime's SVG model | Sketch |
 | `models/core/sketches`, `models/runtime`, `models/tower`, `models/technology` | Models to migrate, as Xcore files to read | Planned |
@@ -75,7 +74,9 @@ is laid out, and the chapter "Working with AI Assistants" has requests that work
 
 The chapters say what holds now, and the "Revisions" appendix says when and why it came to hold. A
 module graduates to the [runtime](https://github.com/Nasdanika-SDK/runtime) by dropping `roadmap` from
-its names: `org.nasdanika.sdk.roadmap.runtime.widget` becomes `org.nasdanika.sdk.runtime.widget`.
+its names: `org.nasdanika.sdk.roadmap.runtime.widget` became `org.nasdanika.sdk.runtime.widget`.
+Bindings and waypoints have graduated to the runtime's `common` module, and widgets and the terminal
+to its `widget` and `tui` modules.
 
 ## License
 

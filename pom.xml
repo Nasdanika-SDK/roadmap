@@ -53,15 +53,19 @@
 				mvn verify -Dnasdanika.runtime.version=<version installed from the runtime>
 		-->
 		<nasdanika.runtime.version>2027.2.0-SNAPSHOT</nasdanika.runtime.version>
-		<!-- TamboUI is 0.x: one property, one place to change, and only the tui, commander and explorer modules see it -->
+		<!--
+			TamboUI is 0.x. The runtime BOM manages tamboui-core and tamboui-widgets, which the
+			runtime's tui module uses. The roadmap manages the rest, which only the commander and
+			explorer modules see, at this version: keep it in step with the runtime BOM.
+		-->
 		<tamboui.version>0.7.0</tamboui.version>
 		<!--
 			TamboUI 0.7.0 ships its exporters, dev.tamboui.export, in the tamboui-core jar and does not
-			export the packages from the dev.tamboui.core module. The tui module's screenshots need
-			them, so they are exported to it at compile time and wherever its screenshots run. On the
-			class path nothing is needed.
+			export the packages from the dev.tamboui.core module. The runtime's tui module takes
+			screenshots with them, so they are exported to it wherever its screenshots run: in the
+			tests of the commander, the explorer and the showcase. On the class path nothing is needed.
 		-->
-		<tamboui.exports>--add-exports=dev.tamboui.core/dev.tamboui.export=org.nasdanika.sdk.roadmap.runtime.tui --add-exports=dev.tamboui.core/dev.tamboui.export.svg=org.nasdanika.sdk.roadmap.runtime.tui --add-exports=dev.tamboui.core/dev.tamboui.export.text=org.nasdanika.sdk.roadmap.runtime.tui</tamboui.exports>
+		<tamboui.exports>--add-exports=dev.tamboui.core/dev.tamboui.export=org.nasdanika.sdk.runtime.tui --add-exports=dev.tamboui.core/dev.tamboui.export.svg=org.nasdanika.sdk.runtime.tui --add-exports=dev.tamboui.core/dev.tamboui.export.text=org.nasdanika.sdk.runtime.tui</tamboui.exports>
 		<roadmap.root>${maven.multiModuleProjectDirectory}</roadmap.root>
 		<!-- Nothing here goes to Maven Central: a module leaves for the runtime when it graduates -->
 		<maven.deploy.skip>true</maven.deploy.skip>
@@ -76,16 +80,6 @@
 				<version>${nasdanika.runtime.version}</version>
 				<type>pom</type>
 				<scope>import</scope>
-			</dependency>
-			<dependency>
-				<groupId>org.nasdanika.sdk.roadmap.runtime</groupId>
-				<artifactId>widget</artifactId>
-				<version>${project.version}</version>
-			</dependency>
-			<dependency>
-				<groupId>org.nasdanika.sdk.roadmap.runtime</groupId>
-				<artifactId>tui</artifactId>
-				<version>${project.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>org.nasdanika.sdk.roadmap.runtime</groupId>
@@ -106,16 +100,6 @@
 				<groupId>org.nasdanika.sdk.roadmap.models.svg</groupId>
 				<artifactId>chart</artifactId>
 				<version>${project.version}</version>
-			</dependency>
-			<dependency>
-				<groupId>dev.tamboui</groupId>
-				<artifactId>tamboui-core</artifactId>
-				<version>${tamboui.version}</version>
-			</dependency>
-			<dependency>
-				<groupId>dev.tamboui</groupId>
-				<artifactId>tamboui-widgets</artifactId>
-				<version>${tamboui.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>dev.tamboui</groupId>

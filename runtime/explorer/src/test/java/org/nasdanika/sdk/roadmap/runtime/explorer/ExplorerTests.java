@@ -15,10 +15,10 @@ import org.nasdanika.sdk.roadmap.runtime.explorer.Explorer.Focus;
 import org.nasdanika.sdk.roadmap.runtime.explorer.jvm.ModuleNode;
 import org.nasdanika.sdk.roadmap.runtime.explorer.jvm.ModuleViews;
 import org.nasdanika.sdk.roadmap.runtime.explorer.jvm.ModulesVolume;
-import org.nasdanika.sdk.roadmap.runtime.tui.Screenshots;
-import org.nasdanika.sdk.roadmap.runtime.widget.Kinds;
-import org.nasdanika.sdk.roadmap.runtime.widget.terminal.TerminalContext;
+import org.nasdanika.sdk.runtime.tui.Screenshots;
 import org.nasdanika.sdk.runtime.volume.GenericVolume.Entry;
+import org.nasdanika.sdk.runtime.widget.Kinds;
+import org.nasdanika.sdk.runtime.widget.terminal.TerminalContext;
 
 import dev.tamboui.buffer.Buffer;
 import dev.tamboui.terminal.Frame;

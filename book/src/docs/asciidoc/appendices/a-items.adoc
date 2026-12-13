@@ -17,19 +17,17 @@ An item has an id that does not change when its title does, so that another plan
 |`runtime.binding.list.emf` |A many-valued feature of a model as a list binding |[.planned]#PLANNED# |<<bindings>> |Runtime `common` (list bindings)
 |`runtime.binding.capability` |Bindings that provide capabilities, with quality attributes |[.planned]#PLANNED# |<<bindings-capabilities>> |Runtime `common` (bindings)
 |`runtime.waypoint.git` |Waypoints in Git, and escalation |[.planned]#PLANNED# |<<waypoints>> |Runtime `common` (waypoints), a Git volume
-|`runtime.widget` |Widgets, kinds and Markdown |[.sketch]#SKETCH# |<<widgets>>, `runtime/widget` |Runtime `common` (bindings)
-|`runtime.widget.asciidoc` |An AsciiDoc context with files split by policy |[.planned]#PLANNED# |<<widgets>> |`runtime.widget`
-|`runtime.widget.html` |An HTML context with Bootstrap |[.planned]#PLANNED# |<<widgets>> |`runtime.widget`
-|`runtime.widget.interaction` |Actions, selection, input, tree and form |[.planned]#PLANNED# |<<widgets>> |`runtime.widget`
-|`runtime.tui` |The terminal on TamboUI, and screenshots |[.sketch]#SKETCH# |<<terminal>>, `runtime/tui` |`runtime.widget`
-|`runtime.tui.kit` |A base terminal command and the kit |[.planned]#PLANNED# |<<terminal>> |`runtime.tui`
+|`runtime.widget.asciidoc` |An AsciiDoc context with files split by policy |[.planned]#PLANNED# |<<widgets>> |Runtime `widget`
+|`runtime.widget.html` |An HTML context with Bootstrap |[.planned]#PLANNED# |<<widgets>> |Runtime `widget`
+|`runtime.widget.interaction` |Actions, selection, input, tree and form |[.planned]#PLANNED# |<<widgets>> |Runtime `widget`
+|`runtime.tui.kit` |A base terminal command and the kit |[.planned]#PLANNED# |<<terminal>> |Runtime `tui`
 |`runtime.tui.telemetry` |Telemetry for commands in the terminal |[.planned]#PLANNED# |<<terminal>> |Runtime `cli`
-|`runtime.commander` |Nasdanika Commander |[.sketch]#SKETCH# |<<commander>>, `runtime/commander` |`runtime.tui`, runtime `volume`
+|`runtime.commander` |Nasdanika Commander |[.sketch]#SKETCH# |<<commander>>, `runtime/commander` |Runtime `tui` and `volume`
 |`runtime.commander.tree` |Commander on any tree, with commands by type |[.planned]#PLANNED# |<<commander>> |`runtime.commander`, `runtime.explorer.model`
-|`runtime.explorer` |Nasdanika Explorer |[.sketch]#SKETCH# |<<explorer>>, `runtime/explorer` |`runtime.tui`, runtime `volume`
+|`runtime.explorer` |Nasdanika Explorer |[.sketch]#SKETCH# |<<explorer>>, `runtime/explorer` |Runtime `tui` and `volume`
 |`runtime.explorer.model` |Explorer over models and diagrams, with editing and commands by type |[.planned]#PLANNED# |<<explorer>> |`runtime.explorer`, `runtime.ui.views`
-|`runtime.ui.views` |Views by class, for Meta and Ecore first |[.planned]#PLANNED# |<<metamodel-documentation>> |`runtime.widget`
-|`runtime.screens` |Screens drawn in Draw.io |[.planned]#PLANNED# |<<drawn-screens>> |`runtime.tui`, runtime `drawio`
+|`runtime.ui.views` |Views by class, for Meta and Ecore first |[.planned]#PLANNED# |<<metamodel-documentation>> |Runtime `widget`
+|`runtime.screens` |Screens drawn in Draw.io |[.planned]#PLANNED# |<<drawn-screens>> |Runtime `tui` and `drawio`
 |`runtime.inference` |Inference and provider modules |[.planned]#PLANNED# |<<designed-and-waiting>>, <<runtime-models>> |`model.tool`
 |`runtime.mcp` |MCP on a JSON-RPC core, with servers and clients as models and tools resolved as capabilities |[.planned]#PLANNED# |<<designed-and-waiting>>, <<agentic-components>> |`model.tool`
 |`runtime.agentic` |Agentic systems as documented, owned and approved components |[.planned]#PLANNED# |<<agentic-components>> |`runtime.inference`, `model.tool`, `runtime.doc.diagram`, `model.core.role`
@@ -84,12 +82,12 @@ An item has an id that does not change when its title does, so that another plan
 |`model.core.document` |Document, with frames of data, in the next release in place of `Documented`, `Section` and `Content` |[.sketch]#SKETCH# |<<core-nano-models>>, <<document-model-release>>, `models/core` |`model.core.enterprise`
 |`model.core.chart` |Chart: a frame of data and its series, as a block of a document, in the next release |[.sketch]#SKETCH# |<<chart-nano-model>>, <<document-model-release>>, `models/core` |`model.core.document`
 |`model.svg.chart` |Charts written to the runtime's SVG model, with a scatter's size, shade and border from columns |[.sketch]#SKETCH# |<<chart-svg>>, `models/svg/chart` |`model.core.chart`, runtime SVG model
-|`model.core.chart.writers` |Chart writers for Draw.io, the terminal, HTML and Markdown |[.planned]#PLANNED# |<<chart-nano-model>> |`model.core.chart`, runtime Draw.io model, `runtime.tui`, `runtime.widget`
+|`model.core.chart.writers` |Chart writers for Draw.io, the terminal, HTML and Markdown |[.planned]#PLANNED# |<<chart-nano-model>> |`model.core.chart`, runtime Draw.io model, runtime `tui` and `widget`
 |`model.core.example` |Example |[.sketch]#SKETCH# |<<core-nano-models>>, `models/core` |Runtime core model
 |`model.core.role` |Role, IAM, Seal and Lifecycle as nano-models, with conditions in CEL |[.planned]#PLANNED# |<<core-nano-models>>, <<iam-conditions>>, `models/core/sketches` |`model.core.occupancy`, `model.core.kind`, `runtime.evaluator.cel`
 |`model.core.change.engine` |Applying changes |[.planned]#PLANNED# |<<core-nano-models>> |`model.core.change`, `runtime.evaluator.cel`
 |`model.core.occupancy.projection` |A model at a coordinate, and releases by coordinate |[.planned]#PLANNED# |<<target-business>>, <<core-nano-models>> |`model.core.occupancy`
-|`model.cli` |The CLI model and self-documenting command lines |[.planned]#PLANNED# |<<runtime-models>>, `models/runtime` |Meta, `runtime.widget`
+|`model.cli` |The CLI model and self-documenting command lines |[.planned]#PLANNED# |<<runtime-models>>, `models/runtime` |Meta, runtime `widget`
 |`model.tool` |The tool model |[.planned]#PLANNED# |<<runtime-models>>, `models/runtime` |Meta, `model.core.example`
 |`model.skill` |The skill model |[.planned]#PLANNED# |<<runtime-models>>, `models/runtime` |`model.tool`, `model.core.example`
 |`model.inference` |The inference model |[.planned]#PLANNED# |<<runtime-models>>, `models/runtime` |`model.tool`, `model.skill`
