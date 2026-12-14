@@ -2,9 +2,9 @@
 == Widgets
 
 [horizontal]
-Capability:: A view written once, against kinds such as text, link, section, list and table, and rendered into any format that provides them: Markdown, a terminal, and later AsciiDoc, HTML with Bootstrap and a diagram.
+Capability:: A view written once, against kinds such as text, link, section, list and table, and rendered into any format that provides them: Markdown, a terminal, HTML, Bootstrap and React, and later AsciiDoc and a diagram.
 Demonstration:: `WidgetTests` in the runtime's `widget` module, and `RoadmapViewTests` in `tests/widgets` here: one view of this roadmap's runtime items, rendered four ways. Its output is in this chapter.
-Status:: Graduated in December 2026 to the runtime's `widget` module, package `org.nasdanika.sdk.runtime.widget`. It is in the runtime's development version, 2027.2.0-SNAPSHOT, and not yet in a release. AsciiDoc, HTML and interaction are [.planned]#PLANNED#.
+Status:: Graduated in December 2026 to the runtime's `widget` module, package `org.nasdanika.sdk.runtime.widget`. It is in the runtime's development version, 2027.2.0-SNAPSHOT, and not yet in a release. HTML, Bootstrap, React and React Bootstrap are formats in modules of the runtime's HTML and React models, in the same version. AsciiDoc and interaction are [.planned]#PLANNED#.
 Depends on:: The runtime's `common` module: the capability framework, and bindings for values that change.
 Value and effort:: High for medium. The polymorphic user interface has a vocabulary in the model and had nothing at the level of Java. This is the missing half. Its core is built, and each format that is planned is smaller than what was built.
 How to help:: Write a context for a format you need. AsciiDoc is the next one, and its design is below.
@@ -23,6 +23,8 @@ What stays here is the view of this roadmap that the module renders, what is not
 * *A binding is a value.* Every value a kind takes is a supplier, so a view written for a static page is ready for a live screen.
 
 Nothing changed on the way into the SDK but the names: `org.nasdanika.sdk.roadmap.runtime.widget` became `org.nasdanika.sdk.runtime.widget`, as the rule of <<taking-part>> says.
+
+The formats of the runtime's models were built in the runtime after the graduation: HTML and Bootstrap in `models/html/widgets`, and React and React Bootstrap in `models/react/widgets`, each a module beside its model, documented in the model's Zephyr Book.
 
 === One view, four renderings
 
@@ -94,7 +96,7 @@ It is this roadmap rendering a part of itself with a module that came out of it,
 
 * [.planned]#PLANNED# *An AsciiDoc context.* AsciiDoc is a format of several files. Widgets ask for sections, and the context decides through a policy which sections become files of their own: by level, as a book splits into chapters, or by class, as a reference has a file per class. A locator maps a model element to a path and an anchor, so a link to an element is written before the element is rendered. `Include` is a kind that only AsciiDoc has.
 * [.planned]#PLANNED# *The first consumers:* the references of metamodels and the documentation of diagrams, which are the first transition of <<target-state>>, starting with the glossary of a Meta package rendered as Markdown and AsciiDoc with the bank model as the example. Then the documentation of a command line, rendered from its saved command tree (<<runtime-models>>). <<explorer>> already shows a view in a terminal and as Markdown from one piece of code.
-* [.planned]#PLANNED# *An HTML context with Bootstrap,* beside the HTML models it depends on, and a context that builds the document model of <<core-nano-models>>.
+* [.planned]#PLANNED# *A context that builds the document model* of <<core-nano-models>>.
 * [.planned]#PLANNED# *Interaction:* `Action`, `Selection` and `Input` as kinds that static formats do not provide, and `Tree` and a form, each arriving with the first screen that needs it. For `Tree` that screen exists: <<explorer>> uses TamboUI's tree directly, and what it needed is the specification of the kind.
 * [.planned]#PLANNED# *A table that scrolls,* with its position in a state object.
 * [.planned]#PLANNED# *Conversions between formats* through the document model, as Pandoc's go through its own: a reader and a writer per format, not a converter per pair.

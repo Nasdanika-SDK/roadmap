@@ -18,7 +18,6 @@ An item has an id that does not change when its title does, so that another plan
 |`runtime.binding.capability` |Bindings that provide capabilities, with quality attributes |[.planned]#PLANNED# |<<bindings-capabilities>> |Runtime `common` (bindings)
 |`runtime.waypoint.git` |Waypoints in Git, and escalation |[.planned]#PLANNED# |<<waypoints>> |Runtime `common` (waypoints), a Git volume
 |`runtime.widget.asciidoc` |An AsciiDoc context with files split by policy |[.planned]#PLANNED# |<<widgets>> |Runtime `widget`
-|`runtime.widget.html` |An HTML context with Bootstrap |[.planned]#PLANNED# |<<widgets>> |Runtime `widget`
 |`runtime.widget.interaction` |Actions, selection, input, tree and form |[.planned]#PLANNED# |<<widgets>> |Runtime `widget`
 |`runtime.tui.kit` |A base terminal command and the kit |[.planned]#PLANNED# |<<terminal>> |Runtime `tui`
 |`runtime.tui.telemetry` |Telemetry for commands in the terminal |[.planned]#PLANNED# |<<terminal>> |Runtime `cli`
@@ -51,7 +50,7 @@ An item has an id that does not change when its title does, so that another plan
 |`runtime.diagram.inheritance` |Variability and inheritance of diagrams |[.planned]#PLANNED# |<<target-business>> |`model.core.occupancy`, `model.core.kind`
 |`runtime.merger` |A merger for generated files |[.planned]#PLANNED# |<<designed-and-waiting>> |Runtime `volume`
 |`runtime.ui.lineage` |Lineage providers: Java, Ecore, Meta, and kinds after them |[.planned]#PLANNED# |<<lineage-providers>> |`runtime.ui.views`, `model.core.kind`
-|`runtime.ui.browser` |The polymorphic user interface in a browser |[.planned]#PLANNED# |<<designed-and-waiting>> |`runtime.widget.html`
+|`runtime.ui.browser` |The polymorphic user interface in a browser |[.planned]#PLANNED# |<<designed-and-waiting>> |Runtime React formats of `widget`
 |`runtime.evaluator.cel` |CEL, the default language of evaluators, compiled to OpGraph and checked against EClasses and Meta classes, with functions for moving through a model |[.planned]#PLANNED# |<<evaluator-cel>> |`runtime.opgraph`, Meta
 |`runtime.evaluator.spel` |SpEL in annotations, first in selection annotations |[.planned]#PLANNED# |<<evaluator-spel>> |Runtime capability framework
 |`runtime.evaluator.js` |JavaScript: a subset compiled to OpGraph, or GraalJS in a sandbox |[.planned]#PLANNED# |<<evaluator-js>> |`runtime.opgraph`
