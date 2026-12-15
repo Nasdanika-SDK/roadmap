@@ -18,8 +18,6 @@ names and behavior may change. Nothing is published to Maven Central from this r
 
 | Path | What it is | Status |
 |---|---|---|
-| `runtime/commander` | Nasdanika Commander: two panels over volumes, with the classic keys | Sketch, usable |
-| `runtime/explorer` | Nasdanika Explorer: a tree, and a view of what is selected, in a terminal and as Markdown | Sketch |
 | `models/core` | Core nano-models: related, change, occupancy, kind, enterprise, document, chart, example | Sketch |
 | `models/svg/chart` | Charts written to the runtime's SVG model | Sketch |
 | `models/core/sketches`, `models/runtime`, `models/tower`, `models/technology` | Models to migrate, as Xcore files to read | Planned |
@@ -28,9 +26,10 @@ names and behavior may change. Nothing is published to Maven Central from this r
 
 The book describes each item: why, what it is, how it is used, what is not there yet, and how to help.
 
-Bindings and waypoints have graduated: they are in the runtime's `common` module, packages
-`org.nasdanika.sdk.runtime.common.flow` and `org.nasdanika.sdk.runtime.common.waypoint`, and the
-modules here use them from there.
+Bindings, waypoints, widgets, the terminal, Nasdanika Commander and Nasdanika Explorer have
+graduated to the runtime: to its `common`, `widget`, `tui`, `commander` and `explorer` modules.
+Their chapters say where they are now and what is still planned for them, and the modules here use
+them from there.
 
 ## Build
 
@@ -45,21 +44,26 @@ builds the modules, runs the tests, generates the nano-models from Xcore, and re
 
 ```
 mvn verify -Dasciidoctor.skip=true          # everything but the book
-mvn -pl runtime/commander -am package       # one module and what it needs
+mvn -pl models/svg/chart -am package        # one module and what it needs
 ```
 
-## Nasdanika Commander
+## Nasdanika Commander and Nasdanika Explorer
 
-A file manager for a terminal, for wherever the usual one is not installed:
+Two applications for a terminal, which graduated to the runtime in December 2026 and are built
+there. The commander is a file manager for wherever the usual one is not installed, and the
+explorer is a tree with a view of what is selected in it. In a clone of the
+[runtime](https://github.com/Nasdanika-SDK/runtime):
 
 ```
-mvn -q -pl runtime/commander -am package -DskipTests
-java -jar runtime/commander/target/commander-2026.11.0.jar [left directory] [right directory]
+mvn -q -pl commander,explorer -am package -DskipTests
+java -jar commander/target/commander-VERSION.jar [left directory] [right directory]
+java -jar explorer/target/explorer-VERSION.jar
 ```
 
-`F3` view, `F4` edit, `Shift-F4` create, `F5` copy, `F6` move, `F7` new directory, `F8` delete, `F10`
-quit, `F1` for all the keys. Every command also has a letter, for terminals that keep function keys
-for themselves.
+In the commander `F3` is view, `F4` edit, `Shift-F4` create, `F5` copy, `F6` move, `F7` new
+directory, `F8` delete, `F10` quit, and `F1` shows all the keys. Every command also has a letter,
+for terminals that keep function keys for themselves. The runtime's book has a chapter on each
+application.
 
 ## Taking part
 
@@ -75,8 +79,9 @@ is laid out, and the chapter "Working with AI Assistants" has requests that work
 The chapters say what holds now, and the "Revisions" appendix says when and why it came to hold. A
 module graduates to the [runtime](https://github.com/Nasdanika-SDK/runtime) by dropping `roadmap` from
 its names: `org.nasdanika.sdk.roadmap.runtime.widget` became `org.nasdanika.sdk.runtime.widget`.
-Bindings and waypoints have graduated to the runtime's `common` module, and widgets and the terminal
-to its `widget` and `tui` modules.
+Bindings and waypoints have graduated to the runtime's `common` module, widgets and the terminal
+to its `widget` and `tui` modules, and the commander and the explorer to its `commander` and
+`explorer` modules.
 
 ## License
 

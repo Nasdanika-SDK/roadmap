@@ -21,10 +21,8 @@ An item has an id that does not change when its title does, so that another plan
 |`runtime.widget.interaction` |Actions, selection, input, tree and form |[.planned]#PLANNED# |<<widgets>> |Runtime `widget`
 |`runtime.tui.kit` |A base terminal command and the kit |[.planned]#PLANNED# |<<terminal>> |Runtime `tui`
 |`runtime.tui.telemetry` |Telemetry for commands in the terminal |[.planned]#PLANNED# |<<terminal>> |Runtime `cli`
-|`runtime.commander` |Nasdanika Commander |[.sketch]#SKETCH# |<<commander>>, `runtime/commander` |Runtime `tui` and `volume`
-|`runtime.commander.tree` |Commander on any tree, with commands by type |[.planned]#PLANNED# |<<commander>> |`runtime.commander`, `runtime.explorer.model`
-|`runtime.explorer` |Nasdanika Explorer |[.sketch]#SKETCH# |<<explorer>>, `runtime/explorer` |Runtime `tui` and `volume`
-|`runtime.explorer.model` |Explorer over models and diagrams, with editing and commands by type |[.planned]#PLANNED# |<<explorer>> |`runtime.explorer`, `runtime.ui.views`
+|`runtime.commander.tree` |Commander on any tree, with commands by type |[.planned]#PLANNED# |<<commander>> |Runtime `commander`, `runtime.explorer.model`
+|`runtime.explorer.model` |Explorer over models and diagrams, with editing and commands by type |[.planned]#PLANNED# |<<explorer>> |Runtime `explorer`, `runtime.ui.views`
 |`runtime.ui.views` |Views by class, for Meta and Ecore first |[.planned]#PLANNED# |<<metamodel-documentation>> |Runtime `widget`
 |`runtime.screens` |Screens drawn in Draw.io |[.planned]#PLANNED# |<<drawn-screens>> |Runtime `tui` and `drawio`
 |`runtime.inference` |Inference and provider modules |[.planned]#PLANNED# |<<designed-and-waiting>>, <<runtime-models>> |`model.tool`

@@ -380,7 +380,7 @@ The same stubs serve metamodels, where the path is the qualified name.
 This is the "hand-written text in files that are created once" of generated references in <<designed-and-waiting>>, now with commands.
 
 The second part is *Nasdanika Explorer*, in <<explorer>>: a tree of the diagram's elements with, beside it, the documentation of the selected one, to read it, correct it and write what is missing.
-Its prototype is in this repository.
+Its prototype graduated to the runtime's `explorer` module in December 2026.
 
 ==== What shows that it is reached
 

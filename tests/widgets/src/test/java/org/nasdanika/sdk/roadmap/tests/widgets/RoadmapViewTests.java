@@ -61,7 +61,7 @@ class RoadmapViewTests {
 			new Item("Waypoints", "runtime/common", Status.GRADUATED),
 			new Item("Widgets", "runtime/widget", Status.GRADUATED),
 			new Item("Terminal on TamboUI", "runtime/tui", Status.GRADUATED),
-			new Item("Nasdanika Commander", "runtime/commander", Status.SKETCH),
+			new Item("Nasdanika Commander", "runtime/commander", Status.GRADUATED),
 			new Item("Screens drawn in Draw.io", "none yet", Status.PLANNED));
 	// end::data[]
 
@@ -120,7 +120,7 @@ class RoadmapViewTests {
 				| Waypoints | runtime/common | **GRADUATED** |
 				| Widgets | runtime/widget | **GRADUATED** |
 				| Terminal on TamboUI | runtime/tui | **GRADUATED** |
-				| Nasdanika Commander | runtime/commander | **SKETCH** |
+				| Nasdanika Commander | runtime/commander | **GRADUATED** |
 				| Screens drawn in Draw.io | none yet | **PLANNED** |
 
 				[roadmap.sdk.nasdanika.org](<https://roadmap.sdk.nasdanika.org>)
@@ -145,7 +145,7 @@ class RoadmapViewTests {
 				- Waypoints, GRADUATED
 				- Widgets, GRADUATED
 				- Terminal on TamboUI, GRADUATED
-				- Nasdanika Commander, SKETCH
+				- Nasdanika Commander, GRADUATED
 				- Screens drawn in Draw.io, PLANNED
 
 				[roadmap.sdk.nasdanika.org](<https://roadmap.sdk.nasdanika.org>)

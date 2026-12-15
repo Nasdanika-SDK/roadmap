@@ -44,10 +44,6 @@ ifndef::leanpub-url[:leanpub-url: https://leanpub.com/nasdanika-sdk-roadmap]
 ifndef::roadmap-repo[:roadmap-repo: https://github.com/Nasdanika-SDK/roadmap]
 
 // Where the listings come from: tagged regions of the modules' sources and tests
-:commander-main: {roadmap-root}/runtime/commander/src/main/java/org/nasdanika/sdk/roadmap/runtime/commander
-:commander-test: {roadmap-root}/runtime/commander/src/test/java/org/nasdanika/sdk/roadmap/runtime/commander
-:explorer-main: {roadmap-root}/runtime/explorer/src/main/java/org/nasdanika/sdk/roadmap/runtime/explorer
-:explorer-test: {roadmap-root}/runtime/explorer/src/test/java/org/nasdanika/sdk/roadmap/runtime/explorer
 :showcase-test: {roadmap-root}/tests/widgets/src/test/java/org/nasdanika/sdk/roadmap/tests/widgets
 :nano-test: {roadmap-root}/models/core/src/test/java/org/nasdanika/sdk/roadmap/models/core
 :svg-chart-test: {roadmap-root}/models/svg/chart/src/test/java/org/nasdanika/sdk/roadmap/models/svg/chart
@@ -76,8 +72,7 @@ include::chapters/04-assistants.adoc[]
 
 [partintro]
 What is on the roadmap for the Nasdanika SDK Runtime.
-The first two chapters, bindings and waypoints, have graduated to the runtime's `common` module, and say what is still planned for them.
-The next four have modules in this repository, built on the runtime and tested with every build: widgets, the terminal, Nasdanika Commander and Nasdanika Explorer.
+The first six chapters have graduated to the runtime, and say what is still planned for them: bindings and waypoints to its `common` module, widgets and the terminal to its `widget` and `tui` modules, and Nasdanika Commander and Nasdanika Explorer to modules of their own.
 The last two are designs without code yet.
 
 

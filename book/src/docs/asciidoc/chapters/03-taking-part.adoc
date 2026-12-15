@@ -18,8 +18,8 @@ mvn verify
 The build compiles the modules, runs their tests, generates the nano-models from Xcore, and renders this book with the listings and screenshots the tests produced.
 <<building>> has the details.
 
-Some things can be used as they are.
-Nasdanika Commander, in <<commander>>, is a file manager for a terminal, and after the build it runs with `java -jar`.
+Some things can be used as they are, and they are in the runtime now.
+Nasdanika Commander, in <<commander>>, is a file manager for a terminal, and after the runtime's build it runs with `java -jar`.
 Nasdanika Explorer, in <<explorer>>, runs the same way and opens on the modules of the JVM that runs it.
 
 === Take a piece
