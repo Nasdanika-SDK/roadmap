@@ -42,6 +42,23 @@ jobs:
         java-version: '25'
         distribution: 'temurin'
         cache: maven
+    - name: Build the runtime, if the roadmap is on a snapshot of it
+      # Runtime releases come from Maven Central. Snapshots are not published anywhere, so the runtime's
+      # main branch is built and installed here. The clone is outside the workspace. With a release
+      # version in nasdanika.runtime.version the step does nothing.
+      run: |
+        version=$(sed -n 's:.*<nasdanika.runtime.version>\(.*\)</nasdanika.runtime.version>.*:\1:p' pom.xml)
+        case "$version" in
+          *-SNAPSHOT)
+            echo "::notice::Building runtime $version from source"
+            git clone --depth 1 https://github.com/Nasdanika-SDK/runtime.git "$RUNNER_TEMP/runtime"
+            cd "$RUNNER_TEMP/runtime"
+            mvn -B install -DskipTests -Dasciidoctor.skip=true -Dmaven.javadoc.skip=true
+            ;;
+          *)
+            echo "::notice::Runtime $version is a release"
+            ;;
+        esac
     - name: Build the modules, run the tests and render the book
       # Published editions leave the editor's notes out.
       # Fails on a failing test, a missing listing tag, a broken cross-reference or a missing image.
