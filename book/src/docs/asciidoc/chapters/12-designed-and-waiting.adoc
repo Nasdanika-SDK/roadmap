@@ -831,12 +831,12 @@ In the terms of <<opgraph>>, the orchestrator writes a program and the values fl
 ==== Findings cross the line
 
 A finding is where data leaks.
-A worker asked for avoidable fees can answer that Joe paid a 35 dollar overdraft fee on the third of March, and the orchestrator has then seen what it was not allowed to see.
+A worker asked about fees can answer that Joe paid a 35 dollar overdraft fee on the third of March, and the orchestrator has then seen what it was not allowed to see.
 An orchestrator can also ask narrow questions, whether the balance is above 500, then above 600, and assemble the value from the answers.
 And a worker that reads text may read an instruction planted in it.
 
 So a finding is a model, not free text.
-It has a kind, such as an avoidable fee, a possible overdraft or an unusual charge, a severity, references as tokens, and quantities generalized as the policy says.
+It has a kind, such as a recurring fee, a possible overdraft or an unusual charge, a severity, references as tokens, and quantities generalized as the policy says.
 Before it crosses, it is checked against the policy of the receiver, as a change is validated before it is applied, and what does not pass does not cross.
 This is declassification, and a bank does it already when a report is made for a reader with less clearance than its data.
 Every question, finding and refusal is in the session of the inference model (<<runtime-models>>), so how much an orchestrator learned can be audited afterwards.
@@ -850,7 +850,7 @@ A worker on the author's own machine watches the ledger and raises findings:
 * *Possible overdraft.* The balance, with the expected outflows of <<accounting-intake>>, goes below zero before the next inflow.
 * *Unusual charge.* A merchant not seen before, an amount far from that merchant's history, or the same charge twice in a few days.
 * *Idle cash.* A balance above a threshold the person sets, for longer than a period the person sets.
-* *Avoidable fees.* Fees that another timing of transfers would have avoided.
+* *Recurring fees.* A fee that comes back every month, with what it adds up to in a year.
 
 All four are rules and statistics first, by the rule of <<direction>> to show first what needs no inference, and forecasting cash flow is the accounts scenario of <<learning-graphs>>.
 A local model adds what rules do not: it says why a charge looks unusual, proposes the account for a merchant it has not seen, and writes the notice.
@@ -911,11 +911,11 @@ A fine-tuned model does not have to be used with Nasdanika.
 An organization may run it on its own platform, behind an application the SDK knows nothing about.
 Then what Nasdanika delivers is the training set, as it delivers documents and diagrams to the teams that build (<<direction-audience>>).
 
-The case is an insights dashboard for the customers of the International Banking System, with widgets such as avoidable fees and unusual activity.
-Where the organization's risk function does not allow a model hosted outside to see customer data, even in the organization's own tenancy, the models that see it run on premises, and they are small.
+The case is an insights dashboard for the customers of the International Banking System, with widgets such as spending trends and recurring fees.
+Where a policy does not allow a hosted model to see some of the data, the models that see it run on premises, and they are small.
 
 *The domain is captured once.*
-The problem domain is a metamodel with its documentation: customers, accounts, transactions, fees, and what makes a fee avoidable.
+The problem domain is a metamodel with its documentation: customers, accounts, transactions, fees, and what makes a fee a recurring one.
 It is ambient knowledge, documented and versioned, and it has three kinds of reader.
 People read it as generated documentation.
 Large models read it in their context.
@@ -925,7 +925,7 @@ The output of a widget is a model too, a frame of data and a chart of <<core-nan
 
 *Three places for intelligence.*
 
-* *Recipes written ahead of time.* A large model that sees only the metamodel writes a recipe as a query over it, people review it, and it runs on customer data with no language model at all. Avoidable fees may well be such a recipe. A recipe that is a query is cheaper, repeatable, and easier to approve than one that is a model.
+* *Recipes written ahead of time.* A large model that sees only the metamodel writes a recipe as a query over it, people review it, and it runs on customer data with no language model at all. Recurring fees may well be such a recipe. A recipe that is a query is cheaper, repeatable, and easier to approve than one that is a model.
 * *Small models inside, where judgment is needed.* Naming a merchant, saying why a charge looks unusual, writing the text of a widget. This is what the small model is fine-tuned for.
 * *A large model outside, as the router.* It chooses recipes from a catalog by their descriptions. But the request is data too: a question a customer types can name an amount or a merchant. So the router gets the request after a small model inside has replaced what is sensitive with tokens, or the router is inside as well. A dashboard whose widgets are chosen by rules needs no router.
 
@@ -1059,9 +1059,9 @@ How to help:: Bring data that an assistant may not see and a task you would give
 ifdef::editor-notes[]
 [IMPORTANT,caption="Editor's note"]
 ====
-The author's, of 2026-11-30: a large cloud model that fine-tunes a small local one with QLoRA on stable information, model metadata and policies; fine-tuning after a release that focuses on what changed since the last one; the small model working on data the large one may not see, such as balances and transactions; subscription IDs and IP addresses in architecture models; the accounting model watched by a local model for unusual charges, possible overdrafts and idle cash; IAM that lets a large model know that a feature exists and not see its value; a large model as router or orchestrator over small specialized workers on one underlying model; generalized findings such as avoidable fees.
+The author's, of 2026-11-30: a large cloud model that fine-tunes a small local one with QLoRA on stable information, model metadata and policies; fine-tuning after a release that focuses on what changed since the last one; the small model working on data the large one may not see, such as balances and transactions; subscription IDs and IP addresses in architecture models; the accounting model watched by a local model for unusual charges, possible overdrafts and idle cash; IAM that lets a large model know that a feature exists and not see its value; a large model as router or orchestrator over small specialized workers on one underlying model; generalized findings such as recurring fees.
 Later the same day: the small context of a small model, against a metamodel with its documentation, as the reason to fine-tune.
-Later again: Nasdanika as the maker of training sets for models used elsewhere; an insights dashboard where risk does not allow a model to see customer data even in the organization's tenancy, with a large model choosing recipes and small models on premises powering widgets such as avoidable fees and unusual activity.
+Later again: Nasdanika as the maker of training sets for models used elsewhere; an insights dashboard where a policy keeps some of the data from hosted models, with a large model choosing recipes and small models on premises powering widgets such as spending trends and recurring fees.
 Later again: the pipeline, with domain knowledge as ambient, in documented and versioned metamodels for people and large models and too large for small ones; a training set generated by a large model with traceability to the metamodel, left out of fine-tuning and used for review and explainability; the set with its trace published to people as a web application with search and reverse tracing, from domain elements to the entries derived from them.
 Later again: iteration as the way to find gaps in coverage; several training sets made with different configurations and evaluated, such as an overview of entities and relationships without attributes and a set that goes down to attributes and parameters of operations; weights per kind of element, from class to enum literal.
 Later again: entries generated at the level of a class, with their number depending on the size of the class, its features, operations and parameters; fine-tuning as a capital cost and the context and retrieval as an operating cost, a continuum with a different best point for each task, chosen by evaluation.
