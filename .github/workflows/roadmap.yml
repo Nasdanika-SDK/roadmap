@@ -46,6 +46,8 @@ jobs:
       # Runtime releases come from Maven Central. Snapshots are not published anywhere, so the runtime's
       # main branch is built and installed here. The clone is outside the workspace. With a release
       # version in nasdanika.runtime.version the step does nothing.
+      # The runtime's enforcer rule asks for a Maven that may be newer than the one of the hosted runner,
+      # so that version is read from its pom.xml and used for this step only.
       run: |
         version=$(sed -n 's:.*<nasdanika.runtime.version>\(.*\)</nasdanika.runtime.version>.*:\1:p' pom.xml)
         case "$version" in
@@ -53,7 +55,9 @@ jobs:
             echo "::notice::Building runtime $version from source"
             git clone --depth 1 https://github.com/Nasdanika-SDK/runtime.git "$RUNNER_TEMP/runtime"
             cd "$RUNNER_TEMP/runtime"
-            mvn -B install -DskipTests -Dasciidoctor.skip=true -Dmaven.javadoc.skip=true
+            maven=$(sed -n '/<requireMavenVersion>/,/<\/requireMavenVersion>/s:.*<version>\(.*\)</version>.*:\1:p' pom.xml | head -n 1)
+            curl -fsSL "https://archive.apache.org/dist/maven/maven-3/$maven/binaries/apache-maven-$maven-bin.tar.gz" | tar -xz -C "$RUNNER_TEMP"
+            "$RUNNER_TEMP/apache-maven-$maven/bin/mvn" -B install -DskipTests -Dasciidoctor.skip=true -Dmaven.javadoc.skip=true
             ;;
           *)
             echo "::notice::Runtime $version is a release"
