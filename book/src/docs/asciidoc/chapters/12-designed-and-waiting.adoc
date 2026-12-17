@@ -8,10 +8,21 @@ They are grouped by area, and within a group roughly by value for effort as it l
 === Toward the North Star
 
 These are the increments that lead to agentic work on typed models, and they will be shown in the Nasdanika International Banking System.
+The first three serve an assistant that brings its own language model, as the architecture skill below does, and need no inference here.
+The others serve systems that are built with Nasdanika.
 
 [cols="2,5",options="header"]
 |===
 |Item |What it is
+
+|[.planned]#PLANNED# A model as files for any assistant
+|For where MCP is not allowed: a volume of files that are projections of a model, which an assistant the organization already has reads as files. A write to one, or a command of the command line, is turned into a change of the model, validated before it is applied. <<direction-audience>>.
+
+|[.planned]#PLANNED# The change model as the command
+|Agents read with queries and write with changes. A change is data, so it can be validated, shown and approved before it is applied. <<core-nano-models>> has the sketch.
+
+|[.planned]#PLANNED# MCP
+|A server and a client on one JSON-RPC core, which a language server can share. Tools come from the tool model. Servers and clients are models, with documentation and owners, so that an agentic system requests a tool by id or by description and gets it from the capability framework, from the same JVM or over MCP. <<agentic-components>>.
 
 |[.planned]#PLANNED# Inference
 |A model of inference, with providers called over the JDK's HTTP client: a conversation, its turns and its tool calls are a model that can be saved, loaded and continued with another provider. <<runtime-models>> has the sketch.
@@ -19,23 +30,14 @@ These are the increments that lead to agentic work on typed models, and they wil
 |[.planned]#PLANNED# Tools over volumes
 |File tools for an agent, working on a volume, and an overlay in memory as a sandbox: the agent writes, and what it wrote is reviewed before it reaches the volume below.
 
-|[.planned]#PLANNED# A model as files for any assistant
-|For where MCP is not allowed: a volume of files that are projections of a model, which an assistant the organization already has reads as files. A write to one, or a command of the command line, is turned into a change of the model, validated before it is applied. <<direction-audience>>.
-
-|[.planned]#PLANNED# MCP
-|A server and a client on one JSON-RPC core, which a language server can share. Tools come from the tool model. Servers and clients are models, with documentation and owners, so that an agentic system requests a tool by id or by description and gets it from the capability framework, from the same JVM or over MCP. <<agentic-components>>.
-
-|[.planned]#PLANNED# Agentic systems as components
-|An agentic system drawn as a diagram, documented, owned, versioned, signed and approved, and used at run time as any other component: obtained as a capability, and requesting capabilities such as a language model. <<agentic-components>>.
+|[.planned]#PLANNED# State in Git
+|A commit as a message between the steps of an executable graph, and Git as its durable log. <<waypoints>> has the design of the carrier.
 
 |[.planned]#PLANNED# Bindings that provide capabilities
 |A language model, a cache or a search as a binding, with response time, cost and availability as attributes, so that a system follows its environment and its configurations can be compared under load. <<bindings-capabilities>>.
 
-|[.planned]#PLANNED# The change model as the command
-|Agents read with queries and write with changes. A change is data, so it can be validated, shown and approved before it is applied. <<core-nano-models>> has the sketch.
-
-|[.planned]#PLANNED# State in Git
-|A commit as a message between the steps of an executable graph, and Git as its durable log. <<waypoints>> has the design of the carrier.
+|[.planned]#PLANNED# Agentic systems as components
+|An agentic system drawn as a diagram, documented, owned, versioned, signed and approved, and used at run time as any other component: obtained as a capability, and requesting capabilities such as a language model. <<agentic-components>>.
 
 |[.planned]#PLANNED# AI as an operator
 |A model provider as a step of rendering or transformation: a binding that runs once its input has been still for a while in a live screen, and once, cached by a hash of its input and labeled as generated, in a document.
@@ -264,7 +266,7 @@ How to help:: Take the first course and say where it lost you; write an exercise
 [.planned]#PLANNED#, after the next release.
 
 The Nasdanika Body of Knowledge is the books, the field notes, the stories and the code that goes with them.
-The books are of several kinds: the SDK book, a Zephyr Book for a module or a small group of modules, lens books such as https://github.com/Nasdanika-SDK/enterprise-ai-in-java[Enterprise AI in Java], which look at the SDK from one reader's point of view, and this roadmap.
+The books are of several kinds: the SDK book, a Zephyr Book for a module or a small group of modules, this roadmap, and later lens books, which look at the SDK from one reader's point of view.
 Stories are written in two places: in Markdown on https://nasdanika.com/stories/index.html[nasdanika.com], and as modules of the https://github.com/Nasdanika-SDK/stories[stories] repository, whose listings are tested.
 Older stories are on Medium and LinkedIn, and the list on nasdanika.com links to them.
 

@@ -14,6 +14,14 @@ They are here so that the first cut of the book has its history, and only what i
 |===
 |Date |Decision |Chapters
 
+|2026-12-17
+|Later the same day, the author's decisions. An architect, in this book, is anybody who designs and builds software systems, even if only for themselves: the work and not the title. And what serves an assistant that brings its own language model, an architecture skill and a model as files, comes before inference in the JVM, which does not have to be in the release of February 2027. The assistant's notes: the items toward the North Star are put in that order; reading a model as files stands on generated documentation, and writing to the files waits for changes to be applied to a model.
+|<<direction>>, <<designed-and-waiting>>, <<runtime-models>>
+
+|2026-12-17
+|The author's decision: AI is a set of building blocks in an architecture. Capabilities such as chat completion with tool calling and similarity search are requested, providers with different quality attributes are chosen for them, and patterns such as an augmented language model or a coordinator with subagents compose both, as integration patterns do. It is a capability of the target state. The assistant's notes: the capability framework and the planned bindings with quality attributes already work this way; an AI building block is specified by its interface and by a set of examples that a provider is measured against. "Direction" names TOGAF alone as a description of the architect's work, and lens books are a kind of book for later, with no example linked.
+|<<target-state>>, <<direction>>, <<designed-and-waiting>>
+
 |2026-12-16
 |The author's decision: the Markdown model is projected to the document model, and does not extend it. The assistant's notes: the reasons are those of the recommendation in the entry below. The defect in that entry is fixed in the runtime's development version, 2027.2.0-SNAPSHOT: an element link can name a document in another folder, in a jar or at a logical URI with a path, with tests for each, and the links chapter of the _Draw.io_ Zephyr Book says so. Release 2026.11.0 still has the defect, so federated diagrams are shown with the next release.
 |<<core-nano-models>>

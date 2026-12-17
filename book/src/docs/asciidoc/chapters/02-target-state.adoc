@@ -161,6 +161,23 @@ Today:: The diagram is a picture and the behavior is in code somewhere else. Wor
 Have:: <<waypoints>> and <<bindings>>, graduated to the runtime's `common` module and not yet in a release.
 Missing:: [.planned]#PLANNED# <<opgraph>>, with diagrams compiled to it, and reactive compute graphs as its programs.
 
+[#ai-building-blocks]
+==== AI as building blocks
+
+[horizontal]
+Target:: An architecture names what it needs from AI as a capability, as it names any other: a chat completion with tool calling, a similarity search. What provides it is chosen from a catalog, with its quality attributes: a larger or a smaller language model, more or less reasoning effort, one way or another to keep the context small. Compositions that come back are patterns with names: an augmented language model, a chain of prompts, a coordinator with subagents, a judge.
+Why it matters:: Models, prices and settings change several times a year, and what a system needs from them seldom does. An architecture that names a product ages with the product. And a decision between two providers can be compared, taken and opened again only when it is written down what they are providers of.
+Today:: The name of a model in a constructor or in a property file, and a box labeled "LLM" on a diagram. Patterns are described in articles, each in the words of its author. Integration patterns were in that state before _Enterprise Integration Patterns_ gave them names, problems, solutions and icons that no vendor owned.
+Have:: [.available]#AVAILABLE# The capability framework, in which a capability is requested and a provider is found. The Draw.io model, for patterns that are drawn. [.sketch]#SKETCH# The kind nano-model for catalogs, and the example nano-model.
+Missing:: [.planned]#PLANNED# The inference model, whose catalog holds the providers, in <<runtime-models>>. Quality attributes on what is provided, in <<bindings-capabilities>>. A catalog of patterns, drawn and documented.
+
+In the words of the method that this chapter borrows its order from, the capability is an architecture building block, a provider with its configuration is a solution building block, and a pattern composes either: with roles only it says what is needed, and with a provider bound to each role it says what is deployed.
+
+One thing is different from other building blocks.
+Two databases behind one interface are close to interchangeable once the tests pass.
+Two language models behind one interface are not, since the interface does not say how well they do the job.
+So an AI building block is specified by its interface and by a set of examples, and a provider realizes it when it was measured against them.
+
 [#agentic-components]
 ==== Agentic systems that are components
 
@@ -409,6 +426,9 @@ Open: the names of the three commands.
 
 The clarifications of the same day are the author's: agents as participants of processes, agentic systems as components, MCP servers and clients as models, the document model in the next release, and occupancy as a placeholder that waits.
 The assistant's own in those parts are the "Why it matters" and "Today" lines again, and the paragraph of the Assessment about agents.
+
+AI as capabilities, their providers with quality attributes, and patterns that compose both is the author's, 2026-12-17, with the comparison to integration patterns.
+The assistant's own there are the "Why it matters" and "Today" lines, the two readings of a pattern, and the set of examples as a part of the specification.
 Models that already use `Documented`, `Section` and `Content` are migrated, also the author's decision of that day.
 ====
 endif::[]

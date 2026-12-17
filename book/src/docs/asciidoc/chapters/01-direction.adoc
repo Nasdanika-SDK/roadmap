@@ -42,7 +42,15 @@ One sentence is a direction and not a picture.
 
 Nasdanika is a set of tools for the architect: the one who works on what is to be built.
 An architect works with the stakeholders who know the domain, evaluates architectures and their building blocks against each other, and hands over architectures and work packages to the teams that deliver them.
-TOGAF describes that work, and so does the blueprint of the AI architect.
+TOGAF describes that work.
+
+*By the work, not by the title.*
+In this book an architect is anybody who designs and builds software systems, even if only for themselves.
+Some have the word in their title.
+Many more are engineers, developers and consultants who do the work under another name.
+There is no separate AI architect here either.
+AI is a building block of what is designed (<<ai-building-blocks>>) and an assistant in designing it, so whoever designs a system decides about AI in it, whatever the team is called.
+Those who build for themselves are their own stakeholders and their own delivery team, and the questions are the same.
 
 The architect is often a consultant.
 Some come into an organization from outside.
@@ -109,6 +117,9 @@ Items in this book have a status and what they wait for, not a date, except the 
 The capabilities that need no inference are shown first: observability, insight into a running JVM, diagrams, documentation that cannot drift from the code.
 They have value on their own, to developers and architects, and they are the ground that inference will stand on.
 The runtime released so far is the result of this rule.
+The next step follows it too.
+An architect's assistant brings a language model of its own, and what it lacks is something better to work on than loose files.
+So an architecture skill, and a model as files that any assistant can read, come before inference in the JVM, which is for the systems that are built with Nasdanika.
 
 *An increment says what it adds.*
 Each increment states the capability it adds, the demonstration that shows it, what it pulls in, and that it builds green from a clean clone.
@@ -195,4 +206,6 @@ Then the model tower, the "business" models that build on each other floor by fl
 The runtime is released quarterly.
 The next release is planned for February 2027, tentatively.
 Its highest priority is documentation generated from views, of metamodels and of diagrams: <<next-transition>> says why and what it takes.
+The architecture skill and a model as files for any assistant stand on that documentation and come next, reading before writing, since writing needs changes to be applied to a model (<<designed-and-waiting>>).
+Inference does not have to be in that release.
 <<opgraph>> comes after it and does not hold it up: in that release if it fits, and otherwise in the release of May 2027.

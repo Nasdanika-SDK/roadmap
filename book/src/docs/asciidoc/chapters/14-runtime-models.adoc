@@ -291,7 +291,7 @@ They are saved as JSON, opened in a viewer, kept for audit and redacted, on a la
 Providers are modules over the JDK's HTTP client, with no vendor library: one for the Anthropic API and one for the OpenAI API, which also covers servers that speak it.
 What the tower called the AI runtime models is folded into this one.
 
-Inference is the first increment on the path to the North Star of <<direction>>.
+Inference is on the path to the North Star of <<direction>>, after what an assistant with a language model of its own can use: the architecture skill and a model as files.
 A session saved with one provider and continued with another, chosen by a requirement rather than by name, is its first demonstration.
 
 === Expression
