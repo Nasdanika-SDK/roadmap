@@ -315,6 +315,7 @@ It replaces `Documented`, `Section` and `Content` of the runtime's core model, w
 
 It belongs here for a reason beyond tidiness.
 A generated reference and a hand-written stub are both documentation of an element, and they should be the same kind of thing in the model, so that one writer per format serves both.
+The Markdown model moves to the SDK with it, since stubs are written in Markdown: <<document-markdown>>.
 
 Charts come with it, as a nano-model of their own on the document model: <<chart-nano-model>>.
 Evaluations are documentation too, and many of them read better as a chart than as a table.
@@ -342,7 +343,8 @@ Views are found by class, as for every other model, and the classes of the Draw.
 [.planned]#PLANNED# *Authoring* is where the text comes from, and it has two parts.
 
 The first is *stubs*.
-A stub is a small file of hand-written documentation for one element, in a format that is chosen, AsciiDoc first.
+A stub is a small file of hand-written documentation for one element, in Markdown first, since Markdown is what people and assistants already write.
+AsciiDoc is what can be made from it: <<document-markdown>>.
 A command creates a stub for each element that has none, and the generated documentation includes the stubs, so text written by a person is never inside a generated file.
 The older Nasdanika did this for Ecore.
 
@@ -360,7 +362,8 @@ The older Nasdanika did this for Ecore.
 |Compares the diagram with an earlier version of it in Git, and moves or deletes stubs to follow what moved or was deleted.
 |===
 
-There may be several directories of stubs for one diagram, and with AsciiDoc's conditional sections one stub can say different things to different audiences.
+There may be several directories of stubs for one diagram, one for each audience.
+A stub may also be written in AsciiDoc, whose conditional sections let one stub say different things to different audiences, which Markdown has no means for.
 The stakeholders of <<target-preliminary>> are those audiences.
 
 A stub's file is at the path of its element, its place in the tree: the page, the layer, the containers, the element.

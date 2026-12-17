@@ -242,6 +242,36 @@ The model is a pivot.
 Markdown is read into it, and AsciiDoc, Markdown and HTML are written from it, so a new format costs one reader and one writer.
 A widget context of <<widgets>> can build it, and a document can be played back through the kinds into any other context.
 
+[#document-markdown]
+==== Markdown in, AsciiDoc and HTML out
+
+[.planned]#PLANNED#.
+Markdown is the first format to write in.
+People and assistants write it already, and nobody has to learn a format to document one box on a diagram.
+AsciiDoc is a format to publish in: numbered chapters, cross-references that a build checks, and a book in PDF from the same text.
+The document model is between the two, so whoever writes Markdown gets a book without having seen AsciiDoc.
+
+The pre-SDK https://markdown.models.nasdanika.org/[Markdown model] moves to the SDK for this.
+It is a model of its own that is projected to the document model, and not an extension of it, for three reasons.
+
+* *They describe different things.* The Markdown model follows the parser: offsets, line numbers, the fences and the markers around a title. An error message and an editor need them, and a document made from a wiki page or a Word file has none.
+* *Their shapes differ.* In Markdown a heading is a sibling of the paragraphs under it. In the document model a section contains them.
+* *The trace is kept anyway.* A section made from a heading can carry a marker of the runtime's core model, with the file and the line it came from.
+
+Structure goes through the document model, and what is inside a line does not: the text of a block stays in the format it was written in.
+So a writer needs an *adapter for inline elements*, bold, italic, code, links and images, from the format of the text to its own.
+The adapter works on the tree of the Markdown parser, since of these the Markdown model has only links.
+The work in it is escaping: a character that is plain text in Markdown may be markup in AsciiDoc, and in a table cell one more is.
+The test is to render the same text to HTML along both ways, straight from Markdown and through AsciiDoc, and to compare what a reader sees.
+The stories on nasdanika.com are written in Markdown and are a corpus for it.
+
+*Presentation is chosen when a document is rendered.*
+The sections under a heading may be headers one after another, tabs, pills, cards or a table, and the text is the same.
+The pre-SDK https://html-app.models.nasdanika.org/[HTML application model] has this as the style of a section.
+In HTML it gives plain Markdown more expressive power, and a format with no tabs, such as a book, falls back to headers.
+The style comes from the configuration of the rendering, by default, and an attribute on a heading can override it.
+Attributes are an extension of Markdown, and a viewer that does not know them shows them as text.
+
 [#document-frames]
 ==== Data
 

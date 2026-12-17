@@ -16,7 +16,7 @@ An item has an id that does not change when its title does, so that another plan
 
 |`runtime.binding.list.emf` |A many-valued feature of a model as a list binding |[.planned]#PLANNED# |<<bindings>> |Runtime `common` (list bindings)
 |`runtime.binding.capability` |Bindings that provide capabilities, with quality attributes |[.planned]#PLANNED# |<<bindings-capabilities>> |Runtime `common` (bindings)
-|`runtime.waypoint.git` |Waypoints in Git, and escalation |[.planned]#PLANNED# |<<waypoints>> |Runtime `common` (waypoints), a Git volume
+|`runtime.waypoint.git` |Waypoints in Git, and escalation |[.planned]#PLANNED# |<<waypoints>> |Runtime `common` (waypoints), `runtime.volume.git`
 |`runtime.widget.asciidoc` |An AsciiDoc context with files split by policy |[.planned]#PLANNED# |<<widgets>> |Runtime `widget`
 |`runtime.widget.interaction` |Actions, selection, input, tree and form |[.planned]#PLANNED# |<<widgets>> |Runtime `widget`
 |`runtime.tui.kit` |A base terminal command and the kit |[.planned]#PLANNED# |<<terminal>> |Runtime `tui`
@@ -32,6 +32,7 @@ An item has an id that does not change when its title does, so that another plan
 |`runtime.telemetry.live` |Live telemetry |[.planned]#PLANNED# |<<designed-and-waiting>> |Runtime `common`
 |`runtime.telemetry.sanitizer` |A sanitizer for telemetry |[.planned]#PLANNED# |<<designed-and-waiting>> |Runtime `common`
 |`runtime.volume.system` |System volumes |[.planned]#PLANNED# |<<designed-and-waiting>> |Runtime `volume`
+|`runtime.volume.git` |A Git volume, local or over the GitHub and GitLab APIs without a clone, with logical URIs mapped to a repository, a ref and a folder |[.planned]#PLANNED# |<<designed-and-waiting>> |Runtime `volume`
 |`runtime.volume.watch` |Volumes that report changes |[.planned]#PLANNED# |<<accounting-intake>> |Runtime `volume`
 |`runtime.volume.mail` |A mail folder as a read-only volume, filtered by sender at the server |[.planned]#PLANNED# |<<accounting-intake>> |Runtime `volume`, `runtime.volume.watch`
 |`runtime.volume.projection` |A model as files for any assistant, with writes and commands turned into changes |[.planned]#PLANNED# |<<designed-and-waiting>>, <<direction-audience>> |Runtime `volume`, `model.core.change`, `runtime.cli.commands`
@@ -41,9 +42,10 @@ An item has an id that does not change when its title does, so that another plan
 |`runtime.graph.learning` |Graphs that learn: four bindings on a connection, nodes that predict, learn, propagate targets or gradients |[.planned]#PLANNED# |<<learning-graphs>> |`runtime.graph.simulation`, `model.neural`
 |`runtime.cli.commands` |Commands over what is built |[.planned]#PLANNED# |<<designed-and-waiting>> |Runtime `cli`
 |`runtime.cli.install` |`nsdk install` and profiles |[.planned]#PLANNED# |<<designed-and-waiting>> |Runtime `bootstrap`
-|`runtime.doc.reference` |Generated metamodel references |[.planned]#PLANNED# |<<metamodel-documentation>> |`runtime.ui.views`, `runtime.widget.asciidoc`, `runtime.doc.stubs`
-|`runtime.doc.diagram` |Generated diagram documentation |[.planned]#PLANNED# |<<diagram-documentation>> |`runtime.ui.views`, `runtime.widget.asciidoc`, `runtime.doc.stubs`
+|`runtime.doc.reference` |Generated metamodel references |[.planned]#PLANNED# |<<metamodel-documentation>> |`runtime.ui.views`, `runtime.widget.asciidoc`, `runtime.doc.stubs`, `model.markdown` for AsciiDoc output
+|`runtime.doc.diagram` |Generated diagram documentation |[.planned]#PLANNED# |<<diagram-documentation>> |`runtime.ui.views`, `runtime.widget.asciidoc`, `runtime.doc.stubs`, `model.markdown` for AsciiDoc output
 |`runtime.doc.stubs` |Documentation stubs: create, report orphans, follow a diagram |[.planned]#PLANNED# |<<doc-stubs>> |Runtime `cli`
+|`runtime.doc.skill` |An architecture skill: an assistant asks about the elements of a diagram that have no documentation, writes the answers to their stubs, generates the documentation as a directory of files and works from it |[.planned]#PLANNED# |<<designed-and-waiting>> |`runtime.doc.stubs`, `runtime.doc.diagram`
 |`runtime.diagram.status` |Status on diagrams, while building and while running |[.planned]#PLANNED# |<<target-implementation>> |`runtime.telemetry.live`, `model.technology`
 |`runtime.diagram.inheritance` |Variability and inheritance of diagrams |[.planned]#PLANNED# |<<target-business>> |`model.core.occupancy`, `model.core.kind`
 |`runtime.merger` |A merger for generated files |[.planned]#PLANNED# |<<designed-and-waiting>> |Runtime `volume`
@@ -80,6 +82,8 @@ An item has an id that does not change when its title does, so that another plan
 |`model.core.chart` |Chart: a frame of data and its series, as a block of a document, in the next release |[.sketch]#SKETCH# |<<chart-nano-model>>, <<document-model-release>>, `models/core` |`model.core.document`
 |`model.svg.chart` |Charts written to the runtime's SVG model, with a scatter's size, shade and border from columns |[.sketch]#SKETCH# |<<chart-svg>>, `models/svg/chart` |`model.core.chart`, runtime SVG model
 |`model.core.chart.writers` |Chart writers for Draw.io, the terminal, HTML and Markdown |[.planned]#PLANNED# |<<chart-nano-model>> |`model.core.chart`, runtime Draw.io model, runtime `tui` and `widget`
+|`model.markdown` |The Markdown model on the SDK, read into the document model, with an adapter for inline elements on which the AsciiDoc output of Markdown text stands |[.planned]#PLANNED# |<<document-markdown>> |`model.core.document`
+|`model.core.document.style` |Sections rendered as headers, tabs, pills, cards or a table, chosen when a document is rendered |[.planned]#PLANNED# |<<document-markdown>> |`model.core.document`, runtime HTML formats of `widget`
 |`model.core.example` |Example |[.sketch]#SKETCH# |<<core-nano-models>>, `models/core` |Runtime core model
 |`model.core.role` |Role, IAM, Seal and Lifecycle as nano-models, with conditions in CEL |[.planned]#PLANNED# |<<core-nano-models>>, <<iam-conditions>>, `models/core/sketches` |`model.core.occupancy`, `model.core.kind`, `runtime.evaluator.cel`
 |`model.core.change.engine` |Applying changes |[.planned]#PLANNED# |<<core-nano-models>> |`model.core.change`, `runtime.evaluator.cel`

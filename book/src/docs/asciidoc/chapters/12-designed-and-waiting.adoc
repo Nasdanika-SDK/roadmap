@@ -53,6 +53,9 @@ These are the increments that lead to agentic work on typed models, and they wil
 |[.planned]#PLANNED# System volumes
 |A system presented as a volume of models, so that it can be browsed, copied as a snapshot and compared with the next one. A running JVM first, then the resources of a cloud account, and the sources an architect pulls from: the issue tracker, the wiki, the people hierarchy and the source repositories.
 
+|[.planned]#PLANNED# A Git volume
+|A repository at a ref as a volume, local or over the GitHub and GitLab APIs without a clone. The Draw.io API in the runtime resolves links to pages and elements of other documents, and lets a program map logical URIs. The volume is what such a URI can be mapped to: a name stands for a repository, a ref and a folder, in one place. When the neighbor's repository moves, the mapping changes and the diagrams do not. Next to a submodule, a subtree and a released artifact, it is one more way for architectures to build on each other.
+
 |[.planned]#PLANNED# A sanitizer for telemetry
 |Values mapped before they reach logs and telemetry: as they are for a test, masked for production, encrypted or replaced by tokens. The mapping is chosen by what a value is, from classifications in the model, and its strength by the environment. The same mappings make views for a language model that is not cleared for the values: <<model-clearance>>.
 
@@ -109,11 +112,14 @@ These are the increments that lead to agentic work on typed models, and they wil
 |[.planned]#PLANNED# Documentation stubs
 |Commands that create a stub of hand-written documentation for each element of a diagram or a metamodel that has none, report stubs whose element is gone, and move stubs to follow a diagram through its history in Git. <<doc-stubs>>.
 
+|[.planned]#PLANNED# An architecture skill
+|Instructions for an assistant, as a folder with a `SKILL.md`, for documenting a diagram and for working from its documentation. The assistant lists the elements that have none, asks the architect about them one at a time and writes each answer to the element's stub, with who said it and when. It never fills a stub with a guess. Then it generates the documentation as a directory of files, with commands, and answers questions from it one element at a time: the index first, then the element that the question is about, then what that element links to, in this diagram or in a neighbor's. The diagram itself it gets as a view of the model, names, properties and connections with the documentation of their types, and not as XML, which is often compressed. A skill is files, so it needs no server. <<doc-stubs>>.
+
 |[.planned]#PLANNED# Variability and inheritance of diagrams
 |A diagram that is another diagram with differences, and elements that are present only at some coordinates. The least defined item of <<target-state>>.
 
 |[.planned]#PLANNED# The document model and a Markdown reader
-|Structure in the model, text in a named format, and data in frames that tables and charts show. Markdown is read into it, and AsciiDoc, Markdown and HTML are written from it. <<core-nano-models>> has the sketch. The model is part of the next release, where it replaces `Documented`, `Section` and `Content` of the core model: <<document-model-release>>.
+|Structure in the model, text in a named format, and data in frames that tables and charts show. Markdown is the first format to write in and is read into it, and AsciiDoc, Markdown and HTML are written from it, with sections as headers, tabs or pills in HTML: <<document-markdown>>. <<core-nano-models>> has the sketch. The model is part of the next release, where it replaces `Documented`, `Section` and `Content` of the core model: <<document-model-release>>.
 
 |[.planned]#PLANNED# Measured text for generated diagrams
 |A table of character widths for one font, so that a diagram laid out on one machine looks the same on every other.
