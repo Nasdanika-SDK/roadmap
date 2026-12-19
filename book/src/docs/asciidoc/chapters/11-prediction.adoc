@@ -1,0 +1,194 @@
+[#prediction]
+== Learners and Predictors
+
+[horizontal]
+Capability:: Learning kept apart from predicting. A learner takes samples and publishes predictors as it learns. A predictor takes features and answers later, so that a regression, a network that learns as samples arrive and a language model that learns from examples in its prompt have one interface, and can be combined. An evaluation joins a prediction with what happened, on <<waypoints>>, and its measures are a frame that a table or a chart shows.
+Demonstration:: A household's cash flow, forecast from its ledger with the weather and the calendar as inputs: utility bills from the weather, groceries from holidays and visits. First on a synthetic household whose costs are planted, so that the answer is known. The sketch does the first part, utility bills from the weather.
+Status:: [.sketch]#SKETCH# since 2026-12-18. `runtime/common` has a predictor, a learner of least squares on a window that publishes to a binding, and a test that joins a prediction and a bill on waypoints. The rest of this chapter is planned.
+Depends on:: The runtime's `common` module: bindings, waypoints, and the contract of an operator, which has no base implementation yet. A language model as a predictor also on inference (<<runtime-models>>). Charts of evaluations on <<chart-nano-model>>. The household's own ledger on the accounting floor and <<accounting-intake>>.
+Value and effort:: The interface is small, and most of its value is in what it lets other items share. The trained calculators of <<graph-simulation>> are predictors that a learner published, a node of <<learning-graphs>> that learns locally is a learner, and the items that choose by evaluation need one meaning of evaluation. The household forecast is moderate, most of it the synthetic household. A language model that reads the calendar waits for inference. None of it is on the path of the next release.
+How to help:: Say what you forecast from history today, a bill, a load or a demand, what you feed the forecast besides the history, and how you check it afterwards.
+
+=== Why
+
+Nasdanika AI, the line before the SDK, had fitters that made fitted predictors from samples.
+This chapter brings the idea to the SDK, where values flow on bindings and an execution leaves waypoints, and three things change.
+
+* *A learner keeps learning.* It does not return a predictor once. It publishes a new one when it has learned enough more, and the predictor in use is the latest it published.
+* *A predictor answers later.* Some predictors are calls to a language model, and a chat completion is a prediction whose features are a prompt. A regression answers at once, and has the same interface.
+* *A prediction is checked.* What happened is joined with what was predicted, and the check is recorded with both.
+
+Predictors combine.
+A language model may learn from text while a numeric predictor learns from the latest numbers, and a third predicts from what both of them say.
+
+=== A household's cash flow
+
+A utility bill depends on the weather: a cold winter heats more and a hot summer cools more.
+Groceries depend on the calendar: holidays, and relatives who come to stay.
+A forecast of a household's next months takes both into account, and the household can check it every month, when the statements arrive.
+
+Each input calls for a different kind of predictor.
+
+[cols="1,2,3",options="header"]
+|===
+|Outflow |Inputs |Predictor
+
+|Utilities
+|The weather, as heating and cooling degree days: a degree of a day's mean temperature below a base, for heating, or above it, for cooling
+|A linear model, fitted to the ledger's bills. Energy for heating has long been estimated from degree days (from memory).
+
+|Groceries
+|The calendar: holidays from a table, and visits read by a language model from an entry such as "my parents stay from the 20th to the 3rd", as people and days
+|A linear model on days of visits and holidays. The language model learns in context, from examples of past entries and what they meant.
+
+|The month
+|The predictions above, and what recurs: rent, subscriptions
+|A predictor of predictions, which is stacking, as in <<learning-graphs>>: the others are trained first.
+|===
+
+The ledger and the calendar are private.
+The language model that reads the calendar runs inside the boundary of <<model-clearance>>, usually on the household's own machine, and a forecast that the balance goes below zero is a finding of the kind listed there.
+
+The first household is synthetic, with its costs planted: a fixed charge, a cost for each degree day, a cost for each day of a visit.
+A learner that does not recover them within a tolerance is wrong, however good its forecast looks.
+That is the rule of <<graph-simulation>>, to start from components whose answer is known.
+Then the author's own ledger, which stays private.
+
+[#prediction-weather]
+=== The weather is a forecast too
+
+The bill for January depends on January's weather, which is not known when January is forecast.
+Only a forecast of it is.
+So the weather that goes into the forecast is itself a prediction, made by someone else, with a horizon: daily weather for a week or two ahead, and beyond that an outlook, which gives the odds that a season is colder or warmer than normal (from memory).
+Months ahead, the input is the normal for the season, shifted by the outlook.
+
+That has two consequences.
+
+* *Training and predicting see the same kind of input.* A predictor fitted to the weather that came and asked with the weather that was forecast adds the forecast's error to its own. Either it is trained on forecasts as they were issued, which then have to be kept, or it is trained on the weather that came and the forecast's error is measured apart.
+* *An evaluation can tell the two errors apart.* Predicting again from the weather that came splits a miss into what the forecast missed and what the predictor missed. The test of the sketch does it.
+
+=== Five times
+
+A prediction has five times, and confusing two of them is how a predictor comes to be praised for seeing the future.
+
+[cols="1,4",options="header"]
+|===
+|Time |For a utility bill
+
+|Observation
+|When the features hold: the date of the weather forecast.
+
+|Request
+|When the prediction is asked for.
+
+|Completion
+|When the prediction is ready: at once for a regression, in seconds for a language model. That matters to a screen and not to a monthly forecast.
+
+|Target
+|What the prediction is about: the billing period.
+
+|Label
+|When what happened can be learned from. The bill is issued after the period and paid weeks later, and the ledger has it when the statement arrives (<<accounting-intake>>).
+|===
+
+A learner must not learn from a label before the label's time.
+A replay of history for evaluation goes in the order in which labels became known, not in the order of the periods they are about.
+
+=== What the runtime already has
+
+Learning, serving and evaluating need operators with several inputs and outputs, and lineage across samples, predictions and outcomes.
+The runtime's `common` module has both.
+
+* *A window is an input port.* An input port of an operator has a lower and an upper bound: it is ready when it holds as many values as the lower bound, and it holds at most as many as the upper. A learner of p features on a window of 60 samples is a port with a lower bound of at least p + 1 and an upper bound of 60. A window by time is a mapper ahead of the port, which the contract already describes.
+* *Ready is not good.* With p + 1 samples a fit is unique if the features vary independently enough, and that says nothing of whether the fit is any good. So the lower bound is set higher, and whether a predictor is good is for an evaluation to say, after the fact.
+* *The predictor in use is a binding.* A binding keeps the latest value and coalesces what came between, which is what a predictor in use is. An inference reads the binding when it fires, so a request uses the predictor that is current when the request is served, and records which one it was. Promoting another predictor is changing what the binding follows.
+* *An evaluation is a join.* `merge` makes a waypoint with several parents. An evaluation has the prediction and the actual value as its parents, and the actual value is not a child of the prediction: forecasting a bill does not cause it.
+* *A prediction can have a span.* From a telemetry waypoint, each prediction gets a span, and the latency and tokens of a language model are its attributes, under the OpenTelemetry conventions for generative AI. A prediction needs no metadata of its own beyond that.
+
+=== What it does not have yet
+
+* *A base implementation of an operator.* The runtime has the contract, and its only implementation is in its tests. So the learner of the sketch is a subscriber of samples that publishes to a binding. The learner and the inference as operators wait for a base implementation, which reactive compute graphs need too.
+* *An identity for a waypoint.* A bill arrives a month after the prediction of it, and has to find it. Whether a waypoint has an identity of its own is an open question of <<waypoints>>, and a forecast is the first use that needs an answer. The test matches on the billing period in the states, a key that the domain supplies.
+
+=== The contract
+
+[source,java]
+----
+include::{prediction-main}/Predictor.java[tag=predictor,indent=0]
+----
+
+* *One answer, later.* `CompletionStage` and not `Flow`: a stream of predictions is the work of an operator, which takes requests and the latest predictor.
+* *No interface for a learner.* A learner is an operator whose output is predictors.
+* *A predictor is a value.* A learner publishes a new one and never changes one it published, so a prediction can say which predictor made it.
+* *No side effects.* A retry or a replay of a prediction is safe. A single call to a language model is a predictor, and an agent that calls tools is not.
+* *What a predictor carries depends on its kind,* so it is not in the interface. The linear predictor of the sketch carries its coefficients, how many samples it was fitted to, and the range of each feature among them. A trained calculator of <<graph-simulation>> carries the range it was trained on, and a forecast outside the range says so. A predictor that calls a language model carries an entry of the inference catalog of <<runtime-models>>, its options, the version of its prompt and the digest of its examples. When the kinds are known, what they carry may become a model.
+
+The test trains on nine years of a synthetic household and forecasts the next January from a forecast of the weather that was ten percent too cold.
+
+[source,java]
+----
+include::{prediction-test}/TestPrediction.java[tag=evaluation,indent=0]
+----
+<1> The predictor in use: the binding's value when the prediction is made, as an inference reads it when it fires.
+<2> The features are the weather as forecast, not as it came.
+<3> A prediction is a step from the forecast, and records the predictor, a value, and whether the forecast is within the predictor's range.
+<4> The bill is a root of its own, and not a step from the prediction.
+<5> The bill finds the prediction by the billing period in their states.
+<6> The evaluation is a join, with the prediction and the bill as its parents.
+
+The rest of the test checks that the evaluation's parents are the prediction and the bill, that the bill has none, and that the evaluation's lineage reaches the forecast.
+It then splits the miss as <<prediction-weather>> says: what the forecast missed, which is close to the planted cost of the degree days it got wrong, and what the predictor missed.
+The other tests show that the learner publishes nothing before its minimum, then publishes every so many samples and not on every one, that it recovers the planted costs within a tolerance, and that a January colder than any in its window is outside the predictor's range, which still answers.
+
+=== A language model as a learner
+
+A language model learns in context: its weights do not change, and what it is given does.
+A learner of this kind collects labeled examples and publishes a predictor whose prompt holds some of them.
+
+* *The examples are pinned.* A predictor refers to a set of examples by its digest, and never to a list that keeps growing, so that it stays the predictor it was. Content digests are planned for core (<<designed-and-waiting>>).
+* *The prompt is bounded.* The learner chooses which examples go in: the latest, those most like the request, or those that evaluation says help. How it chooses is part of the predictor.
+* *A replay is not exact.* The same predictor asked twice through a remote model may answer differently. What was asked and answered is recorded, in the session of the inference model, and a replay is not promised to match.
+
+=== Evaluation as a building block
+
+Several items choose by evaluation: the surfaces offered to an agent (<<agent-surfaces>>), the filters of tool calls (<<tool-intent>>), fine-tuning (<<model-tuning>>), and training sets compared on one evaluation set (<<training-sets>>).
+An evaluator is an operator: predictions and actual values in, evaluations and a frame of measures out.
+A frame is data of the document model, so a forecast against what came, month by month, is a chart of the next release with nothing written for it.
+
+What is measured depends on what is predicted: an absolute or a squared error for a number, log loss or accuracy for a class.
+The uncertainty that a predictor reports is not the error that an evaluator measures, and the two are kept apart.
+
+=== Prior art
+
+Assembled with an assistant's help, from memory, and not checked.
+
+* River, in Python, learns one sample at a time, and evaluates progressively, with labels that arrive late.
+* MOA, in Java, learns from streams and detects drift. It is licensed under the GPL.
+* Tribuo, in Java, has typed models and predictions, provenance, and incremental training.
+
+What is different here is not an algorithm.
+It is learners that publish predictors as values, composed with the runtime's bindings and operators, evaluation on waypoints, and a language model as one more kind of predictor.
+No library is needed, as <<learning-graphs>> says, and a library can provide a predictor later.
+
+=== Steps
+
+. *The contract, a learner on a window, and an evaluation on waypoints.* The sketch.
+. *The synthetic household.* Weather, holidays and visits with planted costs, recovered within a tolerance, and a forecast against what came, as a chart. Needs the charts of the next release.
+. *Operators.* The learner and the inference as operators, once the runtime has a base implementation, with labels that arrive late matched by a key.
+. *A language model reads the calendar.* Visits as features, inside the boundary, with examples pinned by digest, and the forecast compared with the one made without it. Needs inference.
+. *The author's ledger.* Private, as in <<accounting-intake>>.
+
+ifdef::editor-notes[]
+[IMPORTANT,caption="Editor's note"]
+====
+The author's, of 2026-12-18: learning kept apart from predicting, brought from the fitters and fitted predictors of Nasdanika AI; predictors that answer later, with what they carry and what their predictions carry; one abstraction for algorithms and language models, a chat completion as a prediction; predictors combined, one learning from text and another from the latest numbers; the interfaces in the runtime's `common` module; and the household's cash flow with the weather, holidays and relatives visiting as the demonstration.
+
+From a summary of the author's session with another assistant, reviewed in this one: the five times, readiness apart from quality, an evaluation as a join whose parents stay independent, predictors as values with their examples pinned, and the prior art.
+
+The assistant's own, in this session: the mapping onto the runtime's operator ports, bindings and waypoints; no interface for a learner; a predictor without side effects; the range of a predictor, from <<graph-simulation>>; the weather forecast as a predictor of its own, and the split of a miss; the span of a prediction in place of metadata of its own; evaluation as a building block for the items that choose by evaluation; and the sketch and its test.
+
+Read for this chapter: the runtime's `Operator`, `Binding`, `Waypoint`, `StateWaypoint` and `Waypoints`, in the development version 2027.2.0-SNAPSHOT.
+Named from memory and not checked: River, MOA and its license, Tribuo, degree days as a model of energy for heating, and outlooks of the season.
+Check them before the demonstration is written up.
+====
+endif::[]

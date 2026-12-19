@@ -48,6 +48,8 @@ ifndef::roadmap-repo[:roadmap-repo: https://github.com/Nasdanika-SDK/roadmap]
 :nano-test: {roadmap-root}/models/core/src/test/java/org/nasdanika/sdk/roadmap/models/core
 :svg-chart-test: {roadmap-root}/models/svg/chart/src/test/java/org/nasdanika/sdk/roadmap/models/svg/chart
 :nano-xcore: {roadmap-root}/models/core/src/main/resources/org/nasdanika/sdk/roadmap/models/core
+:prediction-main: {roadmap-root}/runtime/common/src/main/java/org/nasdanika/sdk/roadmap/runtime/common/prediction
+:prediction-test: {roadmap-root}/runtime/common/src/test/java/org/nasdanika/sdk/roadmap/runtime/common/prediction
 
 include::front/colophon.adoc[]
 
@@ -73,6 +75,7 @@ include::chapters/04-assistants.adoc[]
 [partintro]
 What is on the roadmap for the Nasdanika SDK Runtime.
 The first six chapters have graduated to the runtime, and say what is still planned for them: bindings and waypoints to its `common` module, widgets and the terminal to its `widget` and `tui` modules, and Nasdanika Commander and Nasdanika Explorer to modules of their own.
+The seventh, learners and predictors, is a sketch with its code in this repository.
 The last two are designs without code yet.
 
 
@@ -88,9 +91,11 @@ include::chapters/09-commander.adoc[]
 
 include::chapters/10-explorer.adoc[]
 
-include::chapters/11-drawn-screens.adoc[]
+include::chapters/11-prediction.adoc[]
 
-include::chapters/12-designed-and-waiting.adoc[]
+include::chapters/12-drawn-screens.adoc[]
+
+include::chapters/13-designed-and-waiting.adoc[]
 
 [#models]
 = Models
@@ -98,17 +103,17 @@ include::chapters/12-designed-and-waiting.adoc[]
 [partintro]
 The models on the roadmap: the nano-models that are to join the core model, the models of the runtime itself, the model tower, the mapping model to revisit, `lang` and the OpGraph model, which every language is compiled to and which succeed the older design of executable graphs, and the technology models to migrate.
 
-include::chapters/13-core-nano-models.adoc[]
+include::chapters/14-core-nano-models.adoc[]
 
-include::chapters/14-runtime-models.adoc[]
+include::chapters/15-runtime-models.adoc[]
 
-include::chapters/15-model-tower.adoc[]
+include::chapters/16-model-tower.adoc[]
 
-include::chapters/16-nsml.adoc[]
+include::chapters/17-nsml.adoc[]
 
-include::chapters/17-opgraph.adoc[]
+include::chapters/18-opgraph.adoc[]
 
-include::chapters/18-technology-models.adoc[]
+include::chapters/19-technology-models.adoc[]
 
 include::appendices/a-items.adoc[]
 

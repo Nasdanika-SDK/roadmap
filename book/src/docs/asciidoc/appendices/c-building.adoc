@@ -8,6 +8,8 @@
 ----
 pom.xml                     the parent: the runtime's bill of materials, versions, the modules
 AGENTS.md                   how the repository is laid out, for AI assistants
+runtime/
+  common/                   candidates for the runtime's common module: learners and predictors
 models/
   core/                     the core nano-models: Xcore that generates and compiles
     sketches/               Role, IAM, Seal and Lifecycle, as they are before the SDK

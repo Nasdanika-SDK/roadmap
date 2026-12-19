@@ -18,6 +18,7 @@ names and behavior may change. Nothing is published to Maven Central from this r
 
 | Path | What it is | Status |
 |---|---|---|
+| `runtime/common` | Learners that publish predictors, predictors that answer later, evaluation on waypoints | Sketch |
 | `models/core` | Core nano-models: related, change, occupancy, kind, enterprise, document, chart, example | Sketch |
 | `models/svg/chart` | Charts written to the runtime's SVG model | Sketch |
 | `models/core/sketches`, `models/runtime`, `models/tower`, `models/technology` | Models to migrate, as Xcore files to read | Planned |

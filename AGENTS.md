@@ -12,7 +12,7 @@ how to find your way and what the conventions are.
 | Every item, with its id, status and dependencies | `book/src/docs/asciidoc/appendices/a-items.adoc` |
 | When and why a decision was made | `book/src/docs/asciidoc/appendices/b-revisions.adoc` |
 | How a module is used | Its tests in `src/test/java`: one behavior per test, named for what it shows |
-| The modules | The root `pom.xml`, then `models/pom.xml` and `tests/pom.xml` |
+| The modules | The root `pom.xml`, then `runtime/pom.xml`, `models/pom.xml` and `tests/pom.xml` |
 | The released runtime the code builds on | https://github.com/Nasdanika-SDK/runtime, version in `nasdanika.runtime.version` of the root `pom.xml` |
 
 A listing in a chapter is an `include::` of a tagged region of a source file or a test. Follow it to

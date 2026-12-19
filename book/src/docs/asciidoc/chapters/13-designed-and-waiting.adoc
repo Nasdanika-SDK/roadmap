@@ -509,7 +509,7 @@ A calculator may be one of three kinds.
 |Draws from a distribution, so that the graph is run many times, as in Monte Carlo simulation, and the result is a distribution: a 95th percentile of response time, not one number. A seed in the run makes it repeatable.
 
 |Trained
-|A regression or a small network, fitted to history or to load tests.
+|A regression or a small network, fitted to history or to load tests: a predictor that a learner published, in the terms of <<prediction>>.
 |===
 
 *A calculator from a load test.*
@@ -618,6 +618,9 @@ What a node can do with a correction depends on what it is, so a node says which
 
 A connection carries the most that both of its ends offer.
 
+<<prediction>> has the interface of the first two levels.
+A node that predicts holds a predictor, and a node that learns locally is a learner whose latest predictor the node uses.
+
 ==== What training needs that bindings do not do yet
 
 *Corrections are messages, and not state.*
@@ -670,7 +673,7 @@ Graph networks in practice share by default, since a predictor of one node learn
 |Accounts
 |Accounts, connected by transfers
 |A transfer is an outflow of one account and an inflow of another, so predictions of the two should agree.
-|Cash flow forecasting with a constraint that the graph states.
+|Cash flow forecasting with a constraint that the graph states. A household's cash flow from the weather and the calendar, with no graph, is the demonstration of <<prediction>>.
 
 |Financial instruments
 |Instruments, connected by sector, country or supply chain

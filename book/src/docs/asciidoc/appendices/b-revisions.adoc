@@ -14,6 +14,10 @@ They are here so that the first cut of the book has its history, and only what i
 |===
 |Date |Decision |Chapters
 
+|2026-12-18
+|The author's decision: learning is kept apart from predicting. A learner publishes predictors as it learns, and a predictor answers later, so that algorithms and language models have one interface and can be combined. The first demonstration is a household's cash flow, forecast from its ledger with the weather and the calendar. The assistant's notes: a learner is an operator and needs no interface of its own, the predictor in use is a binding, and an evaluation is a join of waypoints whose parents are the prediction and the actual value; the weather that goes into a forecast is itself a forecast, and an evaluation splits a miss between the two. Sketched in `runtime/common`: a predictor, a learner of least squares on a window, and an evaluation on waypoints, tested on a synthetic household. The chapter is placed after those that graduated, so the chapters from "Screens Drawn in Draw.io" on move up by one.
+|<<prediction>>, <<designed-and-waiting>>, <<runtime>>
+
 |2026-12-17
 |Later the same day, the author's decisions. An architect, in this book, is anybody who designs and builds software systems, even if only for themselves: the work and not the title. And what serves an assistant that brings its own language model, an architecture skill and a model as files, comes before inference in the JVM, which does not have to be in the release of February 2027. The assistant's notes: the items toward the North Star are put in that order; reading a model as files stands on generated documentation, and writing to the files waits for changes to be applied to a model.
 |<<direction>>, <<designed-and-waiting>>, <<runtime-models>>

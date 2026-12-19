@@ -248,6 +248,7 @@
 	</build>
 
 	<modules>
+		<module>runtime</module>
 		<module>models</module>
 		<module>tests</module>
 		<module>book</module>
