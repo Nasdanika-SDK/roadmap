@@ -74,7 +74,7 @@ An item has an id that does not change when its title does, so that another plan
 |Id |Item |Status |Where |Depends on
 
 |`model.core.enterprise.reactive` |The reactive enterprise: views emitted to stakeholders as a model changes, at a pace by role |[.planned]#PLANNED# |<<reactive-enterprise>> |Runtime core model (enterprise, role), runtime `common` (bindings), `runtime.ui.views`
-|`model.core.outer` |An outer model over the nano-models, `core`, with documents, sections and stakeholders that have owners, stages and coordinates, and the classes of today's core model in `base` at the bottom |[.planned]#PLANNED# |<<outer-model>> |Runtime core model
+|`model.core.outer` |Stages for the texts, documents and sections of the core model. The outer model itself, `core` over `base` and the nano-models, is in the runtime, with owners and coordinates |[.planned]#PLANNED# |<<outer-model>> |`model.core.role`, or a document that needs them
 |`model.core.document.directory` |A directory of Markdown files read into a catalog of documents of the core model |[.planned]#PLANNED# |<<core-documents>> |Runtime core model
 |`model.core.document.writers` |Documents written as Markdown and as HTML, the documents of the core model among them, and charts in documents written as AsciiDoc |[.planned]#PLANNED# |<<document-markdown>> |Runtime core model and `models/document`, `model.svg.chart` for charts
 |`model.svg.chart` |Charts written to the runtime's SVG model, with a scatter's size, shade and border from columns |[.sketch]#SKETCH# |<<chart-svg>>, `models/svg/chart` |Runtime core model (chart), runtime SVG model

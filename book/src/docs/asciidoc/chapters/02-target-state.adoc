@@ -354,14 +354,13 @@ The data of a table or a chart is a frame of the document model, so a table and 
 What the release needs for charts is the model, which is there, and at least the writers for SVG and Markdown.
 
 Models that use the three classes today are migrated to the document model, and the classes are replaced and not kept beside it.
-In the runtime those are the role and the IAM models, whose sections and contents extend the ones of the core model.
-They follow the replacement, and are not reworked otherwise.
+In the runtime those were the role and the IAM models, and it is done.
+They are not reworked otherwise.
 
-One thing has to be designed first.
-The document model is built on the enterprise model, and that on the core model, so an element of the core model cannot hold a section of the document model without a cycle between the packages.
-One way is an interface with nothing in it, in the core model, for what documents an element, which the sections and blocks of the document model implement.
+The document model is built on the enterprise model, and that on `base`, the model at the bottom, so an element of `base` cannot refer to a document of the document model without a cycle between the packages.
+It refers to an `AbstractDocument`, which `base` has, and which a document is: <<core-documents>>.
 
-A document, a section and a stakeholder are to have owners and coordinates, from an outer model over the nano-models: <<outer-model>>.
+A document, a section and a stakeholder can have owners and coordinates, from an outer model over the nano-models: <<outer-model>>.
 It uses the other nano-models as they are. Nothing in this release needs them reworked, and that is done when something does: <<nano-model-order>>.
 What works with occupancy, the arithmetic of regions and a release of a model for a coordinate, comes with its rework.
 

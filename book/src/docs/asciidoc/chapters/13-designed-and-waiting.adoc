@@ -279,7 +279,7 @@ A section and a skill are one text for two readers, and over time each section g
 "Do not start over" is a promise that the SDK has to keep, and in several places it does not yet:
 
 * A file or a folder of Markdown is not read into the document models. `model.core.document.directory`, `model.markdown`.
-* A text and a folder of texts can have an owner. A section of a document cannot, and neither has stages or coordinates. This is to change with the next release: <<outer-model>>.
+* A text, a folder, a document and a section can have an owner and coordinates in the runtime's development version. None of them has stages: <<outer-model>>.
 * An occupancy can be written on an element of a vocabulary in Meta. It is kept as an annotation, and nothing works with it.
 * A vocabulary that moves from the text syntax to Markdown loses the references to it. <<meta-markdown>>.
 * There is no model of a process on the SDK. The https://flow.models.nasdanika.org/[flow model] of 2023, from before it, has participants with responsibilities, and flows that extend other flows. Until one is brought over, a step in Draw.io can name a class of Meta in a property, and nothing checks the name.

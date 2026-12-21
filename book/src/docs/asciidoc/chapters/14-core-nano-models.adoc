@@ -31,78 +31,68 @@ The stages that an element is in are computed from its stays in them, where they
 [#outer-model]
 === Base inside, core outside
 
-[.planned]#PLANNED# for the release of February 2027.
+Thirteen small models left a question that none of them answered: which text is the one to use?
+There was a `TextDocument` in the core model, one with owners in the role model, and one with access control in the IAM model.
+A section of a document could have no owner at all.
+Each new combination needed a class in whichever model happened to know enough, and a reader had to know which one that was.
 
-Thirteen small models leave a question that none of them answers: which text is the one to use?
-The core model has a `TextDocument`, the role model has one with owners, and the IAM model extends that one with access control.
-None of them has stages, and a section of a document has neither an owner nor a stage.
-Each new combination needs a class in whichever model happens to know enough, and a reader has to know which one that is.
-
-So the combinations get a place of their own.
-The classes of today's core model move to a model at the bottom, `base`, and the other twelve build on it.
-`core`, with its package and its namespace, becomes the outermost model, which builds on all of them.
+So the combinations have a place of their own, in the runtime's development version since 2026-12-21.
+The classes of the former core model are in a model at the bottom, `base`, and the other twelve build on it.
+`core` is the outermost model, which builds on them.
 A section in it is one line, with the names of the packages left out:
 
 [source,text]
 ----
-class Section extends document.Section, Undergoer, Situated, Staged
+class Section extends document.Section, Undergoer, Situated
 ----
 
-The first classes of `core` are `TextDocument`, `DocumentCatalog`, `Document` and `Section`, and a `Stakeholder` with those who speak for it.
-The texts and folders of the role and the IAM models go.
+It has five classes.
+`Document`, `Section` and `Stakeholder` can have those who answer for them, or speak for them, and coordinates.
+`TextDocument` and `DocumentCatalog`, the texts and the folders, can have these and access control.
+Those of the role and the IAM models are gone.
+
+The chapter "Together: one text and one section" of the _Core Model_ book shows how they are used.
+Here are the reasons.
 
 ==== Four rules
 
 * *A class is in `core` only if it adds something.* A `NamedElement` in `core` that repeats the one of `base` would look like the public one, and roles, kinds and concerns would not be instances of it. A view written for it would miss them without a word.
-* *Abstract inside, concrete outside.* What `core` specializes is abstract where it comes from, so there is one section that can be created. With two, whoever creates the inner one gets a section that can never have an owner, and finds out later.
+* *Abstract inside, concrete outside.* What `core` specializes is abstract where it comes from, so there is one section that can be created. With two, whoever creates the inner one gets a section that can never have an owner, and finds out later. The first trial had two, and a text set as a string was the wrong one.
 * *For what is created, and not for what is extended.* A model's own class takes the aspects it needs in one line, as the policy of the _Core Model_ book does. Nobody can add an aspect to the section that a reader of Markdown creates. An abstract class with a set of aspects comes when several models repeat the same line.
 * *Few classes and few aspects to begin with.* A supertype that is added later breaks nobody, and one that is taken away does. Making a class abstract later breaks whoever creates it, so the list of classes is settled before the release.
 
+The tests of the runtime check the first two.
+
 ==== Why in this release
 
-Of the thirteen, only the core model and the kind model are in release 2026.11.0, and the core model of the next one is different already, since documents took the place of sections and contents.
+Of the thirteen, only the former core model and the kind model are in release 2026.11.0, and the first is different already, since documents took the place of sections and contents.
 One release with one change of the names is better than two.
-Models that extend `NamedElement` or `ModelElement` change an import.
+Models that extend `NamedElement` or `ModelElement` import them from `base`.
 A file that names a class which moved, such as `GitMarker`, changes its namespace.
 
 ==== What it costs
 
-* *Features.* `Staged` is built on seals, and seals on access, so a section goes from 10 features to 19. One that is not used is not saved, but whatever lists the features of a class lists all of them, for an assistant as well. What is generated for people and assistants has to leave out what is empty.
+* *Features.* Two for a document, a section and a stakeholder, which have 13, 12 and 12 now, and three for a text and a folder, which have 10 and 9. One that is not used is not saved, but whatever lists the features of a class lists all of them, for an assistant as well. What is generated for people and assistants has to leave out what is empty.
 * *Inheritance is for good.* A section can have an owner from now on, whether it needs one or not. An aspect that an element has for a while is the facet, below in what is not there yet.
-* *A rework shows.* When role, IAM, seal and lifecycle are written on occupancy and kinds, the features of these classes change with them.
+* *A rework shows.* When role and IAM are written on occupancy and kinds, the features of these classes change with them.
 
-The first and the last weigh most on `Staged`.
-It brings seven of the nine new features, and it stands on access, seals and lifecycles, which are to be reworked after this release.
-Since a supertype can be added later without breaking anybody, stages can wait until a document needs them.
-The texts would then take access control directly, which the IAM model gives them today.
+==== Stages later
 
-==== A trial
+A document can be a draft, so stages belong here too, and they are [.planned]#PLANNED# for later.
+`Staged` is built on seals, and seals on access, so it would bring a section seven more features, from three models that are to be reworked after this release.
+It can be added without breaking anybody, so it comes with that rework, or earlier if a document needs it.
 
-The assistant made the split on a copy of the whole runtime on 2026-12-21, with the five classes above.
-
-* *The build:* 783 tests in 53 modules, and 778 pass. The five that fail compare stored figures and the text of the _Core Model_ book with the names of the packages: three figures have to be drawn again, and the book needs a section on `base`. Without the split all 780 pass.
-* *What changed outside the core module:* 24 files, nearly all of them by a name. The writer of AsciiDoc and the generator of reference from Ecore create the outer classes.
-* *A section with an owner, a coordinate and a stage* is saved in XMI and loads as the same.
-* *Readers follow without a change.* A text in YAML or in the Groovy DSL, `documentation: Lets customers view their accounts`, becomes the outer text, since the operation that makes it creates that one.
-* *Abstract inside was needed.* With the inner classes concrete, the same operation made a text that could not have an owner, and nothing said so.
-
-==== The item
-
-Capability:: A document, a section, a text or a stakeholder that a client creates can have owners, stages and coordinates, and there is one class of each to choose.
-Demonstration:: The policy of the _Core Model_ book with a section that has an owner and holds in Canada only, saved and loaded.
-Status:: [.planned]#PLANNED#, for the release of February 2027. Tried on a copy.
-Depends on:: The runtime's core model.
-Value and effort:: High for a small change, and cheap only before the release.
-How to help:: Say which other class of the thirteen models you create, and what you would want it to have.
+Until the release, the classes that `core` has are open to comments.
+If you create an instance of another class of the thirteen, say which one, and what you would want it to have.
 
 ifdef::editor-notes[]
 [IMPORTANT,caption="Editor's note"]
 ====
-The idea is the author's, of 2026-12-21: an outer model over the thirteen with specializations such as a document that is staged, situated and an undergoer; the existing classes in a `base` model at the bottom; `core` for the outer one; and specializations that are deferred to it from the models inside. It goes back to the refinement models of the design before the SDK, which specialize the elements of the floors below.
+The author's, of 2026-12-21: an outer model over the thirteen with specializations such as a document that is staged, situated and an undergoer; the existing classes in a `base` model at the bottom; `core` for the outer one; and specializations that are deferred to it from the models inside. It goes back to the refinement models of the design before the SDK, which specialize the elements of the floors below. Later the same day: the split is made in the runtime, and stages are left for later.
 
-The assistant's own: the four rules, of which the first departs from the author's idea that `core` may also redefine, as a public API, elements that it does not change; the stakeholder in the first list; and the trial.
+The assistant's own: the four rules, of which the first departs from the author's idea that `core` may also redefine, as a public API, elements that it does not change; the stakeholder in the list; and access control on folders as well as on texts, since the IAM model gave it to both.
 
-Open: the rules, the list of the first classes, and whether stages are in from the start, as in the author's example, or wait for the rework of lifecycles, which the assistant suggests.
+Open: whether the list of five is complete, until the release.
 ====
 endif::[]
 
@@ -111,7 +101,7 @@ endif::[]
 
 The release of February 2027 is about the document nano-model.
 It brings what documentation needs: the documentation of an element as documents, which is done (<<core-documents>>), and the readers and writers that are not there yet (<<document-model-release>>).
-It is also to bring an outer model, in which a document and its sections can have owners, stages and coordinates: <<outer-model>>.
+It also brings an outer model, in which a document and its sections can have owners and coordinates, which is done: <<outer-model>>.
 The enterprise nano-model, which a document is built on, and the chart nano-model, which is built on a document, get what that takes.
 
 The others wait until something needs them, and are reworked gradually:
@@ -135,14 +125,14 @@ The nano-models build on each other in one direction, so there is an order in wh
 |===
 |Nano-model |Builds on |In one line
 
-|related |core |Relationships as model elements
-|change |core |Changes as data, with selectors and computed values
+|related |base |Relationships as model elements
+|change |base |Changes as data, with selectors and computed values
 |occupancy |related, change |A subject occupies a box in dimensions, of which time is one
 |kind |change, occupancy |Classification as data, which can configure
-|enterprise |core |Stakeholders, concerns, viewpoints, formats and channels
+|enterprise |base |Stakeholders, concerns, viewpoints, formats and channels
 |document |enterprise |Structure in the model, text in a named format, data in frames
 |chart |document |A frame of data and the series drawn from it, as a block of a document
-|example |core |An input, the output expected for it, and why
+|example |base |An input, the output expected for it, and why
 |role |occupancy |Who is responsible for what
 |iam |role |Who may see and do what
 |seal |iam |What is signed and encrypted, and for whom
@@ -150,8 +140,7 @@ The nano-models build on each other in one direction, so there is an order in wh
 |===
 
 Where a later nano-model needs a class of an earlier one to say more, it specializes that class, and only that class, and only when something needs it.
-The role model has texts and folders with authors, so it specializes `TextDocument` and `DocumentCatalog` of the core model, and leaves the document model alone.
-A class that needs several of them is to be in the outer model instead: <<outer-model>>.
+A class that needs several of them is in `core`, which is built on all of the above: <<outer-model>>.
 
 ==== The pattern
 
@@ -306,7 +295,7 @@ The document nano-model starts from the enterprise nano-model: a document is a v
 
 Every element should be able to have documentation, the elements of the enterprise nano-model among them.
 The document nano-model is built on those, so the core model cannot use it.
-The core model has the interface instead, with a few classes that are enough for many models:
+The model at the bottom, `base`, has the interface instead, with a few classes that are enough for many models:
 
 `AbstractDocument`:: Has an identity, a name, a summary and markers.
 `TextDocument`:: A text, or the address of one, and its format, which follows from the extension of a file: `.md` is Markdown, and `.txt` is plain text.
@@ -314,6 +303,7 @@ The core model has the interface instead, with a few classes that are enough for
 `DocumentReference`:: A document that is defined elsewhere, for use in several places.
 `Documented`:: Has one document as its documentation, and any number of others.
 
+The text and the folder to create are in `core`: <<outer-model>>.
 The document of the document nano-model is an `AbstractDocument`, so it goes wherever a text does.
 Documents can be in files of their own, since containment can cross resources.
 
@@ -574,7 +564,7 @@ They are the lowest floors of the tower, and everything above them inherits what
 They moved as they were, onto the runtime's core model, with the two corrections above.
 Writing them on the nano-models below them is [.planned]#PLANNED#, and it is a rewrite and not a rename:
 
-* *Role.* An assignment of a role is an occupancy, and a role in a catalog is a kind. Sections with authors and editors specialize the section of the document nano-model, where they specialize that of the core model now.
+* *Role.* An assignment of a role is an occupancy, and a role in a catalog is a kind. Sections with authors and editors are in the outer model now, and stay as they are: <<outer-model>>.
 * *IAM.* A grant valid in one region during one period is an occupancy. Levels of sensitivity are a dimension, so "cleared up to confidential" is an extent.
 * *Seal.* Signatures are made over content digests, which are planned for core.
 * *Lifecycle.* A stay in a stage is an occupancy, and a transition between stages is the transition of the occupancy nano-model, with its changes.
@@ -617,7 +607,7 @@ With CEL compiled to <<opgraph>>, partial evaluation is the engine's, and not a 
 
 === What is not there yet
 
-* [.planned]#PLANNED# *Base inside, core outside:* the classes of the core model at the bottom, and an outer model with the specializations that need several nano-models: <<outer-model>>. For the release of February 2027.
+* [.planned]#PLANNED# *Stages* for the texts, documents and sections of the outer model: <<outer-model>>. With the rework of lifecycles, or when a document needs them.
 * [.planned]#PLANNED# *Related, occupancy and kind reworked,* and change with them, when something needs them: <<nano-model-order>>.
 * [.planned]#PLANNED# *Applying changes:* the engine that evaluates selectors and values, applies changes in order, and reports a change that does not fit its host.
 * [.planned]#PLANNED# *Region arithmetic:* whether one box contains or meets another, and which occupancies are current at a coordinate.
