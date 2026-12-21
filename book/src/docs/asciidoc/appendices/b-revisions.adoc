@@ -14,6 +14,10 @@ They are here so that the first cut of the book has its history, and only what i
 |===
 |Date |Decision |Chapters
 
+|2026-12-20
+|The author's decisions. The Markdown model is in the runtime, as `models/markdown` in its development version, 2027.2.0-SNAPSHOT, and `.md` files are loaded as models. A handler that makes one model from another belongs to the model it makes, so the Markdown model has no handlers of its own. Vocabularies of Meta in Markdown, `*.nmeta.md`, are a new item. The assistant's notes: the module is to be `models/meta/markdown`, with readers of Excel and Draw.io beside it later; the layout of the runtime's glossary is recommended for the notation, over a heading for each feature; resources loaded by handlers address elements by position, which has to change before a package can move from one format to another; and the pre-SDK reader of Ecore from Markdown is not moved, since Ecore is reached through Meta. The item `model.markdown` is now the way from the Markdown model to the document model, with its adapter for inline elements.
+|<<designed-and-waiting>>, <<core-nano-models>>, <<target-state>>, <<items>>
+
 |2026-12-18
 |The author's decision: learning is kept apart from predicting. A learner publishes predictors as it learns, and a predictor answers later, so that algorithms and language models have one interface and can be combined. The first demonstration is a household's cash flow, forecast from its ledger with the weather and the calendar. The assistant's notes: a learner is an operator and needs no interface of its own, the predictor in use is a binding, and an evaluation is a join of waypoints whose parents are the prediction and the actual value; the weather that goes into a forecast is itself a forecast, and an evaluation splits a miss between the two. Sketched in `runtime/common`: a predictor, a learner of least squares on a window, and an evaluation on waypoints, tested on a synthetic household. The chapter is placed after those that graduated, so the chapters from "Screens Drawn in Draw.io" on move up by one.
 |<<prediction>>, <<designed-and-waiting>>, <<runtime>>

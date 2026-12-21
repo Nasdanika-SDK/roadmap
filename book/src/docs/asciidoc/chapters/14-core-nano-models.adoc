@@ -251,7 +251,8 @@ People and assistants write it already, and nobody has to learn a format to docu
 AsciiDoc is a format to publish in: numbered chapters, cross-references that a build checks, and a book in PDF from the same text.
 The document model is between the two, so whoever writes Markdown gets a book without having seen AsciiDoc.
 
-The pre-SDK https://markdown.models.nasdanika.org/[Markdown model] moves to the SDK for this.
+The Markdown model is in the runtime for this, as `models/markdown` in its development version, 2027.2.0-SNAPSHOT, moved from the https://markdown.models.nasdanika.org/[pre-SDK model].
+It loads `.md` files, and what is planned is the way from it to the document model.
 It is a model of its own that is projected to the document model, and not an extension of it, for three reasons.
 
 * *They describe different things.* The Markdown model follows the parser: offsets, line numbers, the fences and the markers around a title. An error message and an editor need them, and a document made from a wiki page or a Word file has none.

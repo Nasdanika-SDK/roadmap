@@ -123,6 +123,9 @@ The others serve systems that are built with Nasdanika.
 |[.planned]#PLANNED# The document model and a Markdown reader
 |Structure in the model, text in a named format, and data in frames that tables and charts show. Markdown is the first format to write in and is read into it, and AsciiDoc, Markdown and HTML are written from it, with sections as headers, tabs or pills in HTML: <<document-markdown>>. <<core-nano-models>> has the sketch. The model is part of the next release, where it replaces `Documented`, `Section` and `Content` of the core model: <<document-model-release>>.
 
+|[.planned]#PLANNED# Vocabularies in Markdown
+|A Meta package written as a Markdown page, `library.nmeta.md`, for people who write definitions and will not learn a notation. <<meta-markdown>>.
+
 |[.planned]#PLANNED# Measured text for generated diagrams
 |A table of character widths for one font, so that a diagram laid out on one machine looks the same on every other.
 
@@ -408,6 +411,38 @@ Named from memory and not checked: that dev.to takes a canonical URL in a post's
 Check them before the first step is done.
 ====
 endif::[]
+
+[#meta-markdown]
+=== Vocabularies in Markdown
+
+[.planned]#PLANNED#
+`library.nmeta.md` is a page that every Git host shows, and a resource set loads it as a Meta package.
+The people who know what the words mean write prose, and in Markdown the prose is the document, with the structure in its headings and tables.
+
+The parts it stands on are in the runtime's development version, 2027.2.0-SNAPSHOT.
+The Markdown model loads `.md` files, and a file name is a pipeline, read from the right: a handler of `nmeta` asks for the document that the handler of `md` reads, and makes a package of it.
+Until there is such a handler, the file is loaded as a Markdown document.
+
+The module is one of Meta's, `models/meta/markdown`, because a handler follows the model that it makes and not the one that it reads.
+Excel and Draw.io are to be formats of Meta too, and their readers will be next to this one.
+The Markdown model does not know who builds on it.
+
+Two things are to be settled first.
+
+* *The notation.* The runtime writes a glossary from a package: a heading for a class, and a table of its features with the rule of each in words. A reader of that layout lets people write a vocabulary the way they already read it. The other candidate is the notation of the pre-SDK https://github.com/Nasdanika-Templates/markdown-ecore-doc[template for Ecore], with a heading for each feature and its type and multiplicity in attributes. It has more room for prose, and a viewer that does not know attributes shows them as text.
+* *References.* A class in a `.nmeta` file is addressed by its name, `//Account`, so references to it survive when classes are reordered. A resource loaded by a handler addresses its elements by position, and the handler cannot change that. Replacing `bank.nmeta` with `bank.nmeta.md` would break the references to it, and it has to be possible, since a team chooses the format of each package.
+
+Ecore gets no reader of its own.
+Every format is read into Meta and every output is projected from it, so a page becomes Ecore through the planned projection of Meta, and Ecore can be written as text today with the Groovy DSL.
+
+==== The item
+
+Capability:: A subject-matter expert, or an assistant working with one, writes a vocabulary as a Markdown page, and it is loaded, checked and used as any other Meta package.
+Demonstration:: The bank's vocabulary from the Meta book as a page, equal to the same vocabulary in the text syntax once both are loaded, and a mistake in a table reported with its line.
+Status:: [.planned]#PLANNED#, after the documentation release.
+Depends on:: The runtime's Meta and Markdown models, and names as addresses in resources loaded by handlers.
+Value and effort:: It is the format closest to how definitions are written already, and the parsing is done. It can wait, because the same people take part today through an assistant that drafts the text syntax. Settling the notation is most of the work.
+How to help:: Take a glossary that your organization has, and say what is in its tables that a class, a feature and a rule cannot hold.
 
 [#lineage-providers]
 === Lineage providers

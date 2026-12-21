@@ -332,7 +332,7 @@ It replaces `Documented`, `Section` and `Content` of the runtime's core model, w
 
 It belongs here for a reason beyond tidiness.
 A generated reference and a hand-written stub are both documentation of an element, and they should be the same kind of thing in the model, so that one writer per format serves both.
-The Markdown model moves to the SDK with it, since stubs are written in Markdown: <<document-markdown>>.
+Stubs are written in Markdown, and the runtime has the Markdown model they are read with, in its development version: <<document-markdown>>.
 
 Charts come with it, as a nano-model of their own on the document model: <<chart-nano-model>>.
 Evaluations are documentation too, and many of them read better as a chart than as a table.
