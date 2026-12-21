@@ -32,7 +32,7 @@ Three things change as it moves.
 *The lowest floors become the core.*
 What the tower called NxCore is the runtime's core model.
 Time leaves it for the occupancy nano-model, where it is one dimension among others.
-Role, IAM, Seal and Lifecycle become nano-models.
+Role, IAM, Seal and Lifecycle are nano-models of it since December 2026.
 So the tower proper starts higher than it did, on a base that more models share.
 
 *Concepts move down, and models shrink.*
@@ -319,8 +319,8 @@ A connection to a bank is not among them.
 
 The tower moves in the order of dependency, and a floor moves when something needs it.
 
-. The nano-models of <<core-nano-models>>, since everything stands on them.
-. Role, IAM, Seal and Lifecycle as nano-models.
+. The nano-models of <<core-nano-models>>, since everything stands on them. They are in the runtime, and related, occupancy and kind are the first to be reworked, when something needs them: <<nano-model-order>>.
+. Role, IAM, Seal and Lifecycle written on occupancy and kinds, after that. They are in the runtime as they were in the tower: <<tower-nano-models>>.
 . Accounting, as the first floor in Meta and the first with a terminal interface, with the intake of statements as its first demonstration: <<accounting-intake>>.
 . Then by need. The International Banking System decides: what a bank's example requires next is what moves next.
 

@@ -4,11 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-import org.nasdanika.sdk.roadmap.models.core.chart.Border;
-import org.nasdanika.sdk.roadmap.models.core.chart.Encoding;
-import org.nasdanika.sdk.roadmap.models.core.chart.Scatter;
-import org.nasdanika.sdk.roadmap.models.core.chart.Shade;
-import org.nasdanika.sdk.roadmap.models.core.chart.ZAxis;
+import org.nasdanika.sdk.runtime.models.core.chart.Border;
+import org.nasdanika.sdk.runtime.models.core.chart.Encoding;
+import org.nasdanika.sdk.runtime.models.core.chart.Scatter;
+import org.nasdanika.sdk.runtime.models.core.chart.Shade;
+import org.nasdanika.sdk.runtime.models.core.chart.ZAxis;
 import org.nasdanika.sdk.roadmap.models.svg.chart.Canvas.LegendEntry;
 import org.nasdanika.sdk.roadmap.models.svg.chart.Canvas.Marker;
 

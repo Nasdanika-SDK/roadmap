@@ -15,7 +15,7 @@ cd roadmap
 mvn verify
 ----
 
-The build compiles the modules, runs their tests, generates the nano-models from Xcore, and renders this book with the listings and screenshots the tests produced.
+The build compiles the modules, runs their tests, and renders this book with the listings, the screenshots and the charts of the tests.
 <<building>> has the details.
 
 Some things can be used as they are, and they are in the runtime now.

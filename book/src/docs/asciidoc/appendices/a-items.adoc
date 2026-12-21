@@ -27,7 +27,7 @@ An item has an id that does not change when its title does, so that another plan
 |`runtime.screens` |Screens drawn in Draw.io |[.planned]#PLANNED# |<<drawn-screens>> |Runtime `tui` and `drawio`
 |`runtime.inference` |Inference and provider modules |[.planned]#PLANNED# |<<designed-and-waiting>>, <<runtime-models>> |`model.tool`
 |`runtime.mcp` |MCP on a JSON-RPC core, with servers and clients as models and tools resolved as capabilities |[.planned]#PLANNED# |<<designed-and-waiting>>, <<agentic-components>> |`model.tool`
-|`runtime.agentic` |Agentic systems as documented, owned and approved components |[.planned]#PLANNED# |<<agentic-components>> |`runtime.inference`, `model.tool`, `runtime.doc.diagram`, `model.core.role`
+|`runtime.agentic` |Agentic systems as documented, owned and approved components |[.planned]#PLANNED# |<<agentic-components>> |`runtime.inference`, `model.tool`, `runtime.doc.diagram`, runtime core model (role, seal)
 |`runtime.tool.intent` |Intent on a tool call, added by pluggable tool filters chosen by evaluation and invisible to the tool's author, with access declared as features read or written and programs compiled to `lang` against a projection of the declaration, which needs no inference, and instances narrowed by predicates or by bindings computed in a safer language |[.planned]#PLANNED# |<<tool-intent>> |`model.tool`, `runtime.inference`, `runtime.agent.surfaces`, `runtime.agentic.clearance`, `runtime.opgraph.protocol`, `runtime.opgraph.java`
 |`runtime.telemetry.live` |Live telemetry |[.planned]#PLANNED# |<<designed-and-waiting>> |Runtime `common`
 |`runtime.telemetry.sanitizer` |A sanitizer for telemetry |[.planned]#PLANNED# |<<designed-and-waiting>> |Runtime `common`
@@ -35,22 +35,22 @@ An item has an id that does not change when its title does, so that another plan
 |`runtime.volume.git` |A Git volume, local or over the GitHub and GitLab APIs without a clone, with logical URIs mapped to a repository, a ref and a folder |[.planned]#PLANNED# |<<designed-and-waiting>> |Runtime `volume`
 |`runtime.volume.watch` |Volumes that report changes |[.planned]#PLANNED# |<<accounting-intake>> |Runtime `volume`
 |`runtime.volume.mail` |A mail folder as a read-only volume, filtered by sender at the server |[.planned]#PLANNED# |<<accounting-intake>> |Runtime `volume`, `runtime.volume.watch`
-|`runtime.volume.projection` |A model as files for any assistant, with writes and commands turned into changes |[.planned]#PLANNED# |<<designed-and-waiting>>, <<direction-audience>> |Runtime `volume`, `model.core.change`, `runtime.cli.commands`
+|`runtime.volume.projection` |A model as files for any assistant, with writes and commands turned into changes |[.planned]#PLANNED# |<<designed-and-waiting>>, <<direction-audience>> |Runtime `volume`, `model.core.change.engine`, `runtime.cli.commands`
 |`runtime.autosave` |Model auto-save on change recording |[.planned]#PLANNED# |<<designed-and-waiting>> |Runtime `cli`
 |`runtime.graph` |Reactive compute graphs, as programs of OpGraph |[.planned]#PLANNED# |<<designed-and-waiting>> |Runtime `common` (bindings, waypoints), `runtime.opgraph`
 |`runtime.graph.simulation` |Simulation on drawings: a calculator on each element, deterministic, random or trained, composed into an architecture or a process |[.planned]#PLANNED# |<<graph-simulation>> |`runtime.graph`, runtime Draw.io model, `model.neural` and `runtime.prediction` for trained calculators
 |`runtime.graph.learning` |Graphs that learn: four bindings on a connection, nodes that predict, learn, propagate targets or gradients |[.planned]#PLANNED# |<<learning-graphs>> |`runtime.graph.simulation`, `model.neural`, `runtime.prediction`
-|`runtime.prediction` |Learners that publish predictors, predictors that answer later, and evaluation on waypoints, for algorithms and language models alike, shown on a household's cash flow forecast from the weather and the calendar |[.sketch]#SKETCH# |<<prediction>>, `runtime/common` |Runtime `common` (bindings, waypoints, operators), `runtime.inference` for language models, `model.core.chart` for evaluations
+|`runtime.prediction` |Learners that publish predictors, predictors that answer later, and evaluation on waypoints, for algorithms and language models alike, shown on a household's cash flow forecast from the weather and the calendar |[.sketch]#SKETCH# |<<prediction>>, `runtime/common` |Runtime `common` (bindings, waypoints, operators), `runtime.inference` for language models, runtime core model (chart) for evaluations
 |`runtime.cli.commands` |Commands over what is built |[.planned]#PLANNED# |<<designed-and-waiting>> |Runtime `cli`
 |`runtime.cli.install` |`nsdk install` and profiles |[.planned]#PLANNED# |<<designed-and-waiting>> |Runtime `bootstrap`
-|`runtime.doc.reference` |Generated metamodel references |[.planned]#PLANNED# |<<metamodel-documentation>> |`runtime.ui.views`, `runtime.widget.asciidoc`, `runtime.doc.stubs`, `model.markdown` for AsciiDoc output
-|`runtime.doc.diagram` |Generated diagram documentation |[.planned]#PLANNED# |<<diagram-documentation>> |`runtime.ui.views`, `runtime.widget.asciidoc`, `runtime.doc.stubs`, `model.markdown` for AsciiDoc output
+|`runtime.doc.reference` |Generated metamodel references for the runtime's other models, for Meta, in Markdown and with hand-written text. Those of Ecore packages in AsciiDoc are in the runtime's `models/document` |[.planned]#PLANNED# |<<metamodel-documentation>> |Runtime `models/document`, `model.core.document.writers`, `runtime.doc.stubs`
+|`runtime.doc.diagram` |Generated diagram documentation |[.planned]#PLANNED# |<<diagram-documentation>> |`runtime.ui.views`, `runtime.widget.asciidoc`, `runtime.doc.stubs`, runtime `models/document` for AsciiDoc output
 |`runtime.doc.stubs` |Documentation stubs: create, report orphans, follow a diagram |[.planned]#PLANNED# |<<doc-stubs>> |Runtime `cli`
 |`runtime.doc.skill` |An architecture skill: an assistant asks about the elements of a diagram that have no documentation, writes the answers to their stubs, generates the documentation as a directory of files and works from it |[.planned]#PLANNED# |<<designed-and-waiting>> |`runtime.doc.stubs`, `runtime.doc.diagram`
 |`runtime.diagram.status` |Status on diagrams, while building and while running |[.planned]#PLANNED# |<<target-implementation>> |`runtime.telemetry.live`, `model.technology`
-|`runtime.diagram.inheritance` |Variability and inheritance of diagrams |[.planned]#PLANNED# |<<target-business>> |`model.core.occupancy`, `model.core.kind`
+|`runtime.diagram.inheritance` |Variability and inheritance of diagrams |[.planned]#PLANNED# |<<target-business>> |Runtime core model (occupancy, kind)
 |`runtime.merger` |A merger for generated files |[.planned]#PLANNED# |<<designed-and-waiting>> |Runtime `volume`
-|`runtime.ui.lineage` |Lineage providers: Java, Ecore, Meta, and kinds after them |[.planned]#PLANNED# |<<lineage-providers>> |`runtime.ui.views`, `model.core.kind`
+|`runtime.ui.lineage` |Lineage providers: Java, Ecore, Meta, and kinds after them |[.planned]#PLANNED# |<<lineage-providers>> |`runtime.ui.views`, runtime core model (kind)
 |`runtime.ui.browser` |The polymorphic user interface in a browser |[.planned]#PLANNED# |<<designed-and-waiting>> |Runtime React formats of `widget`
 |`runtime.evaluator.cel` |CEL, the default language of evaluators, compiled to OpGraph and checked against EClasses and Meta classes, with functions for moving through a model |[.planned]#PLANNED# |<<evaluator-cel>> |`runtime.opgraph`, Meta
 |`runtime.evaluator.spel` |SpEL in annotations, first in selection annotations |[.planned]#PLANNED# |<<evaluator-spel>> |Runtime capability framework
@@ -62,7 +62,7 @@ An item has an id that does not change when its title does, so that another plan
 |`runtime.opgraph.java` |A subset of Java compiled to OpGraph, tested against `javac` |[.planned]#PLANNED# |<<opgraph>> |`runtime.opgraph`
 |`runtime.operator.retention` |Ports of `Operator` with lower and upper bounds, carrying sequences, and retention mappers, themselves operators with a context input and an output of evicted items, that aggregate items into list bindings by size or by a distance over coordinates, refilled by demand, and from which an operator consumes by removing |[.planned]#PLANNED# |<<lang-retention-mapping>> |Runtime `common` (`Operator`, list bindings)
 |`runtime.operator.wiring` |Operators described to agents and wired in a subset of Java, checked before they run |[.planned]#PLANNED# |<<operator-wiring>> |Runtime `common` (`Operator`, `Described`), a catalog of operators through the capability framework
-|`runtime.agent.surfaces` |Surfaces offered to an agent, chosen by evaluation |[.planned]#PLANNED# |<<agent-surfaces>> |`model.tool`, `runtime.inference`, `runtime.evaluator.cel`, `model.core.chart`
+|`runtime.agent.surfaces` |Surfaces offered to an agent, chosen by evaluation |[.planned]#PLANNED# |<<agent-surfaces>> |`model.tool`, `runtime.inference`, `runtime.evaluator.cel`, runtime core model (chart)
 |`runtime.agentic.clearance` |Classifications on features, identifiers as tokens and values withheld in views for agents, and language models requested by clearance, local ones among them |[.planned]#PLANNED# |<<model-clearance>> |`model.core.role`, `runtime.telemetry.sanitizer`, `runtime.inference`
 |`runtime.agentic.split` |An orchestrator over references and workers over values, with findings as a model checked before they cross |[.planned]#PLANNED# |<<clearance-split>> |`runtime.agentic.clearance`, `runtime.agentic`, `model.nsml`
 |===
@@ -73,29 +73,25 @@ An item has an id that does not change when its title does, so that another plan
 |===
 |Id |Item |Status |Where |Depends on
 
-|`model.core.related` |Related |[.sketch]#SKETCH# |<<core-nano-models>>, `models/core` |Runtime core model
-|`model.core.change` |Change |[.sketch]#SKETCH# |<<core-nano-models>>, `models/core` |Runtime core model
-|`model.core.occupancy` |Occupancy |[.sketch]#SKETCH# |<<core-nano-models>>, `models/core` |`model.core.related`, `model.core.change`
-|`model.core.kind` |Kind |[.sketch]#SKETCH# |<<core-nano-models>>, `models/core` |`model.core.change`, `model.core.occupancy`
-|`model.core.enterprise` |Enterprise |[.sketch]#SKETCH# |<<core-nano-models>>, `models/core` |Runtime core model
-|`model.core.enterprise.reactive` |The reactive enterprise: views emitted to stakeholders as a model changes, at a pace by role |[.planned]#PLANNED# |<<reactive-enterprise>> |`model.core.enterprise`, `model.core.role`, runtime `common` (bindings), `runtime.ui.views`
-|`model.core.document` |Document, with frames of data, in the next release in place of `Documented`, `Section` and `Content` |[.sketch]#SKETCH# |<<core-nano-models>>, <<document-model-release>>, `models/core` |`model.core.enterprise`
-|`model.core.chart` |Chart: a frame of data and its series, as a block of a document, in the next release |[.sketch]#SKETCH# |<<chart-nano-model>>, <<document-model-release>>, `models/core` |`model.core.document`
-|`model.svg.chart` |Charts written to the runtime's SVG model, with a scatter's size, shade and border from columns |[.sketch]#SKETCH# |<<chart-svg>>, `models/svg/chart` |`model.core.chart`, runtime SVG model
-|`model.core.chart.writers` |Chart writers for Draw.io, the terminal, HTML and Markdown |[.planned]#PLANNED# |<<chart-nano-model>> |`model.core.chart`, runtime Draw.io model, runtime `tui` and `widget`
-|`model.markdown` |The runtime's Markdown model read into the document model, with an adapter for inline elements on which the AsciiDoc output of Markdown text stands |[.planned]#PLANNED# |<<document-markdown>> |Runtime Markdown model, `model.core.document`
+|`model.core.enterprise.reactive` |The reactive enterprise: views emitted to stakeholders as a model changes, at a pace by role |[.planned]#PLANNED# |<<reactive-enterprise>> |Runtime core model (enterprise, role), runtime `common` (bindings), `runtime.ui.views`
+|`model.core.outer` |An outer model over the nano-models, `core`, with documents, sections and stakeholders that have owners, stages and coordinates, and the classes of today's core model in `base` at the bottom |[.planned]#PLANNED# |<<outer-model>> |Runtime core model
+|`model.core.document.directory` |A directory of Markdown files read into a catalog of documents of the core model |[.planned]#PLANNED# |<<core-documents>> |Runtime core model
+|`model.core.document.writers` |Documents written as Markdown and as HTML, the documents of the core model among them, and charts in documents written as AsciiDoc |[.planned]#PLANNED# |<<document-markdown>> |Runtime core model and `models/document`, `model.svg.chart` for charts
+|`model.svg.chart` |Charts written to the runtime's SVG model, with a scatter's size, shade and border from columns |[.sketch]#SKETCH# |<<chart-svg>>, `models/svg/chart` |Runtime core model (chart), runtime SVG model
+|`model.core.chart.writers` |Chart writers for Draw.io, the terminal, HTML and Markdown |[.planned]#PLANNED# |<<chart-nano-model>> |Runtime core model (chart), runtime Draw.io model, runtime `tui` and `widget`
+|`model.markdown` |The runtime's Markdown model read into the document model |[.planned]#PLANNED# |<<document-markdown>> |Runtime Markdown model, runtime core model (document)
 |`model.meta.markdown` |Vocabularies in Markdown: `*.nmeta.md` files loaded as Meta packages, by a module of Meta |[.planned]#PLANNED# |<<meta-markdown>> |Runtime Meta and Markdown models
-|`model.core.document.style` |Sections rendered as headers, tabs, pills, cards or a table, chosen when a document is rendered |[.planned]#PLANNED# |<<document-markdown>> |`model.core.document`, runtime HTML formats of `widget`
-|`model.core.example` |Example |[.sketch]#SKETCH# |<<core-nano-models>>, `models/core` |Runtime core model
-|`model.core.role` |Role, IAM, Seal and Lifecycle as nano-models, with conditions in CEL |[.planned]#PLANNED# |<<core-nano-models>>, <<iam-conditions>>, `models/core/sketches` |`model.core.occupancy`, `model.core.kind`, `runtime.evaluator.cel`
-|`model.core.change.engine` |Applying changes |[.planned]#PLANNED# |<<core-nano-models>> |`model.core.change`, `runtime.evaluator.cel`
-|`model.core.occupancy.projection` |A model at a coordinate, and releases by coordinate |[.planned]#PLANNED# |<<target-business>>, <<core-nano-models>> |`model.core.occupancy`
+|`model.core.document.style` |Sections rendered as headers, tabs, pills, cards or a table, chosen when a document is rendered |[.planned]#PLANNED# |<<document-markdown>> |`model.core.document.writers`, runtime HTML formats of `widget`
+|`model.core.rework` |Related, occupancy and kind reworked, and change with them, when something needs them |[.planned]#PLANNED# |<<nano-model-order>> |Runtime core model
+|`model.core.role` |Role, IAM, Seal and Lifecycle, which are in the runtime as they were in the tower, written on occupancy and kinds, with conditions in CEL and something that evaluates them |[.planned]#PLANNED# |<<tower-nano-models>>, <<iam-conditions>> |`model.core.rework`, `runtime.evaluator.cel`
+|`model.core.change.engine` |Applying changes |[.planned]#PLANNED# |<<core-nano-models>> |`model.core.rework`, `runtime.evaluator.cel`
+|`model.core.occupancy.projection` |A model at a coordinate, and releases by coordinate |[.planned]#PLANNED# |<<target-business>>, <<core-nano-models>> |`model.core.rework`
 |`model.cli` |The CLI model and self-documenting command lines |[.planned]#PLANNED# |<<runtime-models>>, `models/runtime` |Meta, runtime `widget`
-|`model.tool` |The tool model |[.planned]#PLANNED# |<<runtime-models>>, `models/runtime` |Meta, `model.core.example`
-|`model.skill` |The skill model |[.planned]#PLANNED# |<<runtime-models>>, `models/runtime` |`model.tool`, `model.core.example`
+|`model.tool` |The tool model |[.planned]#PLANNED# |<<runtime-models>>, `models/runtime` |Meta, runtime core model (example)
+|`model.skill` |The skill model |[.planned]#PLANNED# |<<runtime-models>>, `models/runtime` |`model.tool`, runtime core model (example)
 |`model.inference` |The inference model |[.planned]#PLANNED# |<<runtime-models>>, `models/runtime` |`model.tool`, `model.skill`
-|`model.dataset` |Training and evaluation sets from a metamodel, its documentation and examples: synthetic instances, checked, recorded with how they were made, each entry traced to the elements it came from, configurations by depth and weights per kind of element selected from one pool and compared on one evaluation set, for a model used with Nasdanika or elsewhere |[.planned]#PLANNED# |<<training-sets>> |Meta, `model.core.example`, `model.core.chart` for outputs, `runtime.inference` for variety
-|`model.dataset.site` |A site for reviewing a training set: search, tracing both ways, entries on the pages of the metamodel's documentation, and review as a lifecycle |[.planned]#PLANNED# |<<training-site>> |`model.dataset`, `runtime.doc.reference`, `model.core.role` for Lifecycle
+|`model.dataset` |Training and evaluation sets from a metamodel, its documentation and examples: synthetic instances, checked, recorded with how they were made, each entry traced to the elements it came from, configurations by depth and weights per kind of element selected from one pool and compared on one evaluation set, for a model used with Nasdanika or elsewhere |[.planned]#PLANNED# |<<training-sets>> |Meta, runtime core model (example, and chart for outputs), `runtime.inference` for variety
+|`model.dataset.site` |A site for reviewing a training set: search, tracing both ways, entries on the pages of the metamodel's documentation, and review as a lifecycle |[.planned]#PLANNED# |<<training-site>> |`model.dataset`, `runtime.doc.reference`, runtime core model (lifecycle)
 |`model.inference.tuning` |Fine-tuning of a small model: data generated from a metamodel and its policies and checked, adapters recorded in the inference catalog, used when an evaluation says so |[.planned]#PLANNED# |<<model-tuning>> |`model.inference`, `model.dataset`, `runtime.agent.surfaces`, content digests in core
 |`model.neural` |A dense network as a model: layers, weights in a binary resource, training in plain Java, and a neuron view for learning |[.planned]#PLANNED# |<<neural-model>> |Runtime core model
 |`model.expression` |The expression model |[.planned]#PLANNED# |<<runtime-models>>, `models/runtime` |Runtime core model
@@ -103,7 +99,7 @@ An item has an id that does not change when its title does, so that another plan
 |`model.xpath` |XPath for XML documents, on the JDK |[.planned]#PLANNED# |<<runtime-models>> |Runtime core model
 |`model.tower` |The model tower on the SDK |[.planned]#PLANNED# |<<model-tower>>, `models/tower` |`model.core.role`, Meta
 |`model.tower.assembler` |Products on projections of the tower |[.planned]#PLANNED# |<<model-tower>> |`model.tower`, `runtime.ui.browser`
-|`model.tower.decision.whatif` |What-if exploration of decisions against constraints: policies, regulations, technology stacks |[.planned]#PLANNED# |<<target-application>> |`model.tower`, `model.core.kind`, `runtime.ui.browser`
+|`model.tower.decision.whatif` |What-if exploration of decisions against constraints: policies, regulations, technology stacks |[.planned]#PLANNED# |<<target-application>> |`model.tower`, runtime core model (kind), `runtime.ui.browser`
 |`model.tower.accounting.intake` |Statements into the ledger: downloads, notification messages, balances asserted with their sources, proposals from an agent |[.planned]#PLANNED# |<<accounting-intake>> |`model.tower`, `runtime.volume.watch`, `runtime.volume.mail` for messages, `runtime.agentic` for proposals
 |`model.opgraph` |The OpGraph model: programs saved with markers and documented, operator providers that make operators from it, and diagrams compiled to it, as the design before the SDK carries into it |[.planned]#PLANNED# |<<opgraph>>, <<opgraph-layers>> |`runtime.opgraph`, runtime `common` (waypoints), `runtime.screens`
 |`model.nsml` |NSML on the SDK |[.planned]#PLANNED# |<<nsml>> |Runtime `common` (waypoints)
@@ -127,8 +123,9 @@ An item has an id that does not change when its title does, so that another plan
 |===
 |Id |Item |Status |Where |Depends on
 
+|`nbok.method` |_From Markdown to Models_, a book on how an architect's work is done with the SDK, by activity: levels of structure, what says to move between them, and work packages for assistants, followed by the International Banking System book |[.planned]#PLANNED# |<<method-book>> |Runtime core model (document, enterprise, role), Meta, runtime Draw.io model, `model.core.document.directory`, `model.markdown`, `runtime.doc.diagram`, `model.opgraph` for processes that run
 |`nbok.writings` |Stories and tutorials in the body of knowledge, after the next release: nasdanika.com as the original, a feed, and copies on LinkedIn, dev.to and Medium |[.planned]#PLANNED# |<<nbok-model>> |Nothing
-|`nbok.model` |The body of knowledge as an enterprise model: kinds of work as viewpoints, works as views, publications as messages, readers as stakeholders, concepts with status, later capabilities |[.planned]#PLANNED# |<<nbok-model>> |`nbok.writings`, `model.core.enterprise`, `model.core.document`, `runtime.ui.views`, later `model.tower`
+|`nbok.model` |The body of knowledge as an enterprise model: kinds of work as viewpoints, works as views, publications as messages, readers as stakeholders, concepts with status, later capabilities |[.planned]#PLANNED# |<<nbok-model>> |`nbok.writings`, runtime core model (enterprise, document), `runtime.ui.views`, later `model.tower`
 |===
 
 The models in `models/runtime`, `models/tower` and `models/technology` are marked [.planned]#PLANNED# although each has an Xcore file there.

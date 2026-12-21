@@ -9,7 +9,7 @@ and its models, as a book and as code.
   [Leanpub](https://leanpub.com/nasdanika-sdk-roadmap) as part of the Nasdanika Body of Knowledge.
 - **The code:** modules that may graduate to the SDK, with tests that show how to use them, built on
   the released runtime, so everything here can be tried today.
-- **The models:** the nano-models that are to join the core model, and the models to migrate.
+- **The models:** the models to migrate, and what is planned for the ones that have moved.
 
 This is a roadmap and not a release. What is here is a sketch: it builds and its tests pass, and its
 names and behavior may change. Nothing is published to Maven Central from this repository.
@@ -19,18 +19,17 @@ names and behavior may change. Nothing is published to Maven Central from this r
 | Path | What it is | Status |
 |---|---|---|
 | `runtime/common` | Learners that publish predictors, predictors that answer later, evaluation on waypoints | Sketch |
-| `models/core` | Core nano-models: related, change, occupancy, kind, enterprise, document, chart, example | Sketch |
-| `models/svg/chart` | Charts written to the runtime's SVG model | Sketch |
-| `models/core/sketches`, `models/runtime`, `models/tower`, `models/technology` | Models to migrate, as Xcore files to read | Planned |
+| `models/svg/chart` | Charts of the runtime's core model written to its SVG model | Sketch |
+| `models/runtime`, `models/tower`, `models/technology` | Models to migrate, as Xcore files to read | Planned |
 | `tests/widgets` | One view rendered four ways, across modules | |
 | `book` | The book and the site | |
 
 The book describes each item: why, what it is, how it is used, what is not there yet, and how to help.
 
-Bindings, waypoints, widgets, the terminal, Nasdanika Commander and Nasdanika Explorer have
-graduated to the runtime: to its `common`, `widget`, `tui`, `commander` and `explorer` modules.
-Their chapters say where they are now and what is still planned for them, and the modules here use
-them from there.
+Bindings, waypoints, widgets, the terminal, Nasdanika Commander, Nasdanika Explorer and the core
+nano-models have graduated to the runtime: to its `common`, `widget`, `tui`, `commander`, `explorer`
+and `models/core` modules. Their chapters say where they are now and what is still planned for them,
+and the modules here use them from there.
 
 ## Build
 
@@ -40,8 +39,8 @@ Java 25 and Maven 3.9.
 mvn verify
 ```
 
-builds the modules, runs the tests, generates the nano-models from Xcore, and renders the book into
-`book/target/book` and the site into `book/target/site`. The runtime comes from Maven Central.
+builds the modules, runs the tests, and renders the book into `book/target/book` and the site into
+`book/target/site`. The runtime comes from Maven Central.
 
 ```
 mvn verify -Dasciidoctor.skip=true          # everything but the book
@@ -81,8 +80,8 @@ The chapters say what holds now, and the "Revisions" appendix says when and why 
 module graduates to the [runtime](https://github.com/Nasdanika-SDK/runtime) by dropping `roadmap` from
 its names: `org.nasdanika.sdk.roadmap.runtime.widget` became `org.nasdanika.sdk.runtime.widget`.
 Bindings and waypoints have graduated to the runtime's `common` module, widgets and the terminal
-to its `widget` and `tui` modules, and the commander and the explorer to its `commander` and
-`explorer` modules.
+to its `widget` and `tui` modules, the commander and the explorer to its `commander` and `explorer`
+modules, and the core nano-models to its `models/core` module.
 
 ## License
 

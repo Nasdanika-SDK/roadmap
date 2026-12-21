@@ -36,7 +36,7 @@ Using the `widget` module of the Nasdanika SDK Runtime, write a view of my `Invo
 Add a `Tree` kind to the widget module for `TerminalContext`, following how `Table` is done in `TerminalKinds`. Rows are read only when they are shown. Do not add it for Markdown: a view should find that it is missing and use a nested list.
 
 [quote]
-Sketch a nano-model for approvals in the style of `models/core` in the Nasdanika SDK Roadmap: an abstract class, a definition, a catalog and a reference, with a header comment that says what it is for, and a test that instantiates it.
+Sketch a nano-model for approvals in the style of those in `models/core` of the Nasdanika SDK Runtime: an abstract class, a definition, a catalog and a reference, with a header comment that says what it is for, and a test that instantiates it.
 
 A request in that form gives the assistant a pattern to follow and a way to know when it has followed it.
 

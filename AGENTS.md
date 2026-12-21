@@ -24,11 +24,12 @@ the code. Do not trust a chapter over a test: the test runs with every build.
 - **PLANNED**: designed or intended, not built. A chapter may show code for a planned item. Such
   code was never compiled, and the text says so.
 - **Graduated**: moved to the runtime, in whole or in part, as bindings and waypoints have, to the
-  runtime's `common` module, widgets and the terminal, to its `widget` and `tui` modules, and
-  Nasdanika Commander and Nasdanika Explorer, to its `commander` and `explorer` modules. Its chapter
-  says where the code and its documentation are now, and keeps what is still planned.
-- The Xcore files in `models/core/sketches`, `models/runtime`, `models/tower` and
-  `models/technology` are pre-SDK models kept to be read. They are not part of the build.
+  runtime's `common` module, widgets and the terminal, to its `widget` and `tui` modules,
+  Nasdanika Commander and Nasdanika Explorer, to its `commander` and `explorer` modules, and the core
+  nano-models, to its `models/core` module. Its chapter says where the code and its documentation are
+  now, and keeps what is still planned.
+- The Xcore files in `models/runtime`, `models/tower` and `models/technology` are pre-SDK models kept
+  to be read. They are not part of the build.
 
 ## Conventions
 

@@ -62,7 +62,7 @@ They are there to place a capability, not to review a product.
 Target:: An effort starts by writing down its stakeholders, what concerns each of them, what they are shown to address it, in which format, and over which channel. That is a model of a page or two, in the enterprise nano-model. It refers to catalogs of channels, formats and viewpoints that are shared, so that a team does not define "e-mail" or "a C4 container diagram" for itself.
 Why it matters:: Everything made afterwards is a view for somebody. Without the list, documents are written for nobody in particular and in whatever format the author had open. With it, what to generate, for whom, in what format and over what channel is computed and not remembered. An agent is a stakeholder too, with formats and channels of its own.
 Today:: A stakeholder map on a slide, a board from a kickoff workshop, a page in a wiki. Made once, at the start, and not maintained. The vocabulary exists and is good: ISO/IEC/IEEE 42010, the stakeholder map of TOGAF's architecture vision, the stakeholder section of an arc42 document.
-Have:: [.sketch]#SKETCH# The enterprise nano-model in <<core-nano-models>>, with a test that computes what can be sent to whom.
+Have:: The enterprise nano-model in <<core-nano-models>>, graduated to the runtime's core model and not yet in a release, with a test that computes what can be sent to whom.
 Missing:: [.planned]#PLANNED# The shared catalogs as resources. Views by class, so that a request for a viewpoint in a format over a channel builds the view: <<next-transition>> is the first step toward that. Sources for what is elicited, below.
 
 A stakeholder's concerns are elicited, and what is elicited needs its source.
@@ -84,7 +84,7 @@ A list of who is shown what, in which format and over which channel is one step 
 Target:: Business concepts are defined in Meta, each with an owner and the roles around it. Where a concept differs by place or by time, the difference is said with occupancy and with kinds, in one model, and not by keeping a copy per region. The model is in version control and is released formally, in several formats and for several coordinates: Canada 2026.12.0, California 2027.1.0.
 Why it matters:: A word that nobody defined cannot ground a system or an agent, and every team that uses it defines it again, a little differently. A concept with no accountable owner is nobody's to correct. When owner and roles are data, a build can refuse a concept that has none, and governance stops being a step that people walk through.
 Today:: Glossaries in spreadsheets and in wiki pages, and one set of sources per region, drifting apart from the day they were copied. Data catalogs keep a glossary with owners, as text from which nothing is generated. Semantic layers define metrics and little else. Ontology platforms do generate applications from business objects, and are central and closed.
-Have:: [.available]#AVAILABLE# Meta, with a text syntax. [.sketch]#SKETCH# Occupancy and kind in <<core-nano-models>>. The role model as a pre-SDK sketch.
+Have:: [.available]#AVAILABLE# Meta, with a text syntax. Occupancy, kind and role in <<core-nano-models>>, graduated to the runtime's core model and not yet in a release.
 Missing:: [.planned]#PLANNED# Ownership on Meta's elements, from the role nano-model. Region arithmetic. A release of a model for a coordinate, which is a projection: what holds in California in January 2027, with everything else left out. Generated references, which are the first transition.
 
 Three mechanisms describe variation, and each has its own question.
@@ -121,7 +121,7 @@ Who does it is resolved where the process is deployed, as any other implementati
 Target:: What an organization uses is a catalog of kinds: the sizes of virtual machines, the approved databases, the patterns of integration. An element of an architecture is classified with a kind from a catalog, and the kind configures it: the size sets the memory and the cost.
 Why it matters:: A standard that is a page is read once. A standard that is a catalog is used every time something is classified, and what is outside the catalog is visible as an exception, with a name and an owner.
 Today:: Lists of approved technologies in a spreadsheet or on a "standards" page, a technology radar, the console of a cloud provider. Developer portals keep a catalog of services with their owners, close to operations and with little meaning behind an entry.
-Have:: [.sketch]#SKETCH# The kind nano-model, with catalogs and uses in separate files.
+Have:: The kind nano-model in <<core-nano-models>>, with catalogs and uses in separate files, graduated to the runtime's core model and not yet in a release.
 Missing:: [.planned]#PLANNED# Applying a kind's changes to what it classifies. The first catalogs.
 
 ==== Decisions that can be revisited
@@ -168,7 +168,7 @@ Missing:: [.planned]#PLANNED# <<opgraph>>, with diagrams compiled to it, and rea
 Target:: An architecture names what it needs from AI as a capability, as it names any other: a chat completion with tool calling, a similarity search. What provides it is chosen from a catalog, with its quality attributes: a larger or a smaller language model, more or less reasoning effort, one way or another to keep the context small. Compositions that come back are patterns with names: an augmented language model, a chain of prompts, a coordinator with subagents, a judge.
 Why it matters:: Models, prices and settings change several times a year, and what a system needs from them seldom does. An architecture that names a product ages with the product. And a decision between two providers can be compared, taken and opened again only when it is written down what they are providers of.
 Today:: The name of a model in a constructor or in a property file, and a box labeled "LLM" on a diagram. Patterns are described in articles, each in the words of its author. Integration patterns were in that state before _Enterprise Integration Patterns_ gave them names, problems, solutions and icons that no vendor owned.
-Have:: [.available]#AVAILABLE# The capability framework, in which a capability is requested and a provider is found. The Draw.io model, for patterns that are drawn. [.sketch]#SKETCH# The kind nano-model for catalogs, and the example nano-model.
+Have:: [.available]#AVAILABLE# The capability framework, in which a capability is requested and a provider is found. The Draw.io model, for patterns that are drawn. The kind nano-model for catalogs, and the example nano-model, both graduated to the runtime's core model and not yet in a release.
 Missing:: [.planned]#PLANNED# The inference model, whose catalog holds the providers, in <<runtime-models>>. Quality attributes on what is provided, in <<bindings-capabilities>>. A catalog of patterns, drawn and documented.
 
 In the words of the method that this chapter borrows its order from, the capability is an architecture building block, a provider with its configuration is a solution building block, and a pattern composes either: with roles only it says what is needed, and with a provider bound to each role it says what is deployed.
@@ -232,7 +232,7 @@ An assessment of the picture above, as of November 2026.
 
 *Most of it is assembly.*
 Every section has something under "Have", and nothing under "Missing" is an invention.
-The enterprise vocabulary, occupancy and kinds are sketched and tested, waypoints, bindings, widgets and the terminal have graduated to the runtime, the diagram models are released, and the decision models exist before the SDK.
+The enterprise vocabulary, occupancy, kinds, roles, waypoints, bindings, widgets and the terminal have graduated to the runtime, the diagram models are released, and the decision models exist before the SDK.
 The work is to migrate, connect and demonstrate.
 
 *The incumbent decides the first step.*
@@ -278,7 +278,7 @@ Each is named for what becomes possible.
 
 |Owned
 |Concepts in Meta with owners, kinds and occupancy in the core model, shared catalogs, and a release for a coordinate.
-|The nano-models of <<core-nano-models>> in the runtime, with Role. Region arithmetic and projection.
+|The nano-models of <<core-nano-models>>, Role among them, which are in the runtime's development version. Region arithmetic and projection.
 
 |Decided and federated
 |Catalogs of kinds in use, decisions that refer to them, and one architecture built on another.
@@ -301,34 +301,48 @@ Each state gives them something: Markdown overviews with the first, schemas with
 [#next-transition]
 === The first transition: documentation
 
-The next release of the runtime is planned for February 2027, tentatively, and its highest priority is documentation generated from views.
+The next release of the runtime is planned for February 2027, tentatively, and its highest priority is generated documentation.
 
 [#metamodel-documentation]
 ==== Metamodel documentation
 
-The runtime has a good number of metamodels, and they are dark.
+The runtime has a good number of metamodels, and most of them are dark.
 The older Nasdanika generated documentation from Ecore and published a site per model.
 The SDK has books, and a book has what its author wrote about a model, not everything the model has.
 
-In the SDK the reference of a metamodel is rendered by the polymorphic user interface: views of the classes of Meta and of Ecore, written once against the kinds of <<widgets>>.
-The first formats are Markdown, which is easy and is what an assistant reads, and AsciiDoc, for the quality of its output and so that a reference can be included in a Zephyr Book.
-A book with a generated reference in it will be large.
+The first of them have references now.
+In December 2026 the runtime's `models/document` got a generator for Ecore: `EcoreReference` turns a package into a document of the document nano-model (<<core-nano-models>>), with its classes, their features and their operations, and with the documentation that is in the Xcore file, read as Markdown.
+The document is written as AsciiDoc, so a reference can be included in a Zephyr Book, and it is made with each build, so it is not out of date.
+The _Core Model_ book has thirteen of them.
+They make it a large book.
 That is not a problem, since a reference is looked up and not read through.
 
-What this pulls:
+The references go through the document model, and not through views of the polymorphic user interface as this chapter said before.
+A reference has one shape, and what varies is the format it is written in, which is what the document model is for.
+
+[.planned]#PLANNED# is the rest:
+
+* *The runtime's other models,* each in its book.
+* *Meta,* the same way: a document from a package of Meta.
+* *Markdown,* which is what an assistant reads, as a second writer of documents.
+* *Hand-written text* beside what is generated, for what does not belong in the Xcore file: the <<doc-stubs,stubs>> below.
+
+What documentation pulls from the rest of the roadmap, most of it for diagrams:
 
 * *Views by class,* [.planned]#PLANNED#: the function that finds a view for an object by its class, through the capability framework. <<explorer>> has the place where it plugs in.
 * *An AsciiDoc context,* [.planned]#PLANNED# in <<widgets>>, with files split by policy and the `Include` kind.
-* *<<bindings>>,* graduated to the runtime's `common` module in December 2026: a value in a view is a supplier, which a binding is, so the views written for a static page are ready for a live screen. Widgets graduated in December 2026 too, ahead of the references, with the commander and the explorer as the consumers that the rule of <<taking-part>> asks for, and the references are to be their first consumer in the runtime.
+* *<<bindings>>,* graduated to the runtime's `common` module in December 2026: a value in a view is a supplier, which a binding is, so the views written for a static page are ready for a live screen. Widgets graduated in December 2026 too, with the commander and the explorer as the consumers that the rule of <<taking-part>> asks for, and the documentation of diagrams is to be the next.
 * *<<waypoints>>,* in the runtime's `common` module too, may be used if rendering turns out to be a traversal worth recording: which element produced which section. Nothing waits for them.
 
 
 [#document-model-release]
 ==== The document model
 
-With documentation as the focus, the document model is part of this release.
-It replaces `Documented`, `Section` and `Content` of the runtime's core model, which are what an element's documentation is held in today.
-<<core-nano-models>> has its sketch: a document is a view, a section is a representation, and text stays in the format it was written in.
+With documentation as the focus, the document model is the model that this release is about.
+It is in the runtime's development version, with a writer of AsciiDoc: a document is a view, a section is a representation, and text stays in the format it was written in (<<core-nano-models>>).
+It took the place of `Section` and `Content` of the runtime's core model in December 2026.
+The core model keeps what is enough for many models: the documentation of an element is a document, which is a text or a file, and an element can have more of them, in folders.
+A document with sections, tables and figures is a document in that sense too, so it goes in the same place where a text is not enough: <<core-documents>>.
 
 It belongs here for a reason beyond tidiness.
 A generated reference and a hand-written stub are both documentation of an element, and they should be the same kind of thing in the model, so that one writer per format serves both.
@@ -337,14 +351,19 @@ Stubs are written in Markdown, and the runtime has the Markdown model they are r
 Charts come with it, as a nano-model of their own on the document model: <<chart-nano-model>>.
 Evaluations are documentation too, and many of them read better as a chart than as a table.
 The data of a table or a chart is a frame of the document model, so a table and a chart can show the same data.
-What the release needs for charts is the model and at least the writers for SVG and Markdown.
+What the release needs for charts is the model, which is there, and at least the writers for SVG and Markdown.
 
-Models that use the three classes today are migrated to the document model.
-There should be few of them, if any, so the classes are replaced and not kept beside it.
+Models that use the three classes today are migrated to the document model, and the classes are replaced and not kept beside it.
+In the runtime those are the role and the IAM models, whose sections and contents extend the ones of the core model.
+They follow the replacement, and are not reworked otherwise.
 
-What does not come with this release is occupancy.
-Its sketch is a placeholder, a first statement of the idea, and nothing in documentation waits for it.
-The same holds for a release of a model for a coordinate, which stands on it.
+One thing has to be designed first.
+The document model is built on the enterprise model, and that on the core model, so an element of the core model cannot hold a section of the document model without a cycle between the packages.
+One way is an interface with nothing in it, in the core model, for what documents an element, which the sections and blocks of the document model implement.
+
+A document, a section and a stakeholder are to have owners and coordinates, from an outer model over the nano-models: <<outer-model>>.
+It uses the other nano-models as they are. Nothing in this release needs them reworked, and that is done when something does: <<nano-model-order>>.
+What works with occupancy, the arithmetic of regions and a release of a model for a coordinate, comes with its rework.
 
 [#diagram-documentation]
 ==== Diagram documentation
@@ -354,7 +373,7 @@ Documentation can be generated from either.
 The model is the better choice.
 Views are found by class, as for every other model, and the classes of the Draw.io model extend those of the diagram model, so a view written for a node of any diagram serves Draw.io today and another format later.
 
-[.planned]#PLANNED# *Generation* is then the same mechanism as for metamodels: views of pages, layers, nodes and connections, rendered to Markdown and AsciiDoc, with the picture beside the text.
+[.planned]#PLANNED# *Generation* is by such views: of pages, layers, nodes and connections, rendered to Markdown and AsciiDoc, with the picture beside the text.
 
 [#doc-stubs]
 [.planned]#PLANNED# *Authoring* is where the text comes from, and it has two parts.
@@ -404,7 +423,7 @@ Its prototype graduated to the runtime's `explorer` module in December 2026.
 
 ==== What shows that it is reached
 
-* The reference of each of the runtime's models is in its book, generated, and the build fails when it is out of date.
+* The reference of each of the runtime's models is in its book, generated with each build. Those of the core model are.
 * One architecture diagram of the International Banking System is documented element by element, with stubs written in the explorer, and published as a chapter and as Markdown.
 * An assistant given that Markdown answers a question about the diagram that it could not answer from the picture.
 

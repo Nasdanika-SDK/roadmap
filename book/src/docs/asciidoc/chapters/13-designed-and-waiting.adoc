@@ -19,7 +19,7 @@ The others serve systems that are built with Nasdanika.
 |For where MCP is not allowed: a volume of files that are projections of a model, which an assistant the organization already has reads as files. A write to one, or a command of the command line, is turned into a change of the model, validated before it is applied. <<direction-audience>>.
 
 |[.planned]#PLANNED# The change model as the command
-|Agents read with queries and write with changes. A change is data, so it can be validated, shown and approved before it is applied. <<core-nano-models>> has the sketch.
+|Agents read with queries and write with changes. A change is data, so it can be validated, shown and approved before it is applied. The model of changes is in the runtime, and what applies one is planned: <<core-nano-models>>.
 
 |[.planned]#PLANNED# MCP
 |A server and a client on one JSON-RPC core, which a language server can share. Tools come from the tool model. Servers and clients are models, with documentation and owners, so that an agentic system requests a tool by id or by description and gets it from the capability framework, from the same JVM or over MCP. <<agentic-components>>.
@@ -106,10 +106,10 @@ The others serve systems that are built with Nasdanika.
 |Item |What it is
 
 |[.planned]#PLANNED# Generated metamodel references
-|The reference of a model generated into its book from its package by views of <<widgets>>, with the hand-written text in files that are created once and never overwritten, and a check in the build that the reference is current. The highest priority of the next release: <<metamodel-documentation>>.
+|The reference of a model generated into its book from its package. The runtime does it for Ecore since December 2026, through the document model, and the _Core Model_ book is the first to have it. What is planned is the other models, Meta, Markdown for assistants, and hand-written text in files that are created once and never overwritten. The highest priority of the next release: <<metamodel-documentation>>.
 
 |[.planned]#PLANNED# Generated diagram documentation
-|The pages, layers, nodes and connections of a diagram rendered by the same views, with the picture beside the text. <<diagram-documentation>>.
+|The pages, layers, nodes and connections of a diagram rendered by views of <<widgets>>, with the picture beside the text. <<diagram-documentation>>.
 
 |[.planned]#PLANNED# Documentation stubs
 |Commands that create a stub of hand-written documentation for each element of a diagram or a metamodel that has none, report stubs whose element is gone, and move stubs to follow a diagram through its history in Git. <<doc-stubs>>.
@@ -120,8 +120,8 @@ The others serve systems that are built with Nasdanika.
 |[.planned]#PLANNED# Variability and inheritance of diagrams
 |A diagram that is another diagram with differences, and elements that are present only at some coordinates. The least defined item of <<target-state>>.
 
-|[.planned]#PLANNED# The document model and a Markdown reader
-|Structure in the model, text in a named format, and data in frames that tables and charts show. Markdown is the first format to write in and is read into it, and AsciiDoc, Markdown and HTML are written from it, with sections as headers, tabs or pills in HTML: <<document-markdown>>. <<core-nano-models>> has the sketch. The model is part of the next release, where it replaces `Documented`, `Section` and `Content` of the core model: <<document-model-release>>.
+|[.planned]#PLANNED# A Markdown reader and more writers for documents
+|The document model is in the runtime, with a writer of AsciiDoc: structure in the model, text in a named format, and data in frames that tables and charts show. Markdown is the first format to write in and is to be read into it, and Markdown and HTML are to be written from it, with sections as headers, tabs or pills in HTML: <<document-markdown>>. The documents of the core model, a text and a folder of texts, are to be written the same way, and a directory of Markdown files is to be read into them: <<core-documents>>.
 
 |[.planned]#PLANNED# Vocabularies in Markdown
 |A Meta package written as a Markdown page, `library.nmeta.md`, for people who write definitions and will not learn a notation. <<meta-markdown>>.
@@ -164,7 +164,10 @@ The others serve systems that are built with Nasdanika.
 |An extension that brings the books of the installed version into the editor, where an assistant can read them too.
 
 |[.planned]#PLANNED# The International Banking System book
-|The practice of architecture as code, taught on one example that grows with the platform.
+|The practice of architecture as code, taught on one example that grows with the platform. It follows the book on how the work is done, below.
+
+|[.planned]#PLANNED# A book on how the work is done
+|How an architect does a piece of work with the SDK: stakeholders and views, concepts, processes, and processes that run. For each, how much structure is enough, what says that it is time for more, and what to hand to an assistant. <<method-book>>.
 
 |[.planned]#PLANNED# Cascading roadmaps and architectures
 |A roadmap that depends on another team's released roadmap, as a build depends on a library: a slip shows up as a difference, and conflicting dates as warnings. The same for architecture repositories. This roadmap, with ids and dates as data, would be the first to be depended on.
@@ -175,6 +178,156 @@ The others serve systems that are built with Nasdanika.
 |[.planned]#PLANNED# The body of knowledge as a model
 |After the next release, stories and tutorials join the books as parts of the body of knowledge, with nasdanika.com as the original of each and copies elsewhere. The body of knowledge becomes an enterprise model, which says which concepts there are, how far each has come, where each is explained, and for whom over which channel. <<nbok-model>>.
 |===
+
+[#method-book]
+=== A book on how the work is done
+
+[.planned]#PLANNED#, a section at a time, with the title _From Markdown to Models_.
+
+The SDK book says what there is and why, and a Zephyr Book says how one module is used.
+The International Banking System book will build one system.
+None of them says how to do a piece of an architect's work: how to write down who an architecture is for, how to define the concepts of a business, how to describe a process, and how to make that process run.
+
+The book planned here does.
+It is organized by what an architect does, and not by module.
+It says why the work is done in a certain way, for example why an element records the file and the commit it came from, and what that gives compared with a page in a wiki, a slide or a drawing.
+The banking system book then follows it.
+One says how to choose, and the other says what was chosen for one bank, and why.
+The older Nasdanika has a few pages of this kind, which it calls practices: how to use its products to reach a goal, and why they are the way they are.
+A section of the book is a practice in that sense.
+
+==== How much structure is enough
+
+The same piece of work can be done at several levels.
+A policy can be a page of Markdown, or a document in which each section has an owner and one of them holds only in Canada.
+Neither is right in general, and a method that always asks for the second is one that people walk around.
+So the subject of the book is a space with paths in it, and not a point: where to start, what says that it is time for more, what more gives and costs, and how to get there without starting over.
+
+.Where to start, and where a path leads
+[cols="1,2,2,3",options="header"]
+|===
+|What is described |Start with |Then |When it has to carry more
+
+|A document
+|A file in Markdown
+|A folder of files, attached to the element they are about
+|A document as a model: tables made from data, sections with owners and stages, parts that hold only at some coordinates
+
+|The concepts of a business
+|A table of terms on a page
+|A vocabulary in Meta, checked by the build
+|Owners, and occupancy on single elements, so that the rule of one jurisdiction is in the same vocabulary as the others
+
+|A process
+|A picture in Draw.io
+|The same picture with documentation and an owner for each step, and classes in Meta for what goes in and what comes out
+|A process that runs on operands and waypoints, for a simulation or for real, and a process that is another one with differences
+
+|Who it is for
+|A list at the top of the document
+|Stakeholders, concerns and viewpoints as a model
+|Catalogs that several efforts share, and views made on request
+
+|A decision
+|A paragraph
+|A decision record in the repository
+|Alternatives, criteria and judgments as data, looked at again when an input changes
+|===
+
+What is under "Start with" and "Then" can be done with the runtime today, if its development version is counted.
+Most of the last column is planned.
+
+It is similar to choosing a language model and then its effort.
+The level is chosen for the whole: a page, a vocabulary, a process that runs.
+The care is chosen for each element: an owner here, a source there, a jurisdiction on one term out of two hundred.
+The comparison ends at the price of a change of mind.
+The next request can go to another model, and a vocabulary that others build on does not go back to being a page.
+
+==== Five rules for moving
+
+* *Start with the least, and move when something asks.* A reader asks the same question for the second time, a program needs the answer, or a second team relies on it. This is the rule of the _Draw.io_ book for diagrams, applied to everything else.
+* *Move an element, and not everything.* One section gets an owner, and the others stay as they were.
+* *Do not start over.* What was there is kept, and what refers to it still does.
+* *Up takes information, and down loses it.* The type of what a step hands over has to come from somebody who knows it, so the cost of a step up is a conversation more than a notation. A step down is generation: a page from a vocabulary.
+* *Say why this level, and what would change it.* A level is a decision like any other, and some are expensive to reverse.
+
+==== Work packages, for assistants and for other hats
+
+In a large organization, architecture is cut into work packages and handed to delivery teams.
+Here the one who receives a package is often an AI assistant, or the same architect an hour later with another hat on: done with the data, and starting on the process.
+
+A package has the same parts for both:
+
+* what comes in, as elements of a model with their types;
+* what is settled, and is not to be opened again;
+* what has to come out, and how it is checked;
+* what to do with a question, which is to ask it and not to guess.
+
+It is a view for a stakeholder (<<target-preliminary>>), so it is made from the model and not written beside it.
+An architect who wears all the hats gains from it too: a hat that nobody put on shows as a package that nobody made.
+
+==== What a section has
+
+Each section is about one activity, and has the same parts: the question it answers; the levels, with what each gives and costs; what says to move; what comes in and what goes out; who judges what; how an assistant helps, for example by eliciting stakeholders and views from the notes of a meeting; where another tool is the better choice; and where the banking system book does it.
+
+The chapter "AI-assisted domain design" of the _Meta Model_ book has most of these parts for one activity, and an agent skill that does its share of the work.
+That is the pattern.
+A section and a skill are one text for two readers, and over time each section gets a skill.
+
+==== Where a path is broken today
+
+"Do not start over" is a promise that the SDK has to keep, and in several places it does not yet:
+
+* A file or a folder of Markdown is not read into the document models. `model.core.document.directory`, `model.markdown`.
+* A text and a folder of texts can have an owner. A section of a document cannot, and neither has stages or coordinates. This is to change with the next release: <<outer-model>>.
+* An occupancy can be written on an element of a vocabulary in Meta. It is kept as an annotation, and nothing works with it.
+* A vocabulary that moves from the text syntax to Markdown loses the references to it. <<meta-markdown>>.
+* There is no model of a process on the SDK. The https://flow.models.nasdanika.org/[flow model] of 2023, from before it, has participants with responsibilities, and flows that extend other flows. Until one is brought over, a step in Draw.io can name a class of Meta in a property, and nothing checks the name.
+* A process that inherits from another is the least defined item of <<target-state>>.
+
+So the book is also a test of the SDK.
+Each place where a reader would have to start over is work for this roadmap.
+
+==== The order
+
+The book does not cover everything that an architect may do, and does not follow a standard phase by phase.
+It starts with the early work, where the most is in people's heads and the least is written down:
+
+. *Stakeholders,* their concerns, and what they are shown.
+. *Roles:* who is responsible for what, and for which part of it.
+. *Data:* the concepts of a business, as a vocabulary in Meta.
+. *Processes:* as documented diagrams first. Processes that run come later, with <<opgraph>>.
+. *The architecture of a system,* with diagrams in the way of C4, and an owner and documentation for each element.
+
+How much structure a document needs is a question in all five, and the next release is about documents (<<next-transition>>), so it opens the book.
+A section is written when its activity has been done for real with released modules.
+
+==== The item
+
+Capability:: An architect finds out how to do a piece of work with the SDK, how much structure it deserves, and what to hand to an assistant.
+Demonstration:: One activity taken along its path on one example, from a page of Markdown to a model, with nothing written twice; then the same activity in the International Banking System.
+Status:: [.planned]#PLANNED#.
+Depends on:: For documents, the document models and the reading of Markdown into them. For concepts, Meta. For stakeholders, the enterprise nano-model. For processes, `runtime.doc.diagram`, and `model.opgraph` for those that run.
+Value and effort:: It is what connects the modules for somebody who has a task and not a module in mind. It is large as a whole and small by section, and a section is useful alone.
+How to help:: Say which piece of your work you would look up first, and what you do it with today.
+
+ifdef::editor-notes[]
+[IMPORTANT,caption="Editor's note"]
+====
+The author's, of 2026-12-21: a book of its own on how tasks are performed with the SDK, with the four tasks of the second paragraph; the why, and the comparison with mainstream tools; levels, compared with those of language models and their effort; a design space with a path in it and not a point; occupancy on elements in Meta and inheritance of processes as ways to handle complexity; the banking system book following it, as the Java Pet Store did; assistance by AI for each section over time; and work packages for assistants and for an architect who changes hats.
+
+The author's, later the same day: the title; the order, which starts with stakeholders, roles, data and processes, where he sees the largest gap, and goes on to the architecture of systems; and no standard modeled literally, only what makes sense and has value.
+
+The assistant's own: the table of levels and its row on decisions, the five rules, the parts of a package and of a section, the list of broken paths, and documents as the opening.
+
+The classes behind the list of broken paths were read in the runtime's development version on 2026-12-21.
+
+Prior art, from a web search of the same day in which only summaries were read: Sun's BluePrints program had guidelines as a book and the Pet Store as their sample application; George Fairbanks's _Just Enough Software Architecture_ lets risk decide how much architecture is done; and Alistair Cockburn's Crystal is a family of methods of different weight, by the size of a team and by criticality.
+They are to be read before the first section is written.
+
+Open: the subtitle, and where the book is built.
+====
+endif::[]
 
 [#courses]
 === Courses
@@ -269,7 +422,7 @@ How to help:: Take the first course and say where it lost you; write an exercise
 [.planned]#PLANNED#, after the next release.
 
 The Nasdanika Body of Knowledge is the books, the field notes, the stories and the code that goes with them.
-The books are of several kinds: the SDK book, a Zephyr Book for a module or a small group of modules, this roadmap, and later lens books, which look at the SDK from one reader's point of view.
+The books are of several kinds: the SDK book, a Zephyr Book for a module or a small group of modules, this roadmap, and later a book on how the work is done (<<method-book>>) and lens books, which look at the SDK from one reader's point of view.
 Stories are written in two places: in Markdown on https://nasdanika.com/stories/index.html[nasdanika.com], and as modules of the https://github.com/Nasdanika-SDK/stories[stories] repository, whose listings are tested.
 Older stories are on Medium and LinkedIn, and the list on nasdanika.com links to them.
 
@@ -389,7 +542,7 @@ Open: where the data lives, in the repository of nasdanika.com or in one of its 
 Capability:: Stories and tutorials are part of the body of knowledge, with nasdanika.com as the original and copies elsewhere. The body of knowledge is an enterprise model: kinds of work are viewpoints, works are views, publications are messages, readers are stakeholders, and concepts are semantic elements, later capabilities. It answers where a concept is explained, what is missing, and what went stale.
 Demonstration:: The list of stories, the feed, a map of concepts and a report of gaps on nasdanika.com, generated from the model.
 Status:: [.planned]#PLANNED#, after the next release.
-Depends on:: Nothing for the first step. Then `model.core.enterprise` and `model.core.document`, views from `runtime.ui.views` and the runtime's `widget` module for what is generated, and `model.tower` for capabilities.
+Depends on:: Nothing for the first step. Then the enterprise and document nano-models of the runtime's core model, views from `runtime.ui.views` and the runtime's `widget` module for what is generated, and `model.tower` for capabilities.
 Value and effort:: The first step is small and gives every new piece one original and a wider reach. No model has to be written, and the data grows a piece at a time. Its value is that it answers questions a set of pages cannot, and that it shows the approach on something every reader can check.
 How to help:: Say where you looked for a concept and did not find it; say which channel you read.
 

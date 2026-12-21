@@ -12,7 +12,7 @@
 	<packaging>jar</packaging>
 	<name>Nasdanika SDK Roadmap: SVG Charts</name>
 	<description>
-		Charts of the chart nano-model written to the runtime's SVG model: bar, line, area, scatter,
+		Charts of the runtime's core model written to the runtime's SVG model: bar, line, area, scatter,
 		composed and pie charts, with axes, a grid, reference lines, a legend and tooltips as SVG
 		titles. No charting library: the layout is a few scales and round-number ticks. Named to
 		graduate next to the runtime's SVG model, as org.nasdanika.sdk.runtime.models.svg:chart.
@@ -20,7 +20,7 @@
 
 	<dependencies>
 		<dependency>
-			<groupId>org.nasdanika.sdk.roadmap.models</groupId>
+			<groupId>org.nasdanika.sdk.runtime.models</groupId>
 			<artifactId>core</artifactId>
 		</dependency>
 		<dependency>

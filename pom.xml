@@ -81,11 +81,6 @@
 				<scope>import</scope>
 			</dependency>
 			<dependency>
-				<groupId>org.nasdanika.sdk.roadmap.models</groupId>
-				<artifactId>core</artifactId>
-				<version>${project.version}</version>
-			</dependency>
-			<dependency>
 				<groupId>org.nasdanika.sdk.roadmap.models.svg</groupId>
 				<artifactId>chart</artifactId>
 				<version>${project.version}</version>
@@ -152,7 +147,7 @@
 					<artifactId>build-helper-maven-plugin</artifactId>
 					<version>3.6.2</version>
 				</plugin>
-				<!-- Generates Java from src/main/resources/**/*.xcore into src-gen, as the runtime does; see models/core -->
+				<!-- Generates Java from src/main/resources/**/*.xcore into src-gen, as the runtime does. No module uses it now: the next model that gets one will -->
 				<plugin>
 					<groupId>org.eclipse.xtext</groupId>
 					<artifactId>xtext-maven-plugin</artifactId>

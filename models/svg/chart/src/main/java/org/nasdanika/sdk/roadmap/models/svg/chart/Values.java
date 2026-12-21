@@ -2,10 +2,10 @@ package org.nasdanika.sdk.roadmap.models.svg.chart;
 
 import java.util.List;
 
-import org.nasdanika.sdk.roadmap.models.core.document.AbstractFrame;
-import org.nasdanika.sdk.roadmap.models.core.document.Column;
-import org.nasdanika.sdk.roadmap.models.core.document.Frame;
-import org.nasdanika.sdk.roadmap.models.core.document.FrameReference;
+import org.nasdanika.sdk.runtime.models.core.document.AbstractFrame;
+import org.nasdanika.sdk.runtime.models.core.document.Column;
+import org.nasdanika.sdk.runtime.models.core.document.Frame;
+import org.nasdanika.sdk.runtime.models.core.document.FrameReference;
 
 /**
  * The columns of a frame, found by name, as text or as numbers.

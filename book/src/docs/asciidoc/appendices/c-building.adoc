@@ -11,8 +11,7 @@ AGENTS.md                   how the repository is laid out, for AI assistants
 runtime/
   common/                   candidates for the runtime's common module: learners and predictors
 models/
-  core/                     the core nano-models: Xcore that generates and compiles
-    sketches/               Role, IAM, Seal and Lifecycle, as they are before the SDK
+  svg/chart/                charts of the runtime's core model written as SVG
   runtime/ tower/ technology/   pre-SDK and drafted models, Xcore to read
 tests/
   widgets/                  one view rendered four ways: tests across modules
@@ -114,7 +113,7 @@ The module moves to the runtime's repository, and `roadmap` is dropped from its 
 Its tests become tests of the runtime, and its chapter becomes a chapter of the runtime's books, with its listings following the tests.
 Here, its row in <<items>> is removed, its chapter is replaced by a line in <<direction>> that says where it went, and <<revisions>> records the release it went into.
 
-An item can graduate in part, as bindings, waypoints, widgets, the terminal, the commander and the explorer did in December 2026: what is built goes, and what is planned stays.
+An item can graduate in part, as bindings, waypoints, widgets, the terminal, the commander, the explorer and the core nano-models did in December 2026: what is built goes, and what is planned stays.
 Then its chapter stays too, with its anchors, says what graduated and where it is described, and keeps what is planned, and the items that stay depend on the runtime module in place of the item that left.
 
 

@@ -3,7 +3,7 @@
 
 The runtime describes itself with models, as it describes everything else: a command line, a query, a tool an agent may call, a conversation with a model provider.
 The models in this chapter are [.planned]#PLANNED#.
-Most have an Xcore file in `models/runtime`, to be read: it was written against the older core model, so it does not generate here, and each needs a pass against the runtime's core and the nano-models of <<core-nano-models>> before it does.
+Most have an Xcore file in `models/runtime`, to be read: it was written against the older core model, so it does not generate here, and each needs a pass against the runtime's core model, which has the nano-models of <<core-nano-models>>, before it does.
 
 [cols="1,1,4",options="header"]
 |===

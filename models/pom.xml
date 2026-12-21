@@ -12,13 +12,12 @@
 	<packaging>pom</packaging>
 	<name>Nasdanika SDK Roadmap: Models</name>
 	<description>
-		The models on the roadmap. The core nano-models are a module that generates and compiles, so
-		that they can be tried, and svg/chart writes their charts to the runtime's SVG model. The others are sketches: Xcore files to read, with a readme each, in
-		runtime/, tower/ and technology/.
+		The models on the roadmap. svg/chart writes the charts of the runtime's core model to its SVG
+		model. The others are sketches: Xcore files to read, with a readme each, in runtime/, tower/
+		and technology/. The core nano-models were here and are in the runtime now, in models/core.
 	</description>
 
 	<modules>
-		<module>core</module>
 		<module>svg/chart</module>
 	</modules>
 </project>

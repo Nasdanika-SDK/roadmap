@@ -2,12 +2,125 @@
 == Core Nano-models
 
 [horizontal]
-Capability:: Small aspects that many models share, defined once in the core model: relationships, changes, occupancy in time and other dimensions, kinds, stakeholders and what they are shown, documents, charts, and examples.
-Demonstration:: `NanoModelTests` in `models/core`, which instantiates each one.
-Status:: [.sketch]#SKETCH# in `models/core`: eight Xcore files that generate and compile against the released core model. Role, IAM, Seal and Lifecycle are in `models/core/sketches` as they are in the tower today.
+Capability:: Small aspects that many models share, defined once in the core model: relationships, changes, occupancy in time and other dimensions, kinds, stakeholders and what they are shown, documents, charts, examples, roles, access, seals and stages.
+Demonstration:: The model of a policy in the runtime's `models/core-book`, which takes its aspects from the nano-models and whose tests are the listings of the book _Core Model_. `NanoModelTests` in the runtime's `models/core` instantiates the eight that were sketched here. Charts drawn from the chart nano-model are in this chapter.
+Status:: Graduated in December 2026 to the runtime's `models/core`, module `org.nasdanika.sdk.runtime.models.core`, a package for each. They are in the runtime's development version, 2027.2.0-SNAPSHOT, and not yet in a release. Charts as SVG are a [.sketch]#SKETCH# here, in `models/svg/chart`. Most of what acts on the models is [.planned]#PLANNED#.
+Depends on:: The runtime's core model, which they are now a part of.
+Value and effort:: High, and each is small. Every model above the core gets them for nothing, and several models in the tower shrink on them. What is left is the larger part of the effort: a nano-model is structure, and an engine that applies changes or decides about access is not small.
+How to help:: Read the one closest to your work and say which word is wrong. For the document nano-model, and the enterprise nano-model that it is built on, that is worth the most before the release of February 2027. For the others, say what you need them for: need is what decides which is next.
+
+The nano-models were a sketch in this repository until December 2026, in a module of their own.
+They have graduated: the Xcore files and the tests are in the runtime's `models/core`, and what this chapter showed of them, with its listings, is now their Zephyr Book, _Core Model_, in `models/core-book`.
+What stays here is the reasons behind them, charts as SVG, what is not built, and how to help.
+
+=== What graduated
+
+* *The eight nano-models that were sketched here:* related, change, occupancy, kind, enterprise, document, chart and example.
+* *Role, IAM, Seal and Lifecycle,* which were here to be read, as they were in the tower. They generate and compile on the runtime's core model now. They came as they were, and writing them on occupancy and kinds is still planned: <<tower-nano-models>>.
+* *Documents written as AsciiDoc.* The runtime's `models/document` writes a document of the document nano-model as AsciiDoc, and converts the texts in it that are in Markdown.
+* *References of models.* The same module makes a document from an Ecore package: its classes, features and operations, with the documentation they have in the Xcore file. The references of the core model and of the twelve nano-models in the _Core Model_ book are made this way with each build: <<metamodel-documentation>>.
+
+The names changed as the rule of <<taking-part>> says.
+The namespaces did too: that of the kind model is `+https://runtime.sdk.nasdanika.org/models/core/kind+`, and began with `roadmap` before.
+So a file saved with a sketch needs its namespaces replaced.
+
+Two things were corrected on the way.
+An assignment of a role names several actors, and refers to a person or a team defined elsewhere, where it could only contain one of its own.
+The stages that an element is in are computed from its stays in them, where they were declared and never computed.
+
+[#outer-model]
+=== Base inside, core outside
+
+[.planned]#PLANNED# for the release of February 2027.
+
+Thirteen small models leave a question that none of them answers: which text is the one to use?
+The core model has a `TextDocument`, the role model has one with owners, and the IAM model extends that one with access control.
+None of them has stages, and a section of a document has neither an owner nor a stage.
+Each new combination needs a class in whichever model happens to know enough, and a reader has to know which one that is.
+
+So the combinations get a place of their own.
+The classes of today's core model move to a model at the bottom, `base`, and the other twelve build on it.
+`core`, with its package and its namespace, becomes the outermost model, which builds on all of them.
+A section in it is one line, with the names of the packages left out:
+
+[source,text]
+----
+class Section extends document.Section, Undergoer, Situated, Staged
+----
+
+The first classes of `core` are `TextDocument`, `DocumentCatalog`, `Document` and `Section`, and a `Stakeholder` with those who speak for it.
+The texts and folders of the role and the IAM models go.
+
+==== Four rules
+
+* *A class is in `core` only if it adds something.* A `NamedElement` in `core` that repeats the one of `base` would look like the public one, and roles, kinds and concerns would not be instances of it. A view written for it would miss them without a word.
+* *Abstract inside, concrete outside.* What `core` specializes is abstract where it comes from, so there is one section that can be created. With two, whoever creates the inner one gets a section that can never have an owner, and finds out later.
+* *For what is created, and not for what is extended.* A model's own class takes the aspects it needs in one line, as the policy of the _Core Model_ book does. Nobody can add an aspect to the section that a reader of Markdown creates. An abstract class with a set of aspects comes when several models repeat the same line.
+* *Few classes and few aspects to begin with.* A supertype that is added later breaks nobody, and one that is taken away does. Making a class abstract later breaks whoever creates it, so the list of classes is settled before the release.
+
+==== Why in this release
+
+Of the thirteen, only the core model and the kind model are in release 2026.11.0, and the core model of the next one is different already, since documents took the place of sections and contents.
+One release with one change of the names is better than two.
+Models that extend `NamedElement` or `ModelElement` change an import.
+A file that names a class which moved, such as `GitMarker`, changes its namespace.
+
+==== What it costs
+
+* *Features.* `Staged` is built on seals, and seals on access, so a section goes from 10 features to 19. One that is not used is not saved, but whatever lists the features of a class lists all of them, for an assistant as well. What is generated for people and assistants has to leave out what is empty.
+* *Inheritance is for good.* A section can have an owner from now on, whether it needs one or not. An aspect that an element has for a while is the facet, below in what is not there yet.
+* *A rework shows.* When role, IAM, seal and lifecycle are written on occupancy and kinds, the features of these classes change with them.
+
+The first and the last weigh most on `Staged`.
+It brings seven of the nine new features, and it stands on access, seals and lifecycles, which are to be reworked after this release.
+Since a supertype can be added later without breaking anybody, stages can wait until a document needs them.
+The texts would then take access control directly, which the IAM model gives them today.
+
+==== A trial
+
+The assistant made the split on a copy of the whole runtime on 2026-12-21, with the five classes above.
+
+* *The build:* 783 tests in 53 modules, and 778 pass. The five that fail compare stored figures and the text of the _Core Model_ book with the names of the packages: three figures have to be drawn again, and the book needs a section on `base`. Without the split all 780 pass.
+* *What changed outside the core module:* 24 files, nearly all of them by a name. The writer of AsciiDoc and the generator of reference from Ecore create the outer classes.
+* *A section with an owner, a coordinate and a stage* is saved in XMI and loads as the same.
+* *Readers follow without a change.* A text in YAML or in the Groovy DSL, `documentation: Lets customers view their accounts`, becomes the outer text, since the operation that makes it creates that one.
+* *Abstract inside was needed.* With the inner classes concrete, the same operation made a text that could not have an owner, and nothing said so.
+
+==== The item
+
+Capability:: A document, a section, a text or a stakeholder that a client creates can have owners, stages and coordinates, and there is one class of each to choose.
+Demonstration:: The policy of the _Core Model_ book with a section that has an owner and holds in Canada only, saved and loaded.
+Status:: [.planned]#PLANNED#, for the release of February 2027. Tried on a copy.
 Depends on:: The runtime's core model.
-Value and effort:: High, and each is small. Every model above the core gets them for nothing, and several models in the tower shrink when they arrive.
-How to help:: Read the one closest to your work and say which word is wrong. Naming is the hard part of a nano-model and the part that cannot be changed after release.
+Value and effort:: High for a small change, and cheap only before the release.
+How to help:: Say which other class of the thirteen models you create, and what you would want it to have.
+
+ifdef::editor-notes[]
+[IMPORTANT,caption="Editor's note"]
+====
+The idea is the author's, of 2026-12-21: an outer model over the thirteen with specializations such as a document that is staged, situated and an undergoer; the existing classes in a `base` model at the bottom; `core` for the outer one; and specializations that are deferred to it from the models inside. It goes back to the refinement models of the design before the SDK, which specialize the elements of the floors below.
+
+The assistant's own: the four rules, of which the first departs from the author's idea that `core` may also redefine, as a public API, elements that it does not change; the stakeholder in the first list; and the trial.
+
+Open: the rules, the list of the first classes, and whether stages are in from the start, as in the author's example, or wait for the rework of lifecycles, which the assistant suggests.
+====
+endif::[]
+
+[#nano-model-order]
+=== What comes first
+
+The release of February 2027 is about the document nano-model.
+It brings what documentation needs: the documentation of an element as documents, which is done (<<core-documents>>), and the readers and writers that are not there yet (<<document-model-release>>).
+It is also to bring an outer model, in which a document and its sections can have owners, stages and coordinates: <<outer-model>>.
+The enterprise nano-model, which a document is built on, and the chart nano-model, which is built on a document, get what that takes.
+
+The others wait until something needs them, and are reworked gradually:
+
+. *Related, occupancy and kind,* first. Occupancy and kind are built on change, so it is looked at with them.
+. *Role, IAM, Seal and Lifecycle,* later, on what the first group became: <<tower-nano-models>>.
+
+They are in the runtime, and can be used, compared and commented on.
+They are not settled, and a rework may change their classes after a release.
 
 === What a nano-model is
 
@@ -16,7 +129,7 @@ A nano-model is one file: an aspect small enough to read at once, in a package o
 It is in core because nearly every model needs it and because it needs nothing that core does not have.
 A model with other dependencies, other users or another pace of change is a module of its own, which the SDK calls a micro-model.
 
-The nano-models depend on each other in a line, so there is an order in which to read them and no cycle to untangle.
+The nano-models build on each other in one direction, so there is an order in which to read them and no cycle to untangle.
 
 [cols="1,2,3",options="header"]
 |===
@@ -30,19 +143,19 @@ The nano-models depend on each other in a line, so there is an order in which to
 |document |enterprise |Structure in the model, text in a named format, data in frames
 |chart |document |A frame of data and the series drawn from it, as a block of a document
 |example |core |An input, the output expected for it, and why
+|role |occupancy |Who is responsible for what
+|iam |role |Who may see and do what
+|seal |iam |What is signed and encrypted, and for whom
+|lifecycle |seal |What stage something is in, and where it was before
 |===
 
 Where a later nano-model needs a class of an earlier one to say more, it specializes that class, and only that class, and only when something needs it.
-A role model that needs documents with authors specializes `Section`, and leaves the rest of the document model alone.
+The role model has texts and folders with authors, so it specializes `TextDocument` and `DocumentCatalog` of the core model, and leaves the document model alone.
+A class that needs several of them is to be in the outer model instead: <<outer-model>>.
 
 ==== The pattern
 
 Most nano-models have the same four parts, shown here by the kind model:
-
-[source,text]
-----
-include::{nano-xcore}/kind.xcore[tag=pattern,indent=0]
-----
 
 `AbstractKind`:: What a list holds: either of the two below.
 `Kind`:: The definition.
@@ -51,13 +164,14 @@ include::{nano-xcore}/kind.xcore[tag=pattern,indent=0]
 
 The reference class was designed before one fact about EMF was put to use here: containment can cross resources.
 A contained object may live in another file, so splitting a model over files does not need a reference class.
-A reference class stays where the user of a definition has something of its own to say about the use, and it may go from the nano-models where it has not.
+A reference class stays where the user of a definition has something of its own to say about the use, or where one definition is used in several places.
+It may go from the nano-models where neither holds.
 
 ifdef::editor-notes[]
 [IMPORTANT,caption="Editor's note"]
 ====
-Which nano-models keep their reference class is undecided.
-The sketches have one wherever the pattern would put one, so that each can be judged where it stands.
+Which nano-models keep their reference class is undecided. For the document nano-model, `FrameReference`, it is to be decided before the release of February 2027, and for the others with their rework.
+They have one wherever the pattern would put one, so that each can be judged where it stands.
 The field note on cross-resource containment is the evidence for doing without.
 ====
 endif::[]
@@ -83,21 +197,18 @@ Two nano-models need exactly that: a kind applies its changes to whatever it cla
 
 A change is a plan.
 It can be validated, shown to a person and approved before anything is applied, which is why it is also the command an agent should write with: read with a query, write with a change.
-Applying a change is recorded by EMF's change recorder, whose description is the reverse of what was done.
 
+[.planned]#PLANNED# is what applies it, recorded by EMF's change recorder, whose description is the reverse of what was done.
 Three rules come with it.
 Changes apply in order, and each sees the result of those before it.
 A change sets values in the structure its host has and never adds to that structure.
 And selectors and values have no side effects, with CEL as the language for catalogs that are not trusted to run scripts, with a few functions for moving through a model, as <<evaluator-cel>> says.
 
 An idea of 2026-11-27, not a decision: the changes of kinds and the transitions of occupancy may be written in <<opgraph>>, with no change model of their own.
-<<opgraph-changes>> says what that would keep and lose. Until it is decided, this sketch stays.
+<<opgraph-changes>> says what that would keep and lose. Until it is decided, the change nano-model stays.
 
 [#occupancy]
 === Occupancy
-
-The sketch below is a placeholder: a first statement of the idea, to be worked out when something needs it.
-It can wait, and the next release does not include it.
 
 Most models treat time as two date columns.
 Occupancy treats it as one dimension among others: a jurisdiction, a version line, a level of sensitivity, a floor of a building.
@@ -106,15 +217,7 @@ A *region* is a box, with at most one extent per dimension.
 An *occupancy* is the recorded fact that a subject is in a region.
 Plans, the present and history are then one model read at different coordinates: a person to be hired next year, a control that applies only in one jurisdiction, a price valid for a quarter.
 
-[source,java]
-----
-include::{nano-test}/NanoModelTests.java[tag=occupancy,indent=0]
-----
-<1> A draft, from the first of November to the eleventh. The end is exclusive, and the model says so.
-<2> Published from the eleventh, with no end: unbounded, not unknown.
-<3> A transition from one occupancy to the other, with the change it makes to what moves.
-
-The rules are in the header of `occupancy.xcore`, and four of them prevent most mistakes.
+The rules are in the documentation of the package, and four of them prevent most mistakes.
 A dimension that a region does not mention is unconstrained.
 Whether a bound is inclusive is stored and never assumed.
 A shape is a union of boxes, two occupancies and not a polygon.
@@ -123,22 +226,18 @@ And an occupancy is a record: a correction is a new occupancy that names the one
 `Temporal` and `Period`, which the older core model had as special cases, become a coordinate and an extent on the calendar dimension.
 Stages of a lifecycle, presence in a place and participation in an engagement are occupancies with one more reference each.
 
+The model is a first statement of the idea, and with related and kind it is the first to be reworked, when something needs it: <<nano-model-order>>.
+It is in the runtime because kinds and roles build on it.
+What would answer a question about it is [.planned]#PLANNED#: whether one region contains or meets another, and which occupancies are current at a coordinate.
+Nothing in the next release waits for that.
+
 === Kind
 
 A class says what an element is, for good.
 A kind says what it is classified as, and that can be one of several, can come from a catalog that someone else publishes, and can stop applying.
 
 A kind can also configure.
-It carries changes, and they apply to what it classifies: the size of a machine, from a vendor's catalog, sets the memory of every machine classified with it.
-
-[source,java]
-----
-include::{nano-test}/NanoModelTests.java[tag=kind,indent=0]
-----
-<1> A change that sets a feature, as a constraint: a host that says otherwise is in error.
-<2> A use of the kind, by reference, in a classification.
-<3> The catalog and its user are saved as two files.
-<4> Loading the user finds the kind in the catalog's file.
+It carries changes, and they are to apply to what it classifies: the size of a machine, from a vendor's catalog, sets the memory of every machine classified with it.
 
 The boundary is one sentence.
 A kind sets values in the structure its host has and never adds to it; a kind that wants a feature its host's class does not have wants to be a class.
@@ -154,18 +253,8 @@ The polymorphic user interface asks along a lineage, and the kinds of an element
 
 Every effort has stakeholders with concerns, and few write them down.
 The enterprise nano-model is the first model an effort should make: who the stakeholders are, what concerns each, what they are shown to address it, in what format, and over what channel.
-
 The vocabulary is that of ISO/IEC/IEEE 42010, with formats and channels added.
-
-[source,java]
-----
-include::{nano-test}/NanoModelTests.java[tag=enterprise,indent=0]
-----
-<1> A channel accepts formats.
-<2> A stakeholder has formats in order of preference.
-<3> A viewpoint's documentation says how to read what is made from it.
-<4> A viewpoint names the kinds of things it is made of. A kind of representation element is the class of a representation model, here the table of the document nano-model.
-<5> What can be sent to whom is then computed: the formats that the stakeholder takes and the channel accepts.
+What can be sent to whom is then computed: the formats that the stakeholder takes and the channel accepts.
 
 The model is small because EMF already has most of the full enterprise model's kinds.
 A kind of semantic element is a class, a semantic element is any object, and a kind of representation element is a class of a representation model.
@@ -190,27 +279,12 @@ It goes over a channel and has parts, as a MIME message does, and each part is t
 A part contains its view when the view was made for it, and refers to it when other parts or messages carry the same view, as a block of a document refers to a frame held elsewhere (<<document-frames>>).
 
 A book shows why.
-Its edition of a release is one view, and it goes out in several formats over several channels.
-
-[source,java]
-----
-include::{nano-test}/NanoModelTests.java[tag=message-parts,indent=0]
-----
-<1> The book is a viewpoint, and its edition of a release is a view made from it.
-<2> The web site is a message with three parts: the edition in HTML, PDF and EPUB.
-<3> One part contains the edition, and the others refer to it.
-<4> Leanpub is another message, with the same edition in PDF and EPUB.
-<5> The channel accepts the format of each part.
+Its edition of a release is one view.
+Its web site is a message with that view in HTML, PDF and EPUB, and Leanpub is another message, with the same view in two of them.
 
 A message is delivered to stakeholders at times.
 One message can be delivered to many stakeholders, at once or at different times, and to the same stakeholder more than once: an e-mail sent to three people, then sent again a week later; a page published, then updated.
-
-[source,java]
-----
-include::{nano-test}/NanoModelTests.java[tag=message-deliveries,indent=0]
-----
-<1> Two deliveries of one message: published, then updated.
-<2> A copy on another site is a message of its own, which carries the same view and names its original.
+A copy on another site is a message of its own, which carries the same view and names its original.
 
 The Nasdanika Enterprise model before the SDK had `Message` extend `View`, so that a message was a view, delivered once.
 That is not carried over.
@@ -218,53 +292,73 @@ That is not carried over.
 ifdef::editor-notes[]
 [IMPORTANT,caption="Editor's note"]
 ====
-Open in the sketch: whether a viewpoint should refer to channels; and the names `Representation` and `RepresentationElement`, for which "widget" has been suggested.
+Open: whether a viewpoint should refer to channels; and the names `Representation` and `RepresentationElement`, for which "widget" has been suggested. The names are to be settled before the release of February 2027, since a section and a block of the document nano-model extend them.
 The split of representation and representation element may also be finer than anything needs.
 ====
 endif::[]
 
 === Document
 
-The core model's `Documented` has sections and content.
-The document nano-model replaces them, and it starts from the enterprise nano-model: a document is a view, and a section is a representation.
-It is planned for the next release, whose focus is documentation: <<document-model-release>>.
+The document nano-model starts from the enterprise nano-model: a document is a view, and a section is a representation.
 
-[source,java]
-----
-include::{nano-test}/NanoModelTests.java[tag=document,indent=0]
-----
-<1> A document, made from a viewpoint, which a view always is.
-<2> A section, with a title, in which sections and blocks nest.
-<3> Text stays in the format it was written in. The model owns structure, and the formats own text.
-<4> Delivering a document is a message, and the document in PDF is a part of it. The part contains the document, since it was made for this message alone.
+[#core-documents]
+==== Documents in the core model
 
-The model is a pivot.
-Markdown is read into it, and AsciiDoc, Markdown and HTML are written from it, so a new format costs one reader and one writer.
+Every element should be able to have documentation, the elements of the enterprise nano-model among them.
+The document nano-model is built on those, so the core model cannot use it.
+The core model has the interface instead, with a few classes that are enough for many models:
+
+`AbstractDocument`:: Has an identity, a name, a summary and markers.
+`TextDocument`:: A text, or the address of one, and its format, which follows from the extension of a file: `.md` is Markdown, and `.txt` is plain text.
+`DocumentCatalog`:: A folder: documents, and documentation of its own.
+`DocumentReference`:: A document that is defined elsewhere, for use in several places.
+`Documented`:: Has one document as its documentation, and any number of others.
+
+The document of the document nano-model is an `AbstractDocument`, so it goes wherever a text does.
+Documents can be in files of their own, since containment can cross resources.
+
+This is a way in for those who have a directory of Markdown files.
+The directory is a catalog, `README.md` is its documentation, and the other files are its documents.
+Reading a directory that way is [.planned]#PLANNED#.
+
+An element has documents and is not one.
+If `Documented` extended the catalog, everything in every model would be a document: a system could be put in the documentation of another, and a builder that puts an object in the one place that takes it would find three.
+So the catalog extends `Documented`, and not the other way around.
+
+==== A pivot
+
+The model owns structure, and the formats own text: a text stays in the format it was written in.
+So the model is a pivot.
+A new format costs one reader and one writer, and not a converter for each of the others.
 A widget context of <<widgets>> can build it, and a document can be played back through the kinds into any other context.
 
 [#document-markdown]
 ==== Markdown in, AsciiDoc and HTML out
 
-[.planned]#PLANNED#.
 Markdown is the first format to write in.
 People and assistants write it already, and nobody has to learn a format to document one box on a diagram.
 AsciiDoc is a format to publish in: numbered chapters, cross-references that a build checks, and a book in PDF from the same text.
 The document model is between the two, so whoever writes Markdown gets a book without having seen AsciiDoc.
 
-The Markdown model is in the runtime for this, as `models/markdown` in its development version, 2027.2.0-SNAPSHOT, moved from the https://markdown.models.nasdanika.org/[pre-SDK model].
-It loads `.md` files, and what is planned is the way from it to the document model.
+The second half is built.
+The runtime's `models/document` writes AsciiDoc: sections, blocks, lists and tables, among them tables made from frames, with texts in Markdown or in AsciiDoc.
+A document that has something it cannot write yet, such as a chart, is an error and not a gap.
+
+Markdown inside a text goes through an adapter, `MarkdownToAsciiDoc`, which works on the tree of the Markdown parser, since the Markdown model has only links of what is inside a line.
+Most of the work in it is escaping: a character that is plain text in Markdown may be markup in AsciiDoc.
+Headings in a text are written below the level of the section that the text is in.
+Its tests render the same text to HTML along both ways, straight from Markdown and through AsciiDoc, and compare what a reader sees.
+The stories on nasdanika.com are written in Markdown, and they are a corpus it has not been tried on yet.
+
+[.planned]#PLANNED# is the first half, a Markdown file read into sections and blocks.
+The runtime has the Markdown model for it, as `models/markdown` in its development version, moved from the https://markdown.models.nasdanika.org/[pre-SDK model].
 It is a model of its own that is projected to the document model, and not an extension of it, for three reasons.
 
 * *They describe different things.* The Markdown model follows the parser: offsets, line numbers, the fences and the markers around a title. An error message and an editor need them, and a document made from a wiki page or a Word file has none.
 * *Their shapes differ.* In Markdown a heading is a sibling of the paragraphs under it. In the document model a section contains them.
 * *The trace is kept anyway.* A section made from a heading can carry a marker of the runtime's core model, with the file and the line it came from.
 
-Structure goes through the document model, and what is inside a line does not: the text of a block stays in the format it was written in.
-So a writer needs an *adapter for inline elements*, bold, italic, code, links and images, from the format of the text to its own.
-The adapter works on the tree of the Markdown parser, since of these the Markdown model has only links.
-The work in it is escaping: a character that is plain text in Markdown may be markup in AsciiDoc, and in a table cell one more is.
-The test is to render the same text to HTML along both ways, straight from Markdown and through AsciiDoc, and to compare what a reader sees.
-The stories on nasdanika.com are written in Markdown and are a corpus for it.
+Markdown and HTML as output are [.planned]#PLANNED# too.
 
 *Presentation is chosen when a document is rendered.*
 The sections under a heading may be headers one after another, tabs, pills, cards or a table, and the text is the same.
@@ -279,13 +373,6 @@ Attributes are an extension of Markdown, and a viewer that does not know them sh
 Data is a *frame*: named columns of equal length, as a data frame of pandas is.
 A value is text, read by the type of its column, and an empty value is missing.
 
-[source,java]
-----
-include::{nano-test}/NanoModelTests.java[tag=frame,indent=0]
-----
-<1> A frame is a model element, so its documentation can say where the numbers came from.
-<2> A label is what a reader is shown. The name is the key that a series of a chart uses.
-
 A table can be made from a frame, and a chart of <<chart-nano-model>> always is.
 A frame is the data, and a table or a chart is a representation of it, so "a chart replaced a table" changes the representation and not the data.
 A table is also what an agent and a Markdown page should get: the numbers, and not a picture of them.
@@ -296,17 +383,6 @@ Two needs are kept apart here, and each has its own answer.
 * A frame in a file of its own needs no reference. The containments of frames resolve proxies, so a contained frame can be saved in a resource of its own, such as the results that an evaluation run wrote, and stay where it is in the document.
 * A frame shown more than once needs a reference, and someone to hold it. The document holds it, in its frames.
 
-[source,java]
-----
-include::{nano-test}/NanoModelTests.java[tag=shared-frame,indent=0]
-----
-<1> The document holds the frame, since two blocks show it.
-<2> A table with data and no rows is made from the frame: a header of the labels of the columns and a row for each index of the values.
-<3> The chart shows the same frame, by reference.
-<4> The frame is saved in a file of its own and is still contained by the document.
-<5> The frame is loaded from its file when it is first asked for.
-<6> The table and the chart show one frame.
-
 This bears on which nano-models keep their reference class: containment across resources replaces a reference class that was there to split files, and not one that is there to share.
 
 [#chart-nano-model]
@@ -316,71 +392,24 @@ Some results read better as a chart than as a table: an evaluation across versio
 The chart nano-model makes a chart a block of a document, so a chart goes wherever text and tables go, and the writers of documents write it.
 It specializes `Block` of the document nano-model and leaves the rest of that model alone.
 Its data is a frame of the document model: <<document-frames>>.
-It goes into the next release with the document model, since evaluations are part of documentation.
-
-==== Charts and series
 
 The classes are those of Recharts, a charting library for React, and so are the defaults, where Recharts has one.
 Someone who knows Recharts can read a chart in the model, and an HTML writer is close to a copy.
-
-[cols="1,3",options="header"]
-|===
-|Chart |Series it holds
-
-|`LineChart` |`Line`
-|`AreaChart` |`Area`, stacked when they share a stack id
-|`BarChart` |`Bar`, grouped, or stacked when they share a stack id
-|`ScatterChart` |`Scatter`, with the size, shade and border of its points from columns
-|`ComposedChart` |Any of the four above, on one set of axes
-|`PieChart` |`Pie`, more than one for nested rings
-|===
-
-The first five are cartesian charts: an x axis, one or two y axes, a grid, reference lines, a legend and a tooltip.
+There are line, area, bar, scatter, composed and pie charts.
 Each kind of chart is a class, so a viewpoint of the enterprise nano-model can name the kind of chart it is made of, as it names a table.
 
-Here is an evaluation of four versions of a prompt, as a section of a report:
-
-[source,java]
-----
-include::{nano-test}/NanoModelTests.java[tag=chart,indent=0]
-----
-<1> A series names the column it draws.
-<2> A cell styles one category, found by its value: the version that shipped.
-<3> A line at the release threshold, dashed.
-<4> The alternative text says what the chart shows. A screen reader, an agent and a format that has no pictures get this.
-<5> A chart is a block, so a section holds it as it holds text.
-<6> No x axis is given, so the categories are the first column. The layout, the gap between categories and the size are defaults.
+==== One scale to a chart
 
 Cost and pass rate have different units, so they are two small charts of one frame, one above the other.
 One chart with a scale on each side would invite comparisons the data does not support: where the line crosses a bar depends only on where each scale happens to start and end.
+The two charts refer to one frame, so they show the same rows in the same order, and their axes have one width, so the categories line up.
 
-[source,java]
-----
-include::{nano-test}/NanoModelTests.java[tag=two-charts,indent=0]
-----
-<1> The report holds the frame, so both charts can refer to it.
-<2> Cost as bars: an amount per case, from zero.
-<3> Pass rate as a line, on an axis of its own in a chart of its own.
-<4> Each chart refers to the frame, so the two show the same rows in the same order.
-<5> Small: 200 pixels high, so the two together take about the room of one chart. Their axes have one width, so the categories line up.
-
-.Cost and pass rate of four versions, as two small charts
+.Cost and pass rate of four versions of a prompt, as two small charts
 image::chart-cost-per-case.svg["Bar chart of cost per case: v1 1.2, v2 1.4, v3 2.1, v4 1.4 cents",pdfwidth=100%]
 image::chart-pass-rate-line.svg["Line chart of pass rate: v1 72%, v2 81%, v3 86%, v4 84%",pdfwidth=100%]
 
 The model still lets a chart have a second y axis on the right, since Recharts has one, and the SVG writer draws it.
 A composed chart is for series of one unit: bars of the pass rate of each version with a line of the baseline they are compared with.
-
-And the outcomes of one run, as a ring:
-
-[source,java]
-----
-include::{nano-test}/NanoModelTests.java[tag=pie,indent=0]
-----
-<1> The size of a slice is from this column, and its name from the first column.
-<2> An inner radius greater than zero makes a ring.
-
-A test saves a report with such a composed chart to a file and loads it again, with its series, the axis each series is on, and the kind of chart its viewpoint names.
 
 ==== Where it departs from Recharts
 
@@ -529,45 +558,45 @@ endif::[]
 === Example
 
 Examples are on tools, operations, mappings, prompts and viewpoints, so they are a nano-model and not a part of each.
-
-[source,java]
-----
-include::{nano-test}/NanoModelTests.java[tag=example,indent=0]
-----
+An example has inputs, the output expected for them, and why, and it can also show what is wrong.
 
 The same data has three uses.
 Examples teach, as a few-shot prompt or a section of documentation.
 An input with its expected output is a test case, so a published set of examples is a conformance suite for whatever they describe.
 And replaying the outputs runs a loop with no provider behind it.
 
+[#tower-nano-models]
 === Role, IAM, Seal and Lifecycle
 
-Four models of the tower are to become nano-models: who is responsible, who may see and do what, what is signed and encrypted, and what stage something is in.
+Four models of the tower are nano-models now: who is responsible, who may see and do what, what is signed and encrypted, and what stage something is in.
 They are the lowest floors of the tower, and everything above them inherits what they say.
 
-Their Xcore is in `models/core/sketches`, as it is in the tower today, on the older core model.
-Moving them is a rewrite and not a rename:
+They moved as they were, onto the runtime's core model, with the two corrections above.
+Writing them on the nano-models below them is [.planned]#PLANNED#, and it is a rewrite and not a rename:
 
-* *Role.* An assignment of a role is an occupancy, and a role in a catalog is a kind. Sections with authors and editors specialize the section of the document nano-model.
+* *Role.* An assignment of a role is an occupancy, and a role in a catalog is a kind. Sections with authors and editors specialize the section of the document nano-model, where they specialize that of the core model now.
 * *IAM.* A grant valid in one region during one period is an occupancy. Levels of sensitivity are a dimension, so "cleared up to confidential" is an extent.
 * *Seal.* Signatures are made over content digests, which are planned for core.
 * *Lifecycle.* A stay in a stage is an occupancy, and a transition between stages is the transition of the occupancy nano-model, with its changes.
 
 Each should be smaller afterwards than it is now, which is the test that the nano-models below it are right.
 
+That comes after related, occupancy and kind are reworked, and not in the release of February 2027: <<nano-model-order>>.
+
 [#iam-conditions]
 ==== Conditions in IAM
 
+Nothing evaluates a policy yet, and what would is [.planned]#PLANNED#.
 CEL was made for the conditions of access policies, and IAM is where it fits best.
 Google Cloud's IAM conditions are CEL over the request and the resource, and Kubernetes writes its admission policies in it.
-The sketch is shaped for it already: the example of a subject selector, `principal.department == "Risk"`, is CEL as it stands, and the conditions of entries and permissions are over the subject, the element and the environment.
+The model is shaped for it already: the example of a subject selector, `principal.department == "Risk"`, is CEL as it stands, and the conditions of entries and permissions are over the subject, the element and the environment.
 
 The model keeps the structure of a policy, and CEL is only its conditions.
 How entries combine is said by the model: nearest first, an explicit deny over an allow, and no match as a deny.
 So a policy stays a model that can be documented, compared and reviewed.
 A policy language such as Cedar or Rego would carry both, and the model would be lost.
 
-Five things change in the sketch.
+Five things are to change in the model.
 
 * *Every expression is an evaluator.* The string of a subject selector becomes an evaluator, as the conditions are, with CEL as the default of <<evaluator-cel>>.
 * *Selectors answer for one target.* A check of access is about one subject, one action and one element. So the selectors of targets, resources, subjects and actions say whether an entry covers a given one, as in `target.isA("Account") && target.ancestors().exists(a, a == element)`, rather than compute a set. A test is cheaper than a set, and it can be pushed down.
@@ -588,12 +617,15 @@ With CEL compiled to <<opgraph>>, partial evaluation is the engine's, and not a 
 
 === What is not there yet
 
+* [.planned]#PLANNED# *Base inside, core outside:* the classes of the core model at the bottom, and an outer model with the specializations that need several nano-models: <<outer-model>>. For the release of February 2027.
+* [.planned]#PLANNED# *Related, occupancy and kind reworked,* and change with them, when something needs them: <<nano-model-order>>.
 * [.planned]#PLANNED# *Applying changes:* the engine that evaluates selectors and values, applies changes in order, and reports a change that does not fit its host.
 * [.planned]#PLANNED# *Region arithmetic:* whether one box contains or meets another, and which occupancies are current at a coordinate.
 * [.planned]#PLANNED# *A model at a coordinate:* the projection of a model to what holds at one place and time, so that a model can be released for a jurisdiction and a date. <<target-business>> has the use.
+* [.planned]#PLANNED# *Role, IAM, Seal and Lifecycle on occupancy and kinds,* with conditions in CEL and something that evaluates them: <<tower-nano-models>>.
 * [.planned]#PLANNED# *Catalogs as resources:* formats, channels and a few stakeholders that models can refer to, as the first content.
-* [.planned]#PLANNED# *Chart writers:* Draw.io, the terminal, HTML and Markdown, as listed in <<chart-nano-model>>. SVG is a sketch: <<chart-svg>>.
-* [.planned]#PLANNED# *More encodings:* a shade that diverges from a neutral middle, for a value with a sign, and the encodings of a scatter in the writers other than SVG. Size, shade and border by column are a sketch: <<chart-cost-benefit>>.
+* [.planned]#PLANNED# *Readers and writers of documents:* Markdown read into a document, a directory of Markdown files read into a catalog, and documents written as Markdown and HTML: <<document-markdown>>.
+* [.planned]#PLANNED# *Chart writers:* Draw.io, the terminal, HTML and Markdown, as listed in <<chart-nano-model>>. SVG is a sketch, <<chart-svg>>, and the AsciiDoc writer is to include what it draws.
+* [.planned]#PLANNED# *More encodings:* a shade that diverges from a neutral middle, for a value with a sign, and the encodings of a scatter in the writers other than SVG. Size, shade and border by column are a sketch: the <<chart-cost-benefit,cost and value of six configurations>>.
 * [.planned]#PLANNED# *More charts:* a percentage stack, sparklines, and the Sankey chart that the enterprise model already gives as an example. Points that say which model element each one shows, where today only a series can.
 * [.planned]#PLANNED# *Facets:* an element that has an aspect for a while, where today it would have to inherit it for good.
-* [.planned]#PLANNED# *Generated references* for these models, in this book, once the runtime generates them.

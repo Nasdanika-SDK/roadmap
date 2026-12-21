@@ -2,8 +2,8 @@ package org.nasdanika.sdk.roadmap.models.svg.chart;
 
 import java.util.List;
 
-import org.nasdanika.sdk.roadmap.models.core.chart.Pie;
-import org.nasdanika.sdk.roadmap.models.core.chart.PieChart;
+import org.nasdanika.sdk.runtime.models.core.chart.Pie;
+import org.nasdanika.sdk.runtime.models.core.chart.PieChart;
 import org.nasdanika.sdk.runtime.models.svg.G;
 import org.nasdanika.sdk.runtime.models.svg.Path;
 

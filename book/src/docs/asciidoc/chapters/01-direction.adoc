@@ -199,13 +199,14 @@ The order of its chapters is the order of dependency: bindings and waypoints, wh
 Screens drawn in Draw.io, and the list of what is designed and waiting, close the part.
 
 *Models* is the larger and the slower part.
-The core model gains nano-models, small aspects that many models share.
+The core model has gained nano-models, small aspects that many models share, which graduated to the runtime's `models/core` in December 2026.
+The document model is the one that the next release is about, and the others are reworked one at a time, when something needs them: <<nano-model-order>>.
 The models of the runtime itself, such as the command line and inference, come next.
 Then the model tower, the "business" models that build on each other floor by floor, and the technology models that load what is in other systems.
 
 The runtime is released quarterly.
 The next release is planned for February 2027, tentatively.
-Its highest priority is documentation generated from views, of metamodels and of diagrams: <<next-transition>> says why and what it takes.
+Its highest priority is generated documentation, of metamodels and of diagrams: <<next-transition>> says why and what it takes.
 The architecture skill and a model as files for any assistant stand on that documentation and come next, reading before writing, since writing needs changes to be applied to a model (<<designed-and-waiting>>).
 Inference does not have to be in that release.
 <<opgraph>> comes after it and does not hold it up: in that release if it fits, and otherwise in the release of May 2027.
