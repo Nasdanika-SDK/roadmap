@@ -97,6 +97,9 @@ The others serve systems that are built with Nasdanika.
 
 |[.planned]#PLANNED# An edit command
 |The editor of <<commander>> as a command of its own, for a file, an attribute of a model element, or a file in a repository on a server.
+
+|[.planned]#PLANNED# A distribution that runs anywhere
+|A runtime image cut by jlink, a recipe for container images built on an organization's own base, and published images, for isolation, for a project at a time, and for shipping. <<distribution>>.
 |===
 
 === Documents and diagrams
@@ -1269,6 +1272,47 @@ The assistant's own: the line as the boundary and not the size; the three kinds 
 
 Not reviewed by a specialist in machine learning or in privacy.
 Check the prior art and the claims marked as from memory before this is written up.
+====
+endif::[]
+
+[#distribution]
+=== A distribution that runs anywhere
+
+[.planned]#PLANNED#
+Today the command line is a distribution that the runtime's `cli-launcher` assembles: the jars, the modules and the `nsdk` launcher scripts, for a JDK that is already on the machine.
+This item makes it self-contained, and gives it three ways into a container.
+
+* *A runtime image.* A Java runtime cut to what the SDK uses, made by jlink, with the jars beside it on the module path. jlink links only named modules, so the image holds the JDK's modules that jdeps reports, and a dependency that is not a named module stays a jar. jpackage makes the same shape into an installer. An organization makes the image with its own JDK, in its own build, so nothing new has to come through its mirror.
+* *A recipe for an image.* Many organizations build container images only on a base image they have approved. For them what is shipped is jars and a recipe: a Maven build with Jib, which makes an image without a Docker daemon, or a Dockerfile to put on their base.
+* *Published images,* as Grafana and PostgreSQL publish theirs, for everyone else.
+
+A container is worth having for three reasons.
+
+* *To isolate an agentic loop,* when there is one (<<agentic-components>>). A container limits what a loop can reach: the folders mounted, the network allowed, a user without privileges. It is a boundary to configure, not a guarantee, and code from a source that is not trusted may need a virtual machine.
+* *To isolate a project.* A container, or a group of them, per project or proof of concept. Nasdanika, a local language model server and a database in one compose file can be thrown away and made again, and two arms of an evaluation can run side by side.
+* *To ship.* One image runs the same on a laptop and in a cloud.
+
+The terminal is at home there (<<terminal>>).
+A screen works in `docker exec` with a terminal attached, with no SSH server in the image, in the terminal of an IDE attached to a development container, over SSH on a cloud VM, and in the terminals that cloud consoles open in a browser.
+For <<commander>>, that is a file manager where there is no desktop.
+
+==== The item
+
+Capability:: The command line installed or run without a JDK of one's own: as a runtime image, as an image built on an organization's own base, or from a published image, with the screens of <<terminal>> working in each.
+Demonstration:: The same command run from the runtime image on a machine with no JDK, and from an image built by Jib, with <<commander>> over `docker exec`.
+Status:: [.planned]#PLANNED#.
+Depends on:: The runtime's `cli-launcher` distribution. Jib for images, in the build and not in the runtime.
+Value and effort:: Medium for small to medium. The runtime image is mostly configuration of the build, since the runtime is modular already. Images matter most once there is an agentic loop to isolate. Published images ask for upkeep: a new image for every release of the SDK and of its base.
+How to help:: Say how container images reach your organization: which base images are allowed, and whether images from outside are let in at all.
+
+ifdef::editor-notes[]
+[IMPORTANT,caption="Editor's note"]
+====
+The author's, of 2026-12-23: Nasdanika can be shipped self-contained with a JRE or JDK bundled, so that it runs anywhere, and users may wrap it in a container image for security isolation when it runs an agentic loop, for isolation per project or proof of concept, and for shipping, as Grafana and PostgreSQL ship containers. A terminal user interface over SSH is useful in containers, which the author works in on some projects, and in clouds such as GCP.
+
+The assistant's own: the runtime image as the JDK's modules with the jars beside it, made by the organization's own JDK; the recipe on an approved base image as the route inside an organization, and the published image as the convenience outside; the container as a boundary to configure; the compose file per proof of concept and per arm of an evaluation; `docker exec`, development containers and cloud consoles as places for the terminal.
+
+From memory, to check before this is elaborated: that jlink refuses automatic modules, and which of the runtime's dependencies are not named modules; that Jib needs no Docker daemon.
 ====
 endif::[]
 

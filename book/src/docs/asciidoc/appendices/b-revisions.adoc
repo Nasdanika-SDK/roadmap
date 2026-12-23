@@ -14,6 +14,14 @@ They are here so that the first cut of the book has its history, and only what i
 |===
 |Date |Decision |Chapters
 
+|2026-12-23
+|Later the same day, from the author's prompts on accounting and his comments on the first cut: accounting is built in the runtime's `models/core`, as hand-written Xcore on the nano-models, with a demonstration in `tests/accounting` and a chapter of the _Core Model_ book. His decisions: a statement is a composite assertion, which states the closing balance and contains the opening balance and the transactions; an entry has a date and occupancies, and the date wins; an amount or a balance has an optional evaluator; budgets are entries at the stages scheduled and estimated; contained elements name their containers, so that a file loads alone; and references are by id, with every list keyed. Accounting is no longer the first floor defined in Meta, as this book had it, and which floor is the first is open. The assistant's ranking of what is left, by value for effort: scenarios for gradations of estimates, percentiles for evaluations, distributions, then recomputation when Nasdanika Explorer edits. Xcore does not generate keys whose attribute is in another package, and the runtime adds them until it does. "Statements arrive" has the model it needs.
+|<<model-tower>>, <<items>>
+
+|2026-12-23
+|From the author: the command line can be shipped self-contained, with a Java runtime bundled, and wrapped in container images to isolate an agentic loop, to isolate a project or a proof of concept, and to ship, as Grafana and PostgreSQL ship theirs; a terminal user interface is useful in containers and in clouds. The assistant's notes: a runtime image of the JDK's modules with the jars beside it, made by an organization's own JDK; inside an organization, a recipe on its approved base image rather than a published image; a container as a boundary to configure. A new item, `runtime.cli.distribution`
+|<<designed-and-waiting>>, <<items>>
+
 |2026-12-21
 |Later the same day, the author's decision: the outer model is made in the runtime now, and stages wait. It is in the development version, with a chapter of its own in the _Core Model_ book. `base` has the classes of the former core model, and `core` has five: `TextDocument`, `DocumentCatalog`, `Document`, `Section` and `Stakeholder`, each with owners and coordinates, and the first two with access control. What they specialize is abstract, and the texts and folders of the role and IAM models are gone. The assistant's notes: access control is on folders as well as on texts, as it was in the IAM model; the item `model.core.outer` keeps its id for the stages that are left; and the section on the document model said that its place in an element is still to be designed, which `AbstractDocument` settled earlier the same day.
 |<<core-nano-models>>, <<document-model-release>>, <<method-book>>, <<items>>

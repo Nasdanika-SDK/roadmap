@@ -42,8 +42,9 @@ A persona with concerns is a stakeholder with concerns.
 A model is expected to be smaller after the move than before it, and where it is not, something below it is wrong.
 
 *The upper floors are defined in Meta.*
-Up to lifecycle the models stay hand-written Xcore: a small, slow base that everything cites.
-From accounting upward a floor is defined in Meta, the runtime's language-neutral type system, and its Xcore, Ecore and TypeScript are generated.
+Up to accounting the models stay hand-written Xcore: a small, slow base that everything cites.
+Accounting joined that base in December 2026, in the runtime's core module, because much of what is above it counts something (<<accounting-model>>).
+Above it a floor is defined in Meta, the runtime's language-neutral type system, and its Xcore, Ecore and TypeScript are generated.
 The floors above lifecycle are structure with almost no behavior, which is what Meta describes.
 
 *A product is built on a projection, not on the tower.*
@@ -67,7 +68,7 @@ Each row is a model to migrate, and none has a date.
 |Accounting +
 `accounting.xcore`
 |A light double-entry model: ledgers, commodities, accounts, entries, transactions and assertions about balances. Cost can be attributed to any element of the graph.
-|The first floor defined in Meta. Accounting periods are extents of the occupancy nano-model.
+|Graduated in December 2026, as hand-written Xcore in the runtime's core module and not in Meta: <<accounting-model>>. A period or a statement is a composite assertion, with a date and occupancies.
 
 |Decision analysis +
 `decision-analysis.xcore`
@@ -213,6 +214,66 @@ It is a navigator with contributions: the tree of accounts on one side, and on t
 Each view comes from the module that knows the class, as views do everywhere in the runtime.
 The same form serves the other floors: a tree of capabilities, of controls, of work.
 It is the navigator with details, which is now <<explorer>>.
+The demonstration of <<accounting-model>> is that form over the files of a ledger.
+
+[#accounting-model]
+=== Accounting, built
+
+[horizontal]
+Capability:: Ledgers of accounts, commodities and entries that add up: balances that roll up the hierarchy of accounts, conversions between commodities as of a date, statements that reconcile or say by how much they do not, amounts computed by evaluators as the cells of a spreadsheet are, and entries at future dates as a forecast and a budget. The same model counts money, and tokens, retries and milliseconds at the points of a design space. A ledger can be kept in many files, which an edit by hand does not break, since references are by id.
+Demonstration:: A made-up household for three years, generated in the runtime's `tests/accounting`, saved as about a thousand files and browsed in Nasdanika Explorer: accounts, statements and transactions, with their balances, legs and formulas. One statement does not reconcile, on purpose. The chapter "Accounting: what adds up" of the _Core Model_ book shows the model with listings from its tests, an evaluation of two models among them.
+Status:: Graduated in December 2026 to the runtime's `models/core`, package `org.nasdanika.sdk.runtime.models.core.accounting`. It is in the runtime's development version, 2027.2.0-SNAPSHOT, and not yet in a release. Gradations of estimates, percentiles for evaluations, distributions and recomputation are [.planned]#PLANNED#.
+Depends on:: The nano-models: occupancy for dates and design spaces, lifecycle for the stages of entries, role, kind, and the evaluators of the base model.
+Value and effort:: The model was moderate, and it is built. What is left is small to moderate per item, and ranked below.
+How to help:: Say what you count that is not money, and what a ledger of it would have to answer. For a forecast, say what a range would tell you that a single number does not.
+
+==== What graduated
+
+* *A ledger* contains commodities, accounts and the sources that entries came from. Accounts nest, and an account can be counted in a second place of the hierarchy by a reference.
+* *Entries* are transactions, which move amounts, and assertions, which state balances. Amounts are signed, and the legs of a movement add up to zero in each commodity, through an account for trading where two commodities change hands.
+* *Composite entries.* A statement is a composite assertion: it states the closing balance, and contains the opening balance and the transactions. A year is one that states nothing. A composite transaction is one amount made of parts, such as a receipt made of line items, or a run of an evaluation made of calls.
+* *A date and occupancies.* Most entries need a day, so an entry has a date. Its occupancies are for the rest: a date relative to the start of the period it is in, and dimensions other than the calendar, such as the model that a call was made to. The two are combined, and the date wins.
+* *Amounts and evaluators.* An amount or a balance is a value, or what an evaluator computes from the value, the other legs and the ledger. A circle of evaluators is an error that names the entries in it.
+* *Stages.* Entries are scheduled, estimated, imported, reviewed and reconciled, in a lifecycle of the ledger. Entries at future dates in the first two are a forecast and a budget.
+* *Many files.* Contained elements name their containers, so a statement loaded alone, as when a leg of a paycheck in another account leads to it, knows its account.
+* *References by id.* Every list in the model is keyed by id, so a reference reads `@accounts[id='checking']`, and an element added, removed or moved by hand does not make it lead to another element. An id must be there and be unique in its list, and the runtime has a check and a way to set the missing ones. Xcore does not generate keys whose attribute is in another package, as `id` is, so the runtime adds them when the packages are registered.
+
+The tower's plan had accounting as the first floor defined in Meta.
+The author's prompts framed it as foundational instead: metrics, evaluations of AI systems and architecture with roll-ups count with it.
+So it is hand-written Xcore beside the nano-models it is built on.
+Which floor is the first to be defined in Meta is open.
+
+==== What comes next
+
+[cols="3,1,1,3",options="header"]
+|===
+|Item |Value |Effort |Why
+
+|*Gradations of an estimate,* pessimistic, most likely and optimistic, as a scenario that amount evaluators see, with a projection for each: `model.core.accounting.scenarios`.
+|Medium
+|Small
+|One entry per bill, which is what is true: one gas bill whose amount is not known. Three entries in three stages would triple the entries and let them drift apart.
+
+|*Percentiles for evaluations:* percentiles over the breakdown of an account by a dimension: `model.core.accounting.percentiles`.
+|Medium
+|Small
+|The runs of an evaluation are measured, not simulated. Each run is booked, so its tokens, retries and milliseconds are samples already. What is missing is the percentile, not a simulation.
+
+|*Distributions:* evaluators that draw from a random source with a seed, the ledger evaluated many times, and each balance a distribution: `model.core.accounting.distributions`.
+|Medium to high
+|Moderate
+|It answers what a number cannot, such as how likely the checking account is to go below zero before payday. Draws that move together, gas and power in a cold month, need a draw that they share. The random calculators of <<graph-simulation>> have the same shape, and one mechanism could serve both.
+
+|*Recomputation:* balances that change when what an evaluator read changes, through bindings, as the transformer works: `model.core.accounting.recompute`.
+|High for a product, low now
+|Moderate to large
+|Everything is computed when it is read, and the household's three years are generated and computed in about a second. It is worth doing when Nasdanika Explorer edits.
+|===
+
+By value for effort the scenarios come first, then percentiles, then distributions.
+Recomputation waits for editing.
+The occupancy of an entry as a refinement of the occupancy of its account belongs to the occupancy model and its algebra, in `model.core.rework`.
+The scheduled and estimated entries of a household are the baseline that a predictor of <<prediction>> would be compared with.
 
 [#accounting-intake]
 === Statements arrive
@@ -220,9 +281,9 @@ It is the navigator with details, which is now <<explorer>>.
 [horizontal]
 Capability:: A ledger that takes in what a bank publishes, wherever it shows up: a file that a person downloads, a message that says a statement is ready, and, if ever, a feed. Every balance that arrives becomes an assertion with its source, every transaction an entry in the state `imported`, and what does not reconcile becomes something to do.
 Demonstration:: A synthetic household ledger: statements downloaded as OFX, notification messages from the same institutions, and a slipped balance that verification finds by interval and account. My own ledger is the first real use, and stays private.
-Status:: [.planned]#PLANNED#. Nothing is built. The pre-SDK `accounting.xcore` already has `Source`, `EntryState` and `Assertion`, which is most of what this needs.
-Depends on:: The accounting floor, a volume that reports changes, and, for the agent, <<agentic-components>>.
-Value and effort:: A reader of OFX and a command that imports a file are small, need no inference, and give most of the value. Watching a folder is small once a volume reports changes. Messages are moderate. A direct connection to banks is large, fragile and a liability, and is not planned. None of it moves the accounting floor up the order: it is the floor's first demonstration, and waits for it.
+Status:: [.planned]#PLANNED#. The model it needs is built, <<accounting-model>>: sources, the stages imported, reviewed and reconciled, assertions, and statements that reconcile. The intake is not.
+Depends on:: The accounting model, a volume that reports changes, and, for the agent, <<agentic-components>>.
+Value and effort:: A reader of OFX and a command that imports a file are small, need no inference, and give most of the value. Watching a folder is small once a volume reports changes. Messages are moderate. A direct connection to banks is large, fragile and a liability, and is not planned. The model is built, so the reader of OFX is the next step.
 How to help:: Tell me which of your institutions put a balance and a date in their notification messages, and which offer OFX or QFX, CSV, or only PDF. No account numbers.
 
 The idea came from a message from a bank saying that a statement was ready.
@@ -321,7 +382,7 @@ The tower moves in the order of dependency, and a floor moves when something nee
 
 . The nano-models of <<core-nano-models>>, since everything stands on them. They are in the runtime, and related, occupancy and kind are the first to be reworked, when something needs them: <<nano-model-order>>.
 . Role, IAM, Seal and Lifecycle written on occupancy and kinds, after that. They are in the runtime as they were in the tower: <<tower-nano-models>>.
-. Accounting, as the first floor in Meta and the first with a terminal interface, with the intake of statements as its first demonstration: <<accounting-intake>>.
+. Accounting, which is in the runtime now, with Nasdanika Explorer over its files: <<accounting-model>>. The intake of statements is its next demonstration: <<accounting-intake>>.
 . Then by need. The International Banking System decides: what a bank's example requires next is what moves next.
 
 A floor reaches Maven Central when its namespace is settled, it has a book, and something other than itself uses it.
