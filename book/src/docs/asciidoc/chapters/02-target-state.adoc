@@ -363,7 +363,7 @@ Stubs are written in Markdown, and the runtime has the Markdown model they are r
 Charts come with it, as a nano-model of their own on the document model: <<chart-nano-model>>.
 Evaluations are documentation too, and many of them read better as a chart than as a table.
 The data of a table or a chart is a frame of the document model, so a table and a chart can show the same data.
-What the release needs for charts is the model, which is there, and at least the writers for SVG and Markdown.
+What the release needs for charts is the model and the writer for SVG, which are there, and at least a writer for Markdown.
 
 Models that use the three classes today are migrated to the document model, and the classes are replaced and not kept beside it.
 In the runtime those were the role and the IAM models, and it is done.

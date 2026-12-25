@@ -3,8 +3,8 @@
 
 [horizontal]
 Capability:: Small aspects that many models share, defined once in the core model: relationships, changes, occupancy in time and other dimensions, kinds, stakeholders and what they are shown, documents, charts, examples, roles, access, seals and stages.
-Demonstration:: The model of a policy in the runtime's `models/core-book`, which takes its aspects from the nano-models and whose tests are the listings of the book _Core Model_. `NanoModelTests` in the runtime's `models/core` instantiates the eight that were sketched here. Charts drawn from the chart nano-model are in this chapter.
-Status:: Graduated in December 2026 to the runtime's `models/core`, module `org.nasdanika.sdk.runtime.models.core`, a package for each. They are in the runtime's development version, 2027.2.0-SNAPSHOT, and not yet in a release. Charts as SVG are a [.sketch]#SKETCH# here, in `models/svg/chart`. Most of what acts on the models is [.planned]#PLANNED#.
+Demonstration:: The model of a policy in the runtime's `models/core-book`, which takes its aspects from the nano-models and whose tests are the listings of the book _Core Model_. `NanoModelTests` in the runtime's `models/core` instantiates the eight that were sketched here. Charts drawn from the chart nano-model are in the book _SVG Model_.
+Status:: Graduated in December 2026 to the runtime's `models/core`, module `org.nasdanika.sdk.runtime.models.core`, a package for each. They are in the runtime's development version, 2027.2.0-SNAPSHOT, and not yet in a release. Charts as SVG graduated the same month, to `models/svg/chart`. Most of what acts on the models is [.planned]#PLANNED#.
 Depends on:: The runtime's core model, which they are now a part of.
 Value and effort:: High, and each is small. Every model above the core gets them for nothing, and several models in the tower shrink on them. What is left is the larger part of the effort: a nano-model is structure, and an engine that applies changes or decides about access is not small.
 How to help:: Read the one closest to your work and say which word is wrong. For the document nano-model, and the enterprise nano-model that it is built on, that is worth the most before the release of February 2027. For the others, say what you need them for: need is what decides which is next.
@@ -19,6 +19,7 @@ What stays here is the reasons behind them, charts as SVG, what is not built, an
 * *Role, IAM, Seal and Lifecycle,* which were here to be read, as they were in the tower. They generate and compile on the runtime's core model now. They came as they were, and writing them on occupancy and kinds is still planned: <<tower-nano-models>>.
 * *Documents written as AsciiDoc.* The runtime's `models/document` writes a document of the document nano-model as AsciiDoc, and converts the texts in it that are in Markdown.
 * *References of models.* The same module makes a document from an Ecore package: its classes, features and operations, with the documentation they have in the Xcore file. The references of the core model and of the twelve nano-models in the _Core Model_ book are made this way with each build: <<metamodel-documentation>>.
+* *Charts as SVG,* the last to go: <<chart-svg>>.
 
 The names changed as the rule of <<taking-part>> says.
 The namespaces did too: that of the kind model is `+https://runtime.sdk.nasdanika.org/models/core/kind+`, and began with `roadmap` before.
@@ -379,52 +380,41 @@ This bears on which nano-models keep their reference class: containment across r
 === Chart
 
 Some results read better as a chart than as a table: an evaluation across versions, a cost against a score, a share of outcomes.
-The chart nano-model makes a chart a block of a document, so a chart goes wherever text and tables go, and the writers of documents write it.
-It specializes `Block` of the document nano-model and leaves the rest of that model alone.
+The chart nano-model makes a chart a block of a document, so a chart goes wherever text and tables go, and the writers of documents are to write it.
 Its data is a frame of the document model: <<document-frames>>.
-
 The classes are those of Recharts, a charting library for React, and so are the defaults, where Recharts has one.
-Someone who knows Recharts can read a chart in the model, and an HTML writer is close to a copy.
-There are line, area, bar, scatter, composed and pie charts.
-Each kind of chart is a class, so a viewpoint of the enterprise nano-model can name the kind of chart it is made of, as it names a table.
 
-==== One scale to a chart
+The chapter on charts of the _Core Model_ book describes it, and shows a chart that is drawn from it.
 
-Cost and pass rate have different units, so they are two small charts of one frame, one above the other.
-One chart with a scale on each side would invite comparisons the data does not support: where the line crosses a bar depends only on where each scale happens to start and end.
-The two charts refer to one frame, so they show the same rows in the same order, and their axes have one width, so the categories line up.
+[#chart-svg]
+==== Charts as SVG
 
-.Cost and pass rate of four versions of a prompt, as two small charts
-image::chart-cost-per-case.svg["Bar chart of cost per case: v1 1.2, v2 1.4, v3 2.1, v4 1.4 cents",pdfwidth=100%]
-image::chart-pass-rate-line.svg["Line chart of pass rate: v1 72%, v2 81%, v3 86%, v4 84%",pdfwidth=100%]
+Graduated in December 2026 to the runtime's `models/svg/chart`, module `org.nasdanika.sdk.runtime.models.svg.chart`.
+`ChartSvgWriter` turns a chart into an element of the runtime's SVG model.
+It uses no charting library.
+What this chapter showed of it, with its listings and its figures, is now the chapter "Charts" of the _SVG Model_ book: bars, lines, a ring, two small charts in place of one with two scales, the rules of the look, the layout, and what is not drawn yet.
 
-The model still lets a chart have a second y axis on the right, since Recharts has one, and the SVG writer draws it.
-A composed chart is for series of one unit: bars of the pass rate of each version with a line of the baseline they are compared with.
-
-==== Where it departs from Recharts
-
-* What Recharts has for the browser is left out: tab indexes, ARIA flags, CSS classes, event handlers, and positions it computes. A chart is also written to places that have none of them. A writer that needs more reads it from the attributes of the chart, which a chart has as a block, under a prefix of its own such as `echarts.`.
-* The x axis has the categories and the y axes have the values, in either layout. A vertical layout turns the chart for horizontal bars, where Recharts asks for the types of the two axes to be swapped as well.
-* A cell names the category it styles. A cell of Recharts is matched by position, which breaks when the rows are sorted.
-* A scatter holds its z axis, where Recharts has it on the chart and a scatter names it by id. Its range is 64 to 1024 square pixels, where Recharts has 64 to 64, which leaves every point one size. A shade and a border from columns are not in Recharts, which sets them with a cell per point.
-* A line is 2 pixels wide, as in ECharts. Recharts has 1, which is thin on a printed page.
+[#chart-cost-benefit]
+A scatter can show more than two goals, and that chapter has the example that this book refers to in other places: six configurations of an assistant by cost and business value, with coverage as the size of a point, risk as its shade, and a border on the result from too few runs to trust.
+The chart does not choose among them.
+Choosing is a decision with weights that people own, and the chart is its evidence.
 
 ==== Surfaces
 
 The model has no dependencies beyond the document nano-model.
 Writers have dependencies, and they are modules of their own.
-The runtime already has most of what they need.
+All but the first are [.planned]#PLANNED#, and the runtime already has most of what they need.
 
 [cols="1,3,2",options="header"]
 |===
 |Surface |Writer |Needs
 
 |SVG
-|A layout computed once: scales, ticks at round numbers, boxes for bars, points for lines. Then elements of the runtime's SVG model. [.sketch]#SKETCH#: <<chart-svg>>.
+|A layout computed once: scales, ticks at round numbers, boxes for bars, points for lines. Then elements of the runtime's SVG model. In the runtime: <<chart-svg>>.
 |Nothing new
 
 |Draw.io
-|The same layout, written as shapes that a person can then edit.
+|The same layout, written as shapes that a person can then edit. None of the layout knows SVG, and it moves to a module of its own when this writer takes it.
 |Nothing new
 
 |Terminal
@@ -444,9 +434,7 @@ The runtime already has most of what they need.
 |XChart
 |===
 
-Basic charts need no charting library.
-The layout of a bar, line, area, scatter or pie chart is a small amount of arithmetic, and it is shared by SVG and Draw.io.
-It is also what is worth testing, since it can be checked without drawing anything.
+Basic charts need no charting library, as the SVG writer shows.
 
 XChart is a fair choice where a picture is all that a format takes.
 Version 4.0.4 is under the Apache 2.0 license, needs Java 11, and has no required dependencies: writing SVG and PDF takes optional ones.
@@ -458,90 +446,6 @@ ifdef::editor-notes[]
 [IMPORTANT,caption="Editor's note"]
 ====
 The XChart facts are from its POM and README in Maven Central and GitHub, read on 2026-11-18. The module name was not checked in its jar.
-====
-endif::[]
-
-[#chart-svg]
-==== SVG
-
-[.sketch]#SKETCH# in `models/svg/chart`, named to graduate next to the runtime's SVG model.
-`ChartSvgWriter` turns a chart into an element of that model, and `SvgFormat` of the runtime saves it.
-It uses no charting library.
-
-[source,java]
-----
-include::{svg-chart-test}/ChartSvgTests.java[tag=write,indent=0]
-----
-<1> The writer returns an element of the SVG model, not text, so it can still be changed or put inside a larger picture.
-<2> A test helper that saves it with `SvgFormat`: here, to the file this book shows.
-<3> The bars of the other versions are grey, and the one that shipped has the fill of its cell.
-<4> With a tooltip, each mark has an SVG title, which a browser shows on hover.
-<5> The alternative text is the description of the SVG.
-
-.Pass rate by prompt version, with tooltips
-image::chart-pass-rate.svg["Bar chart of pass rate by prompt version: v1 72, v2 81, v3 86 in blue, v4 84, with a dashed release threshold at 80",pdfwidth=100%]
-
-The same chart in a vertical layout, with a grid.
-Nothing else changed: the x axis still has the categories.
-
-.The same chart, turned
-image::chart-pass-rate-vertical.svg["Horizontal bars of pass rate by prompt version with a grid and the release threshold as a vertical dashed line",pdfwidth=100%]
-
-.Outcomes of v3, as a ring
-image::chart-outcomes.svg["Ring chart of outcomes: passed 103, failed 13, errored 4",pdfwidth=100%]
-
-A line drawn from a frame it refers to, as steps, with a value missing in the third week:
-
-.A weekly trend with a gap
-image::chart-weekly-trend.svg["Step line of weekly pass rate from 72 to 86, with a gap in week 3",pdfwidth=100%]
-
-[#chart-cost-benefit]
-A scatter can show more than two goals.
-Here are six configurations of an assistant, from a frame with a row for each.
-Cost goes along x and business value up y.
-Coverage is the size of a point, risk its shade, and a border marks the result from too few runs to trust.
-
-[source,java]
-----
-include::{svg-chart-test}/ChartSvgTests.java[tag=cost-benefit,indent=0]
-----
-<1> Value up y, and the name of each point from a column.
-<2> The size of a point from a column: a z axis, as Recharts calls it. Size is by area and from zero, so twice the coverage is twice the ink.
-<3> The fill from a column: a shade of one color, light for the least risk and dark for the most. Without colors of its own, a shade takes the writer's.
-<4> A border where the column is "yes", dashed here.
-<5> Cost along x, an axis of numbers.
-<6> A floor of quality: a point under it is out, whatever it costs.
-
-.Cost and value of six configurations
-image::chart-cost-benefit.svg["Scatter of six configurations by cost and business value. Large + RAG is the highest, 88 at 2.4 cents, with the largest point, the lightest shade and a dashed border. Small, zero-shot is under the quality floor at 70.",pdfwidth=100%]
-
-Large + tools costs more than large + RAG and is worth less, so it leaves the discussion, and what is left are the candidates.
-The chart does not choose among them.
-Choosing is a decision with weights that people own, and the chart is its evidence.
-
-The layout is three small pieces, and none of them knows SVG.
-`Ticks` puts the ends of a numeric axis and its ticks at round numbers, steps of 1, 2 or 5 times a power of ten, which is Heckbert's method.
-A band per category places bars and points, and Recharts' gap between categories and gap between bars divide it.
-Geometry is worked out along the categories and along the values and turned into x and y last, so a vertical layout is a swap and not a second drawing.
-The Draw.io writer is to take these pieces as they are, and they move to a module of their own when it does.
-
-The writer applies one set of rules to every chart, and a chart can still say otherwise where the model lets it, such as the color of a series:
-
-* Eight categorical colors, in an order checked for color vision deficiency, used in order and never by rank.
-* Lines 2 pixels wide. Bars at most 24 pixels thick, square at the base and rounded at the end.
-* Dots of at least 8 pixels, ringed in the color of the surface so they stay legible where they cross a line. A gap of 2 pixels in the same color between stacked bars and between slices.
-* A grid of hairlines, and text in ink and never in the color of a series.
-* The title is the accessible name and is not drawn, since a document writer makes it a caption.
-
-ifdef::editor-notes[]
-[IMPORTANT,caption="Editor's note"]
-====
-Not drawn yet: logarithmic and time axes, which are drawn linear; monotone curves, drawn straight; steps of areas; the cross, star and wye shapes of a scatter, drawn as circles; and frames at a location.
-The width of text is estimated from its length, so a long label can collide. <<designed-and-waiting>> has measured text as an item.
-The names of the points of a scatter go to the right of each point, or to the left where the right has no room, and nothing moves them off one another or off the label of a reference line: the data of the cost-benefit chart was adjusted until they did not collide.
-Shades are mixed in sRGB between the steps of the ramp, which is close enough between neighboring steps.
-Dark mode is not there: the colors are for a light page.
-The pictures were checked by eye in a browser and in the PDF; the tests check structure, not looks.
 ====
 endif::[]
 
@@ -614,7 +518,8 @@ With CEL compiled to <<opgraph>>, partial evaluation is the engine's, and not a 
 * [.planned]#PLANNED# *Role, IAM, Seal and Lifecycle on occupancy and kinds,* with conditions in CEL and something that evaluates them: <<tower-nano-models>>.
 * [.planned]#PLANNED# *Catalogs as resources:* formats, channels and a few stakeholders that models can refer to, as the first content.
 * [.planned]#PLANNED# *Readers and writers of documents:* Markdown read into a document, a directory of Markdown files read into a catalog, and documents written as Markdown and HTML: <<document-markdown>>.
-* [.planned]#PLANNED# *Chart writers:* Draw.io, the terminal, HTML and Markdown, as listed in <<chart-nano-model>>. SVG is a sketch, <<chart-svg>>, and the AsciiDoc writer is to include what it draws.
-* [.planned]#PLANNED# *More encodings:* a shade that diverges from a neutral middle, for a value with a sign, and the encodings of a scatter in the writers other than SVG. Size, shade and border by column are a sketch: the <<chart-cost-benefit,cost and value of six configurations>>.
+* [.planned]#PLANNED# *Chart writers:* Draw.io, the terminal, HTML and Markdown, as listed in <<chart-nano-model>>. SVG is in the runtime, <<chart-svg>>, and the AsciiDoc writer is to include what it draws.
+* [.planned]#PLANNED# *More encodings:* a shade that diverges from a neutral middle, for a value with a sign, and the encodings of a scatter in the writers other than SVG. Size, shade and border by column are drawn as SVG: <<chart-cost-benefit,cost and value of six configurations>>.
+* [.planned]#PLANNED# *What the SVG writer does not draw yet:* logarithmic and time axes, monotone curves, areas in steps, and the cross, star and wye shapes of a scatter.
 * [.planned]#PLANNED# *More charts:* a percentage stack, sparklines, and the Sankey chart that the enterprise model already gives as an example. Points that say which model element each one shows, where today only a series can.
 * [.planned]#PLANNED# *Facets:* an element that has an aspect for a while, where today it would have to inherit it for good.

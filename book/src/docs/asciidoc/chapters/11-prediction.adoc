@@ -173,7 +173,7 @@ No library is needed, as <<learning-graphs>> says, and a library can provide a p
 === Steps
 
 . *The contract, a learner on a window, and an evaluation on waypoints.* The sketch.
-. *The synthetic household.* Weather, holidays and visits with planted costs, recovered within a tolerance, and a forecast against what came, as a chart. Needs the charts of the next release.
+. *The synthetic household.* Weather, holidays and visits with planted costs, recovered within a tolerance, and a forecast against what came, as a chart. The charts it needs are in the runtime's development version: <<chart-svg>>.
 . *Operators.* The learner and the inference as operators, once the runtime has a base implementation, with labels that arrive late matched by a key.
 . *A language model reads the calendar.* Visits as features, inside the boundary, with examples pinned by digest, and the forecast compared with the one made without it. Needs inference.
 . *The author's ledger.* Private, as in <<accounting-intake>>.

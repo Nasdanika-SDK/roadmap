@@ -19,17 +19,16 @@ names and behavior may change. Nothing is published to Maven Central from this r
 | Path | What it is | Status |
 |---|---|---|
 | `runtime/common` | Learners that publish predictors, predictors that answer later, evaluation on waypoints | Sketch |
-| `models/svg/chart` | Charts of the runtime's core model written to its SVG model | Sketch |
 | `models/runtime`, `models/tower`, `models/technology` | Models to migrate, as Xcore files to read | Planned |
 | `tests/widgets` | One view rendered four ways, across modules | |
 | `book` | The book and the site | |
 
 The book describes each item: why, what it is, how it is used, what is not there yet, and how to help.
 
-Bindings, waypoints, widgets, the terminal, Nasdanika Commander, Nasdanika Explorer and the core
-nano-models have graduated to the runtime: to its `common`, `widget`, `tui`, `commander`, `explorer`
-and `models/core` modules. Their chapters say where they are now and what is still planned for them,
-and the modules here use them from there.
+Bindings, waypoints, widgets, the terminal, Nasdanika Commander, Nasdanika Explorer, the core
+nano-models and charts as SVG have graduated to the runtime: to its `common`, `widget`, `tui`,
+`commander`, `explorer`, `models/core` and `models/svg/chart` modules. Their chapters say where they
+are now and what is still planned for them, and the modules here use them from there.
 
 ## Build
 
@@ -44,7 +43,7 @@ builds the modules, runs the tests, and renders the book into `book/target/book`
 
 ```
 mvn verify -Dasciidoctor.skip=true          # everything but the book
-mvn -pl models/svg/chart -am package        # one module and what it needs
+mvn -pl runtime/common -am package          # one module and what it needs
 ```
 
 ## Nasdanika Commander and Nasdanika Explorer

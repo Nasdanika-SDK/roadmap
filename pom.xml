@@ -80,11 +80,6 @@
 				<type>pom</type>
 				<scope>import</scope>
 			</dependency>
-			<dependency>
-				<groupId>org.nasdanika.sdk.roadmap.models.svg</groupId>
-				<artifactId>chart</artifactId>
-				<version>${project.version}</version>
-			</dependency>
 		</dependencies>
 	</dependencyManagement>
 
@@ -244,7 +239,6 @@
 
 	<modules>
 		<module>runtime</module>
-		<module>models</module>
 		<module>tests</module>
 		<module>book</module>
 	</modules>

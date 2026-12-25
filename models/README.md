@@ -5,14 +5,13 @@ version changes, and what it waits for.
 
 | Path | What it is | Built |
 |---|---|---|
-| `svg/chart/` | Charts of the runtime's core model written to its SVG model. Java only, with no model of its own | Yes |
 | `runtime/` | Models of the runtime itself: `cli`, `tool`, `skill`, `inference` and `expression` as drafted, and `cypher` as it is before the SDK | No |
 | `tower/` | The model tower: 22 models as they are before the SDK | No |
 | `technology/` | Technology models to migrate. Only GitHub has an Xcore file. The others are defined in Ecore in their own repositories | No |
 
-The files that are not built were written against the older core model
-(`org.nasdanika.models.nxcore`), so they do not generate here. They are kept to be read, and each
-becomes a module when it is rewritten on the runtime's core model.
+None of them is built, so there is no `pom.xml` here. The files were written against the older core
+model (`org.nasdanika.models.nxcore`), so they do not generate here. They are kept to be read, and
+each becomes a module when it is rewritten on the runtime's core model.
 
 The core nano-models, with Role, IAM, Seal and Lifecycle, were here until December 2026. They are in
 the [runtime](https://github.com/Nasdanika-SDK/runtime) now, in `models/core`, and their book is in

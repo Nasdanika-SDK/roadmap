@@ -59,11 +59,6 @@
 			<version>${project.version}</version>
 			<scope>provided</scope>
 		</dependency>
-		<dependency>
-			<groupId>org.nasdanika.sdk.roadmap.models.svg</groupId>
-			<artifactId>chart</artifactId>
-			<scope>provided</scope>
-		</dependency>
 	</dependencies>
 
 	<build>
@@ -140,7 +135,6 @@
 									<fileset dir="${project.basedir}/src/docs/asciidoc"/>
 								</copy>
 								<copy todir="${manuscript.dir}/images" failonerror="true">
-									<fileset dir="${roadmap.root}/models/svg/chart/target/screenshots" includes="*.svg"/>
 									<fileset dir="${roadmap.root}/tests/widgets/target/showcase" includes="*.svg"/>
 								</copy>
 								<!--

@@ -45,7 +45,6 @@ ifndef::roadmap-repo[:roadmap-repo: https://github.com/Nasdanika-SDK/roadmap]
 
 // Where the listings come from: tagged regions of the modules' sources and tests
 :showcase-test: {roadmap-root}/tests/widgets/src/test/java/org/nasdanika/sdk/roadmap/tests/widgets
-:svg-chart-test: {roadmap-root}/models/svg/chart/src/test/java/org/nasdanika/sdk/roadmap/models/svg/chart
 :prediction-main: {roadmap-root}/runtime/common/src/main/java/org/nasdanika/sdk/roadmap/runtime/common/prediction
 :prediction-test: {roadmap-root}/runtime/common/src/test/java/org/nasdanika/sdk/roadmap/runtime/common/prediction
 

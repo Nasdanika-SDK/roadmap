@@ -11,7 +11,6 @@ AGENTS.md                   how the repository is laid out, for AI assistants
 runtime/
   common/                   candidates for the runtime's common module: learners and predictors
 models/
-  svg/chart/                charts of the runtime's core model written as SVG
   runtime/ tower/ technology/   pre-SDK and drafted models, Xcore to read
 tests/
   widgets/                  one view rendered four ways: tests across modules
@@ -32,7 +31,7 @@ From the root:
 mvn verify                                  everything: modules, tests, models, the book
 mvn verify -Dasciidoctor.skip=true          everything but the book
 mvn verify -Dbook.editor-notes=false        the book without editor's notes, as published
-mvn -pl models/svg/chart -am package        one module and what it needs
+mvn -pl runtime/common -am package          one module and what it needs
 ----
 
 The runtime comes from Maven Central, at the version of the `nasdanika.runtime.version` property.
@@ -52,7 +51,7 @@ The book is AsciiDoc in `book/src/docs/asciidoc`, rendered by Asciidoctor to a P
 Its build does five things, in order.
 
 . Unpacks the look of the HTML and the NBOK appendix from the runtime release, the artifacts `org.nasdanika.sdk.runtime.doc:zephyr` and `:nbok`.
-. Copies the manuscript to `target/manuscript`, and beside it what the tests wrote: the renderings of <<widgets>> and the charts of <<core-nano-models>>.
+. Copies the manuscript to `target/manuscript`, and beside it what the tests wrote: the renderings of <<widgets>>.
 . Draws the cover, with `book/src/cover/Cover.java`, run by the JDK that runs Maven.
 . Renders the three formats into `target/book`.
 . Assembles `target/site`: the HTML as `index.html`, and the PDF and the EPUB under names that do not change, so that links to them keep working.
@@ -104,7 +103,7 @@ No long dashes in prose.
 
 . Add a row to <<items>>, with an id that will not change.
 . Write the chapter, or the section of one, with the six things an item says: <<taking-part>> lists them.
-. If there is code, add a module with tests, under `runtime/` or under `models/`, and tag what the chapter quotes. `runtime/` has no modules now, so the first one there brings back a `pom.xml` that aggregates them, as `models/pom.xml` does.
+. If there is code, add a module with tests, under `runtime/` or under `models/`, and tag what the chapter quotes. `models/` has no modules now, so the first one there brings back a `pom.xml` that aggregates them, as `runtime/pom.xml` does.
 . Add an entry to <<revisions>> if a decision was made or changed.
 
 === When an item graduates
@@ -113,7 +112,7 @@ The module moves to the runtime's repository, and `roadmap` is dropped from its 
 Its tests become tests of the runtime, and its chapter becomes a chapter of the runtime's books, with its listings following the tests.
 Here, its row in <<items>> is removed, its chapter is replaced by a line in <<direction>> that says where it went, and <<revisions>> records the release it went into.
 
-An item can graduate in part, as bindings, waypoints, widgets, the terminal, the commander, the explorer and the core nano-models did in December 2026: what is built goes, and what is planned stays.
+An item can graduate in part, as bindings, waypoints, widgets, the terminal, the commander, the explorer, the core nano-models and charts did in December 2026: what is built goes, and what is planned stays.
 Then its chapter stays too, with its anchors, says what graduated and where it is described, and keeps what is planned, and the items that stay depend on the runtime module in place of the item that left.
 
 

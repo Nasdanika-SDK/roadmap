@@ -15,6 +15,10 @@ They are here so that the first cut of the book has its history, and only what i
 |Date |Decision |Chapters
 
 |2026-12-24
+|Charts as SVG graduate to the runtime's `models/svg/chart`, module `org.nasdanika.sdk.runtime.models.svg.chart`, in its development version 2027.2.0-SNAPSHOT. The author moved the code. What the chapter on the core nano-models showed is a chapter of the _SVG Model_ book, since the module is separate from the SVG model only for its dependency on the core model. The drawings are the same, byte for byte. The item `model.svg.chart` is done and no longer in the list. Chart writers for other formats stay planned. `models/` has no module left to build here, so its `pom.xml` is gone. It is the last module to move for the next release.
+|<<core-nano-models>>, <<target-state>>, <<items>>, <<building>>
+
+|2026-12-24
 |Later the same day, from the author, on the next release and what follows it. Generated documentation is still its highest priority. The accounting model with synthetic data was built for it first of all, to show it on something familiar to a wide audience. The practice of architecture is to be built on it: build a model, and generate its documentation in several formats. The first commands are in this release. The SVG charts are the last module to move from this repository to the runtime for it. Then work starts on the International Banking System, and commands are added as they are needed. This changes the order of 2026-12-21, in which the banking system book follows _From Markdown to Models_: the bank goes first, and when that book is written is open. The assistant's notes: the first two commands are to create the stubs of a diagram and to generate its documentation; and the household ledger published in more than one format joins what shows that the transition is reached.
 |<<direction>>, <<next-transition>>, <<designed-and-waiting>>, <<model-tower>>, <<items>>
 
