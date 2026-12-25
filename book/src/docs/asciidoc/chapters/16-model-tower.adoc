@@ -243,6 +243,9 @@ The author's prompts framed it as foundational instead: metrics, evaluations of 
 So it is hand-written Xcore beside the nano-models it is built on.
 Which floor is the first to be defined in Meta is open.
 
+The household has a second purpose, and it was the first reason to build the model: to show generated documentation on something that a wide audience knows (<<documentation-shown>>).
+That documentation is [.planned]#PLANNED# for the next release.
+
 ==== What comes next
 
 [cols="3,1,1,3",options="header"]

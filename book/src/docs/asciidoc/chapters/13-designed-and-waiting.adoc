@@ -87,7 +87,7 @@ The others serve systems that are built with Nasdanika.
 |Item |What it is
 
 |[.planned]#PLANNED# Commands over what is built
-|`drawio render` and `drawio video`, SVG and diagram generation, and `http`, `https` and `webdav` to serve a volume. The handlers and the APIs exist, and the commands are small.
+|`drawio render` and `drawio video`, SVG and diagram generation, and `http`, `https` and `webdav` to serve a volume. The handlers and the APIs exist, and the commands are small. The first commands of the next release are for the documentation of diagrams, <<documentation-shown>>, and these are added as they are needed.
 
 |[.planned]#PLANNED# `nsdk install` and profiles
 |An installation extended from Maven coordinates, through the mirrors an organization has configured and nothing else, with profiles that compose.
@@ -167,10 +167,10 @@ The others serve systems that are built with Nasdanika.
 |An extension that brings the books of the installed version into the editor, where an assistant can read them too.
 
 |[.planned]#PLANNED# The International Banking System book
-|The practice of architecture as code, taught on one example that grows with the platform. It follows the book on how the work is done, below.
+|The practice of architecture as code, taught on one example that grows with the platform. Work on the system starts after the modules of the next release are in place, and commands are added as it needs them. It does not wait for the book on how the work is done, below.
 
 |[.planned]#PLANNED# A book on how the work is done
-|How an architect does a piece of work with the SDK: stakeholders and views, concepts, processes, and processes that run. For each, how much structure is enough, what says that it is time for more, and what to hand to an assistant. <<method-book>>.
+|How an architect does a piece of work with the SDK: stakeholders and views, concepts, processes, and processes that run. For each, how much structure is enough, what says that it is time for more, and what to hand to an assistant. When it is written is open. <<method-book>>.
 
 |[.planned]#PLANNED# Cascading roadmaps and architectures
 |A roadmap that depends on another team's released roadmap, as a build depends on a library: a slip shows up as a difference, and conflicting dates as warnings. The same for architecture repositories. This roadmap, with ids and dates as data, would be the first to be depended on.
@@ -186,6 +186,7 @@ The others serve systems that are built with Nasdanika.
 === A book on how the work is done
 
 [.planned]#PLANNED#, a section at a time, with the title _From Markdown to Models_.
+When it is written is open: the International Banking System goes first and does not wait for it.
 
 The SDK book says what there is and why, and a Zephyr Book says how one module is used.
 The International Banking System book will build one system.
@@ -194,8 +195,8 @@ None of them says how to do a piece of an architect's work: how to write down wh
 The book planned here does.
 It is organized by what an architect does, and not by module.
 It says why the work is done in a certain way, for example why an element records the file and the commit it came from, and what that gives compared with a page in a wiki, a slide or a drawing.
-The banking system book then follows it.
-One says how to choose, and the other says what was chosen for one bank, and why.
+The banking system book is its counterpart.
+This one says how to choose, and the other says what was chosen for one bank, and why.
 The older Nasdanika has a few pages of this kind, which it calls practices: how to use its products to reach a goal, and why they are the way they are.
 A section of the book is a practice in that sense.
 
@@ -282,7 +283,7 @@ A section and a skill are one text for two readers, and over time each section g
 "Do not start over" is a promise that the SDK has to keep, and in several places it does not yet:
 
 * A file or a folder of Markdown is not read into the document models. `model.core.document.directory`, `model.markdown`.
-* A text, a folder, a document and a section can have an owner and coordinates in the runtime's development version. None of them has stages: <<outer-model>>.
+* A text, a folder, a document and a section can have an owner, coordinates and stages in the runtime's development version, and not in a release yet: <<outer-model>>.
 * An occupancy can be written on an element of a vocabulary in Meta. It is kept as an annotation, and nothing works with it.
 * A vocabulary that moves from the text syntax to Markdown loses the references to it. <<meta-markdown>>.
 * There is no model of a process on the SDK. The https://flow.models.nasdanika.org/[flow model] of 2023, from before it, has participants with responsibilities, and flows that extend other flows. Until one is brought over, a step in Draw.io can name a class of Meta in a property, and nothing checks the name.
@@ -319,7 +320,9 @@ ifdef::editor-notes[]
 ====
 The author's, of 2026-12-21: a book of its own on how tasks are performed with the SDK, with the four tasks of the second paragraph; the why, and the comparison with mainstream tools; levels, compared with those of language models and their effort; a design space with a path in it and not a point; occupancy on elements in Meta and inheritance of processes as ways to handle complexity; the banking system book following it, as the Java Pet Store did; assistance by AI for each section over time; and work packages for assistants and for an architect who changes hats.
 
-The author's, later the same day: the title; the order, which starts with stakeholders, roles, data and processes, where he sees the largest gap, and goes on to the architecture of systems; and no standard modeled literally, only what makes sense and has value.
+The author's, of 2026-12-24: the banking system goes first, and when this book is written is open.
+
+The author's, later on 2026-12-21: the title; the order, which starts with stakeholders, roles, data and processes, where he sees the largest gap, and goes on to the architecture of systems; and no standard modeled literally, only what makes sense and has value.
 
 The assistant's own: the table of levels and its row on decisions, the five rules, the parts of a package and of a section, the list of broken paths, and documents as the opening.
 

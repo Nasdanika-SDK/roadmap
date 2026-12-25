@@ -206,7 +206,9 @@ Then the model tower, the "business" models that build on each other floor by fl
 
 The runtime is released quarterly.
 The next release is planned for February 2027, tentatively.
-Its highest priority is generated documentation, of metamodels and of diagrams: <<next-transition>> says why and what it takes.
+Its highest priority is generated documentation, of models, metamodels and diagrams: <<next-transition>> says why and what it takes.
+It is to be shown first on the ledger of a made-up household, which needs no explaining, and then on architecture, in the International Banking System.
+The first commands for it are in the same release.
 The architecture skill and a model as files for any assistant stand on that documentation and come next, reading before writing, since writing needs changes to be applied to a model (<<designed-and-waiting>>).
 Inference does not have to be in that release.
 <<opgraph>> comes after it and does not hold it up: in that release if it fits, and otherwise in the release of May 2027.

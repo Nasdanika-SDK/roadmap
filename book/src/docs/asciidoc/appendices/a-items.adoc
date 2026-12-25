@@ -75,7 +75,6 @@ An item has an id that does not change when its title does, so that another plan
 |Id |Item |Status |Where |Depends on
 
 |`model.core.enterprise.reactive` |The reactive enterprise: views emitted to stakeholders as a model changes, at a pace by role |[.planned]#PLANNED# |<<reactive-enterprise>> |Runtime core model (enterprise, role), runtime `common` (bindings), `runtime.ui.views`
-|`model.core.outer` |Stages for the texts, documents and sections of the core model. The outer model itself, `core` over `base` and the nano-models, is in the runtime, with owners and coordinates |[.planned]#PLANNED# |<<outer-model>> |`model.core.role`, or a document that needs them
 |`model.core.document.directory` |A directory of Markdown files read into a catalog of documents of the core model |[.planned]#PLANNED# |<<core-documents>> |Runtime core model
 |`model.core.document.writers` |Documents written as Markdown and as HTML, the documents of the core model among them, and charts in documents written as AsciiDoc |[.planned]#PLANNED# |<<document-markdown>> |Runtime core model and `models/document`, `model.svg.chart` for charts
 |`model.svg.chart` |Charts written to the runtime's SVG model, with a scatter's size, shade and border from columns |[.sketch]#SKETCH# |<<chart-svg>>, `models/svg/chart` |Runtime core model (chart), runtime SVG model
@@ -128,7 +127,7 @@ An item has an id that does not change when its title does, so that another plan
 |===
 |Id |Item |Status |Where |Depends on
 
-|`nbok.method` |_From Markdown to Models_, a book on how an architect's work is done with the SDK, by activity: levels of structure, what says to move between them, and work packages for assistants, followed by the International Banking System book |[.planned]#PLANNED# |<<method-book>> |Runtime core model (document, enterprise, role), Meta, runtime Draw.io model, `model.core.document.directory`, `model.markdown`, `runtime.doc.diagram`, `model.opgraph` for processes that run
+|`nbok.method` |_From Markdown to Models_, a book on how an architect's work is done with the SDK, by activity: levels of structure, what says to move between them, and work packages for assistants. When it is written is open, and the International Banking System does not wait for it |[.planned]#PLANNED# |<<method-book>> |Runtime core model (document, enterprise, role), Meta, runtime Draw.io model, `model.core.document.directory`, `model.markdown`, `runtime.doc.diagram`, `model.opgraph` for processes that run
 |`nbok.writings` |Stories and tutorials in the body of knowledge, after the next release: nasdanika.com as the original, a feed, and copies on LinkedIn, dev.to and Medium |[.planned]#PLANNED# |<<nbok-model>> |Nothing
 |`nbok.model` |The body of knowledge as an enterprise model: kinds of work as viewpoints, works as views, publications as messages, readers as stakeholders, concepts with status, later capabilities |[.planned]#PLANNED# |<<nbok-model>> |`nbok.writings`, runtime core model (enterprise, document), `runtime.ui.views`, later `model.tower`
 |===
