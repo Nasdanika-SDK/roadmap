@@ -15,6 +15,10 @@ They are here so that the first cut of the book has its history, and only what i
 |Date |Decision |Chapters
 
 |2026-12-24
+|Charts in documents written as AsciiDoc are built, in the runtime's `models/document`: a chart is drawn as SVG in a file beside the document, and with a tooltip it becomes a part of an HTML page. The item `model.core.document.writers` keeps what is left, Markdown and HTML. The assistant's note: it is what a generated document of the household ledger needs to show its charts.
+|<<core-nano-models>>, <<items>>
+
+|2026-12-24
 |Charts as SVG graduate to the runtime's `models/svg/chart`, module `org.nasdanika.sdk.runtime.models.svg.chart`, in its development version 2027.2.0-SNAPSHOT. The author moved the code. What the chapter on the core nano-models showed is a chapter of the _SVG Model_ book, since the module is separate from the SVG model only for its dependency on the core model. The drawings are the same, byte for byte. The item `model.svg.chart` is done and no longer in the list. Chart writers for other formats stay planned. `models/` has no module left to build here, so its `pom.xml` is gone. It is the last module to move for the next release.
 |<<core-nano-models>>, <<target-state>>, <<items>>, <<building>>
 

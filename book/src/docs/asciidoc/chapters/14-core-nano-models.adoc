@@ -333,7 +333,8 @@ The document model is between the two, so whoever writes Markdown gets a book wi
 
 The second half is built.
 The runtime's `models/document` writes AsciiDoc: sections, blocks, lists and tables, among them tables made from frames, with texts in Markdown or in AsciiDoc.
-A document that has something it cannot write yet, such as a chart, is an error and not a gap.
+A chart is drawn as SVG in a file beside the document.
+A document that has something it cannot write yet is an error and not a gap.
 
 Markdown inside a text goes through an adapter, `MarkdownToAsciiDoc`, which works on the tree of the Markdown parser, since the Markdown model has only links of what is inside a line.
 Most of the work in it is escaping: a character that is plain text in Markdown may be markup in AsciiDoc.
@@ -518,7 +519,7 @@ With CEL compiled to <<opgraph>>, partial evaluation is the engine's, and not a 
 * [.planned]#PLANNED# *Role, IAM, Seal and Lifecycle on occupancy and kinds,* with conditions in CEL and something that evaluates them: <<tower-nano-models>>.
 * [.planned]#PLANNED# *Catalogs as resources:* formats, channels and a few stakeholders that models can refer to, as the first content.
 * [.planned]#PLANNED# *Readers and writers of documents:* Markdown read into a document, a directory of Markdown files read into a catalog, and documents written as Markdown and HTML: <<document-markdown>>.
-* [.planned]#PLANNED# *Chart writers:* Draw.io, the terminal, HTML and Markdown, as listed in <<chart-nano-model>>. SVG is in the runtime, <<chart-svg>>, and the AsciiDoc writer is to include what it draws.
+* [.planned]#PLANNED# *Chart writers:* Draw.io, the terminal, HTML and Markdown, as listed in <<chart-nano-model>>. SVG is in the runtime, <<chart-svg>>, and the AsciiDoc writer includes what it draws.
 * [.planned]#PLANNED# *More encodings:* a shade that diverges from a neutral middle, for a value with a sign, and the encodings of a scatter in the writers other than SVG. Size, shade and border by column are drawn as SVG: <<chart-cost-benefit,cost and value of six configurations>>.
 * [.planned]#PLANNED# *What the SVG writer does not draw yet:* logarithmic and time axes, monotone curves, areas in steps, and the cross, star and wye shapes of a scatter.
 * [.planned]#PLANNED# *More charts:* a percentage stack, sparklines, and the Sankey chart that the enterprise model already gives as an example. Points that say which model element each one shows, where today only a series can.
