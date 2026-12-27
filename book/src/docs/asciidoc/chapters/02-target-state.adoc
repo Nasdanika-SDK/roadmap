@@ -205,7 +205,7 @@ Target:: Status is shown on the architecture diagrams, the same ones that were d
 Why it matters:: The picture of what was designed, the report of how far it is and the dashboard of how it runs are today three pictures of one system, kept by three groups, and they disagree. One picture with three sources of color does not.
 Today:: A status deck with colored boxes, drawn again every week by hand. Dashboards of an issue tracker, which know work items and not the architecture. Monitoring dashboards, which know hosts and services and not the design.
 Have:: [.available]#AVAILABLE# The Draw.io model, the React and React Flow models, and the telemetry model. Logical colors in <<widgets>>, graduated to the runtime's `widget` module and not yet in a release: success, primary, warning and danger are already what a view names instead of green, blue, amber and red.
-Missing:: [.planned]#PLANNED# A source of status while building: the work model, or a snapshot of a tracker from <<technology-models>>. Live telemetry and bindings over the wire for status while running. The mapping from a status to the style of an element.
+Missing:: [.planned]#PLANNED# A source of status while building: the work model, which is in the runtime's core module since December 2026, so an element of a diagram can have work on it, or a snapshot of a tracker from <<technology-models>>. Live telemetry and bindings over the wire for status while running. The mapping from a status to the style of an element.
 
 The method's remaining phases need less than it seems, because the repository is Git.
 A change to the architecture is a pull request, a baseline is a release, and what changed between two baselines is a comparison of two models.

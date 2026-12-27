@@ -14,6 +14,14 @@ They are here so that the first cut of the book has its history, and only what i
 |===
 |Date |Decision |Chapters
 
+|2026-12-27
+|The author: work has a deadline again, separate from the planned end. A plan is an occupancy and changes, and a deadline is a date that a new plan does not move. The due date of the earlier model, gone the day before, is back in this form.
+|<<model-tower>>, <<core-nano-models>>
+
+|2026-12-26
+|The author: work is even more fundamental than accounting, and belongs in the core, right under it. The model of the tower moved to the runtime's `models/core`, in its development version 2027.2.0-SNAPSHOT, and is tiny there, since it sits on kinds, stages, occupancy and roles. Ledgers, accounts, entries and diagram elements are workable. `Work` is abstract in its own package, and the one to create is in `core` and extends `Ledger`, so that time and materials are booked to it. A made-up software project after the phases of the ADM is in `tests/work`. The assistant's choices: a dependency is a relationship with a constraint, impacts are plain relationships, and types, estimate, actual, due date and percentage of the earlier model are gone, because kinds, accounts, occupancies and stages say them. Which floor is the first to be defined in Meta is still open.
+|<<model-tower>>, <<core-nano-models>>, <<target-state>>
+
 |2026-12-24
 |Charts in documents written as AsciiDoc are built, in the runtime's `models/document`: a chart is drawn as SVG in a file beside the document, and with a tooltip it becomes a part of an HTML page. The item `model.core.document.writers` keeps what is left, Markdown and HTML. The assistant's note: it is what a generated document of the household ledger needs to show its charts.
 |<<core-nano-models>>, <<items>>

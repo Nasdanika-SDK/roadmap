@@ -44,6 +44,7 @@ A model is expected to be smaller after the move than before it, and where it is
 *The upper floors are defined in Meta.*
 Up to accounting the models stay hand-written Xcore: a small, slow base that everything cites.
 Accounting joined that base in December 2026, in the runtime's core module, because much of what is above it counts something (<<accounting-model>>).
+Work joined it days later, under accounting: there is work on a ledger, an account and an entry, and much of what is above has work on it.
 Above it a floor is defined in Meta, the runtime's language-neutral type system, and its Xcore, Ecore and TypeScript are generated.
 The floors above lifecycle are structure with almost no behavior, which is what Meta describes.
 
@@ -88,7 +89,7 @@ Each row is a model to migrate, and none has a date.
 |Work +
 `work.xcore`
 |Work items attached to anything, with dependencies and constraints in time. A finding traces to the work that remedies it.
-|Time constraints are occupancies, including relative ones: "starts when the review clears".
+|Graduated in December 2026, as hand-written Xcore in the runtime's core module, under accounting. Kinds, stages, plans, roles and links come from the nano-models, so what is left is `Workable`, `Work`, a reference to work, a deadline, and a dependency with a constraint. The work to create is in `core`, and is a ledger: estimates and time spent are entries. A made-up project, from the preliminary phase to the handover of work packages, is in the runtime's `tests/work`, and a chapter in the _Core Model_ book. Scheduling and loaders are not built.
 
 |Requirements +
 `requirements.xcore`
