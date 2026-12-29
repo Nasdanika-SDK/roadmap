@@ -47,11 +47,13 @@ A section in it is one line, with the names of the packages left out:
 class Section extends document.Section, Undergoer, Situated, Staged
 ----
 
-It has six classes.
+It had six classes when it was made, and has more now.
 `Document`, `Section` and `Stakeholder`, and `TextDocument` and `DocumentCatalog`, the texts and the folders, can have those who answer for them, or speak for them, coordinates, and stages.
 Stages bring access control and signatures.
 Those of the role and the IAM models are gone.
 The sixth, since 2026-12-26, is `Work`: the work of the model of that name, which is also a ledger, so that time and materials are booked to it (<<model-tower>>).
+Since 2026-12-28 there are concerns, goals, needs, pain points and requirements, which can be verified and worked on.
+There is also a `ModelElement` to create, which contains others, has every aspect, and is a system or a cluster by its kinds, so that an architecture needs no model of its own.
 
 The chapter "Together: one text and one section" of the _Core Model_ book shows how they are used.
 Here are the reasons.
@@ -90,11 +92,11 @@ If you create an instance of another class of the thirteen, say which one, and w
 ifdef::editor-notes[]
 [IMPORTANT,caption="Editor's note"]
 ====
-The author's, of 2026-12-21: an outer model over the thirteen with specializations such as a document that is staged, situated and an undergoer; the existing classes in a `base` model at the bottom; `core` for the outer one; and specializations that are deferred to it from the models inside. It goes back to the refinement models of the design before the SDK, which specialize the elements of the floors below. Later the same day: the split is made in the runtime, and stages are left for later. On 2026-12-24 the author added them. On 2026-12-26 the author added work, which specializes the one of the work model to be a ledger.
+The author's, of 2026-12-21: an outer model over the thirteen with specializations such as a document that is staged, situated and an undergoer; the existing classes in a `base` model at the bottom; `core` for the outer one; and specializations that are deferred to it from the models inside. It goes back to the refinement models of the design before the SDK, which specialize the elements of the floors below. Later the same day: the split is made in the runtime, and stages are left for later. On 2026-12-24 the author added them. On 2026-12-26 the author added work, which specializes the one of the work model to be a ledger. On 2026-12-28 the author added requirements and a model element in the place of an architecture model.
 
 The assistant's own: the four rules, of which the first departs from the author's idea that `core` may also redefine, as a public API, elements that it does not change; the stakeholder in the list; and access control on folders as well as on texts, since the IAM model gave it to both.
 
-Open: whether the list of six is complete, until the release.
+Open: whether the list is complete, until the release.
 ====
 endif::[]
 
@@ -131,7 +133,7 @@ The nano-models build on each other in one direction, so there is an order in wh
 |change |base |Changes as data, with selectors and computed values
 |occupancy |related, change |A subject occupies a box in dimensions, of which time is one
 |kind |change, occupancy |Classification as data, which can configure
-|enterprise |base |Stakeholders, concerns, viewpoints, formats and channels
+|enterprise |related |Stakeholders, concerns, viewpoints, formats and channels
 |document |enterprise |Structure in the model, text in a named format, data in frames
 |chart |document |A frame of data and the series drawn from it, as a block of a document
 |example |base |An input, the output expected for it, and why

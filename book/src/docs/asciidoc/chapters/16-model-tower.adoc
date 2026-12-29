@@ -45,7 +45,8 @@ A model is expected to be smaller after the move than before it, and where it is
 Up to accounting the models stay hand-written Xcore: a small, slow base that everything cites.
 Accounting joined that base in December 2026, in the runtime's core module, because much of what is above it counts something (<<accounting-model>>).
 Work joined it days later, under accounting: there is work on a ledger, an account and an entry, and much of what is above has work on it.
-Above it a floor is defined in Meta, the runtime's language-neutral type system, and its Xcore, Ecore and TypeScript are generated.
+Requirements, decisions and capabilities followed in the same month, also as hand-written Xcore, because all of what is above has requirements and decisions, and architecture turned out to be kinds on one class.
+Above them a floor is defined in Meta, the runtime's language-neutral type system, and its Xcore, Ecore and TypeScript are generated.
 The floors above lifecycle are structure with almost no behavior, which is what Meta describes.
 
 *A product is built on a projection, not on the tower.*
@@ -74,12 +75,12 @@ Each row is a model to migrate, and none has a date.
 |Decision analysis +
 `decision-analysis.xcore`
 |Decisions with several criteria, several experts and several alternatives: judgments, direct weights, pairwise comparisons and results.
-|Deciders come from Role, confidentiality of judgments from IAM, and the workflow of a decision from Lifecycle.
+|Graduated in December 2026, as hand-written Xcore in the runtime's core module, above work. Deciders come from Role, confidentiality of judgments from IAM, and the workflow of a decision from Lifecycle, so the panel of experts and the settings of an algorithm are gone from it. A criterion is a dimension of the occupancy model, so a part of a design space is a region. Whether a judgment or a decision is current is computed. Methods that compute a result are [.planned]#PLANNED#.
 
 |Decision binding +
 `decision-binding.xcore`
 |Which alternative was committed to which variation point, by whom, based on what analysis and what other decisions. Decision records that cannot drift from what they decide.
-|"Binding" here is a commitment, and in <<bindings>> it is a value. One of the two words has to give way.
+|Graduated in December 2026, with decision analysis and on it. Decisions are contained in the element they are about, and what is still to be decided is computed from what was chosen. "Binding" here is a commitment, and in <<bindings>> it is a value. The two are in different packages and both words stay for now.
 
 |Governance +
 `governance.xcore`
@@ -94,12 +95,12 @@ Each row is a model to migrate, and none has a date.
 |Requirements +
 `requirements.xcore`
 |Requirements, acceptance criteria, verification, and what satisfies what.
-|Satisfaction is a relationship, of `Related`.
+|Graduated in December 2026, as hand-written Xcore in the runtime's core module, below flows and work, so that both have requirements. Satisfaction and derivation are relationships, kept with whoever makes the claim, so a published catalog of requirements does not change when somebody complies. Verification is a record with a method, a date and somebody who did it, and serves concerns of stakeholders and claims of providers too. Kinds of requirements are kinds. Readers of other formats are [.planned]#PLANNED#.
 
 |Architecture +
 `architecture.xcore`
 |Elements with containment, relationships that are objects, and kinds as data, so that C4, ArchiMate and TOGAF vocabularies load as catalogs.
-|Most of it is `Related` and the kind nano-model. What is left may be a catalog and not a model.
+|Not migrated, since December 2026. What was left of it is one class in the runtime's `core`: a model element that contains others, has all the aspects, and is what its kinds say. The vocabularies are catalogs of kinds, which are [.planned]#PLANNED#.
 
 |Threat +
 `threat.xcore`
@@ -109,7 +110,7 @@ Each row is a model to migrate, and none has a date.
 |C4 +
 `c4.xcore`
 |Person, software system, container, component and code, on architecture.
-|A catalog of kinds over `Related`, with the diagrams the runtime already draws.
+|Not migrated as a model. It is a catalog of kinds over the model element of `core`, with the diagrams the runtime already draws. The catalog is [.planned]#PLANNED#.
 |===
 
 ==== Branches
@@ -136,12 +137,12 @@ Each row is a model to migrate, and none has a date.
 |Capability +
 `capability.xcore`
 |Capabilities, their providers, dependencies between them and evidence that a provider has what it claims.
-|Unrelated to the runtime's capability framework, which resolves requirements in code. The name needs care.
+|Graduated in December 2026, as hand-written Xcore in the runtime's core module, above work, accounting and decisions. A capability is a catalog of its parts and of its providers, and satisfies concerns, so that solutions can be compared by what they are for. Evidence is a verification of the requirement model, and versions are occupancies. Unrelated to the runtime's capability framework, which resolves requirements in code, and the book says so.
 
 |Product management +
 `product-management.xcore`
 |Personas, their concerns, goals, needs and pain points, and the capabilities that concerns pull.
-|Personas and concerns move down to stakeholders and concerns of the enterprise nano-model.
+|Not migrated as a model, since December 2026. Goals, needs and pain points are concerns of the enterprise nano-model, with influences between them, and a persona is a stakeholder.
 
 |Org design +
 `org-design.xcore`

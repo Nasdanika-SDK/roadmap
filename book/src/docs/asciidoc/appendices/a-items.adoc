@@ -89,6 +89,8 @@ An item has an id that does not change when its title does, so that another plan
 |`model.core.accounting.distributions` |Amounts as distributions: evaluators that draw with a seed, the ledger evaluated many times, and each balance a distribution |[.planned]#PLANNED# |<<accounting-model>>, <<graph-simulation>> |Runtime core model (accounting)
 |`model.core.accounting.recompute` |Balances recomputed when what an evaluator read changes, through bindings |[.planned]#PLANNED# |<<accounting-model>> |Runtime core model (accounting), runtime `common` (bindings), `runtime.explorer.model`
 |`model.core.occupancy.projection` |A model at a coordinate, and releases by coordinate |[.planned]#PLANNED# |<<target-business>>, <<core-nano-models>> |`model.core.rework`
+|`model.core.decision.methods` |Results of a decision analysis computed from its judgments: weighted sums, pairwise comparison, and the alternatives that no other one beats |[.planned]#PLANNED# |<<model-tower>> |Runtime core model (decision analysis)
+|`model.core.kind.c4` |The kinds of the C4 model, and the usual methods of verification, as published catalogs |[.planned]#PLANNED# |<<model-tower>> |Runtime core model (kind, requirement)
 |`model.cli` |The CLI model and self-documenting command lines |[.planned]#PLANNED# |<<runtime-models>>, `models/runtime` |Meta, runtime `widget`
 |`model.tool` |The tool model |[.planned]#PLANNED# |<<runtime-models>>, `models/runtime` |Meta, runtime core model (example)
 |`model.skill` |The skill model |[.planned]#PLANNED# |<<runtime-models>>, `models/runtime` |`model.tool`, runtime core model (example)
@@ -100,7 +102,7 @@ An item has an id that does not change when its title does, so that another plan
 |`model.expression` |The expression model |[.planned]#PLANNED# |<<runtime-models>>, `models/runtime` |Runtime core model
 |`model.cypher` |The Cypher model, parser and engine |[.planned]#PLANNED# |<<runtime-models>>, `models/runtime` |`model.expression`
 |`model.xpath` |XPath for XML documents, on the JDK |[.planned]#PLANNED# |<<runtime-models>> |Runtime core model
-|`model.tower` |The model tower on the SDK |[.planned]#PLANNED# |<<model-tower>>, `models/tower` |`model.core.role`, Meta
+|`model.tower` |The rest of the model tower on the SDK. Accounting, work, requirements, decisions and capabilities are in the runtime's core model |[.planned]#PLANNED# |<<model-tower>>, `models/tower` |`model.core.role`, Meta
 |`model.tower.assembler` |Products on projections of the tower |[.planned]#PLANNED# |<<model-tower>> |`model.tower`, `runtime.ui.browser`
 |`model.tower.decision.whatif` |What-if exploration of decisions against constraints: policies, regulations, technology stacks |[.planned]#PLANNED# |<<target-application>> |`model.tower`, runtime core model (kind), `runtime.ui.browser`
 |`model.tower.accounting.intake` |Statements into the ledger: downloads, notification messages, balances asserted with their sources, proposals from an agent |[.planned]#PLANNED# |<<accounting-intake>> |Runtime core model (accounting), `runtime.volume.watch`, `runtime.volume.mail` for messages, `runtime.agentic` for proposals

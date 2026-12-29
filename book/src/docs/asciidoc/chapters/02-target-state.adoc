@@ -62,7 +62,7 @@ They are there to place a capability, not to review a product.
 Target:: An effort starts by writing down its stakeholders, what concerns each of them, what they are shown to address it, in which format, and over which channel. That is a model of a page or two, in the enterprise nano-model. It refers to catalogs of channels, formats and viewpoints that are shared, so that a team does not define "e-mail" or "a C4 container diagram" for itself.
 Why it matters:: Everything made afterwards is a view for somebody. Without the list, documents are written for nobody in particular and in whatever format the author had open. With it, what to generate, for whom, in what format and over what channel is computed and not remembered. An agent is a stakeholder too, with formats and channels of its own.
 Today:: A stakeholder map on a slide, a board from a kickoff workshop, a page in a wiki. Made once, at the start, and not maintained. The vocabulary exists and is good: ISO/IEC/IEEE 42010, the stakeholder map of TOGAF's architecture vision, the stakeholder section of an arc42 document.
-Have:: The enterprise nano-model in <<core-nano-models>>, graduated to the runtime's core model and not yet in a release, with a test that computes what can be sent to whom.
+Have:: The enterprise nano-model in <<core-nano-models>>, graduated to the runtime's core model and not yet in a release, with a test that computes what can be sent to whom. Concerns can be goals, needs and pain points, can be verified, and can be followed to the requirements and capabilities that come from them.
 Missing:: [.planned]#PLANNED# The shared catalogs as resources. Views by class, so that a request for a viewpoint in a format over a channel builds the view: <<next-transition>> is the first step toward that. Sources for what is elicited, below.
 
 A stakeholder's concerns are elicited, and what is elicited needs its source.
@@ -130,8 +130,8 @@ Missing:: [.planned]#PLANNED# Applying a kind's changes to what it classifies. T
 Target:: A choice that costs money is a decision with alternatives, criteria and the judgments of those who decided. A larger virtual machine costs more, so choosing it is justified, published and open to be looked at again when its inputs change.
 Why it matters:: Most decisions are remembered as their outcome. The reasons leave with the people, and a year later nobody can say whether the reasons still hold, so the decision is either defended blindly or reopened from nothing.
 Today:: At best an architecture decision record: a page of text in the repository, not connected to what it decided. More often a thread of e-mail, a scoring spreadsheet that one person has, or consensus with no record.
-Have:: The decision analysis and decision binding models of <<model-tower>>, as pre-SDK sketches.
-Missing:: [.planned]#PLANNED# Both models on the SDK. An alternative that is a kind, so that the decision and the catalog refer to the same thing. A user interface to explore what-if scenarios against constraints.
+Have:: The decision analysis and decision binding models, graduated to the runtime's core model and not yet in a release (<<model-tower>>).
+Missing:: [.planned]#PLANNED# Results computed from judgments. An alternative that is a kind, so that the decision and the catalog refer to the same thing. A user interface to explore what-if scenarios against constraints.
 
 A decision is also aligned to constraints: the organization's policies, the regulations it is under, its approved technology stacks, and the choices of the decisions it depends on.
 An assistant can check that alignment in text, and does.

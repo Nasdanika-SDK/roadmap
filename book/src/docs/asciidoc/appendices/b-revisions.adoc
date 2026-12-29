@@ -14,6 +14,10 @@ They are here so that the first cut of the book has its history, and only what i
 |===
 |Date |Decision |Chapters
 
+|2026-12-28
+|The author: requirements, decision analysis, decision binding and capabilities belong in the core, so that the runtime's `models/core` is most of the spine of the tower, and the outer model `core` is its top floor. They moved in its development version 2027.2.0-SNAPSHOT. Requirements are below work, decisions and capabilities above it. There is no model of architecture: a model element of `core` has all the aspects, and C4 and clouds are kinds. There is no model of personas either: goals, needs and pain points are concerns of the enterprise nano-model, and a persona is a stakeholder. Work, activities, diagram elements and the elements of Meta can have requirements and satisfy them. The assistant's choices: requirements are below flows too, since a control is a requirement on a step; satisfaction, derivation, provision and what opens a decision are relationships, kept with their source, so that catalogs of others do not change; one record of verification for requirements, claims, providers and concerns; a criterion is a dimension; and panels of experts, states, versions and evidence of the earlier models are gone, because roles, stages, kinds and occupancies say them. The earlier models stay in `models/tower` to be compared with.
+|<<model-tower>>, <<core-nano-models>>, <<target-state>>, <<items>>
+
 |2026-12-27
 |The author: work has a deadline again, separate from the planned end. A plan is an occupancy and changes, and a deadline is a date that a new plan does not move. The due date of the earlier model, gone the day before, is back in this form.
 |<<model-tower>>, <<core-nano-models>>
