@@ -64,7 +64,7 @@ The way to start is an issue that names the item and says what you can bring to 
 Each item in this book states the same things, so that items can be compared and so that someone who wants to help knows where to begin.
 
 Capability:: What a user will be able to do that they cannot do now.
-Demonstration:: The example that shows it, in a test or in the Nasdanika International Banking System.
+Demonstration:: The example that shows it, in a test or in the Nasdanika Public Library.
 Status:: [.sketch]#SKETCH# or [.planned]#PLANNED#, and where the code is if there is any.
 Depends on:: What has to exist first, in the runtime or in this roadmap.
 Value and effort:: Why it is worth doing and how large it is, in words. These decide the order.

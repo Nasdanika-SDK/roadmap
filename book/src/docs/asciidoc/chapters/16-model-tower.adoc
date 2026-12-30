@@ -3,7 +3,7 @@
 
 [horizontal]
 Capability:: A set of small models of an organization and its solutions that build on each other, so that an element at the top is documented, owned, access controlled, staged, decided, governed, worked on and threat-modeled without any one model defining more than its own concern.
-Demonstration:: The Nasdanika International Banking System, as it grows. Today the tower is published as the pre-SDK models, each with its own site.
+Demonstration:: The Nasdanika Public Library, as it grows. Today the tower is published as the pre-SDK models, each with its own site.
 Status:: [.planned]#PLANNED#, floor by floor. The 22 models are in `models/tower` as Xcore files to read, as they are in the pre-SDK tower.
 Depends on:: <<core-nano-models>>, and Meta for the upper floors.
 Value and effort:: The largest item in this book, and the slowest. Its value is in composition, so it arrives a floor at a time.
@@ -367,10 +367,8 @@ It is the North Star in miniature.
 An event arrives, an agent turns it into typed claims with their sources, verification checks them against what is known, and a person confirms, with the ledger in Git so that any of it can be rolled back.
 That is agentic work on a bounded, typed model, with real data every month and a first user who is also the author.
 
-It is also the other side of the North Star's slice.
-The review of imported entries is where a customer finds a transaction they do not recognize, which is where the dispute of a card transaction begins.
-The customer's ledger and the International Banking System are the two parties to one transaction, and the demonstration of a dispute could start from an entry marked as not recognized, a state the sketch does not have yet.
-That is a candidate, not a decision.
+It also has the shape of the North Star's slice, a donated book in the Nasdanika Public Library: something arrives, an agent proposes what it is, and a person accepts the proposal or corrects it.
+What is built for one serves the other.
 
 ==== Steps
 
@@ -388,7 +386,7 @@ The tower moves in the order of dependency, and a floor moves when something nee
 . The nano-models of <<core-nano-models>>, since everything stands on them. They are in the runtime, and related, occupancy and kind are the first to be reworked, when something needs them: <<nano-model-order>>.
 . Role, IAM, Seal and Lifecycle written on occupancy and kinds, after that. They are in the runtime as they were in the tower: <<tower-nano-models>>.
 . Accounting, which is in the runtime now, with Nasdanika Explorer over its files: <<accounting-model>>. The intake of statements is its next demonstration: <<accounting-intake>>.
-. Then by need. The International Banking System decides: what a bank's example requires next is what moves next.
+. Then by need. The Nasdanika Public Library decides: what the example requires next is what moves next.
 
 A floor reaches Maven Central when its namespace is settled, it has a book, and something other than itself uses it.
 Until then its sketch is here.

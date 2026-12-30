@@ -7,7 +7,7 @@ They are grouped by area, and within a group roughly by value for effort as it l
 
 === Toward the North Star
 
-These are the increments that lead to agentic work on typed models, and they will be shown in the Nasdanika International Banking System.
+These are the increments that lead to agentic work on typed models, and they will be shown in the Nasdanika Public Library.
 The first three serve an assistant that brings its own language model, as the architecture skill below does, and need no inference here.
 The others serve systems that are built with Nasdanika.
 
@@ -166,8 +166,8 @@ The others serve systems that are built with Nasdanika.
 |[.planned]#PLANNED# The books in the IDE
 |An extension that brings the books of the installed version into the editor, where an assistant can read them too.
 
-|[.planned]#PLANNED# The International Banking System book
-|The practice of architecture as code, taught on one example that grows with the platform. Work on the system starts after the modules of the next release are in place, and commands are added as it needs them. It does not wait for the book on how the work is done, below.
+|[.sketch]#SKETCH# The Nasdanika Public Library, a repository and a book
+|One model of a library and one program that lends its books, in one setup after another: a file, a repository in the same process, a server with clients. It is there to be cloned and changed, and it is the example that grows with the platform. <<public-library>>.
 
 |[.planned]#PLANNED# A book on how the work is done
 |How an architect does a piece of work with the SDK: stakeholders and views, concepts, processes, and processes that run. For each, how much structure is enough, what says that it is time for more, and what to hand to an assistant. When it is written is open. <<method-book>>.
@@ -182,21 +182,55 @@ The others serve systems that are built with Nasdanika.
 |After the next release, stories and tutorials join the books as parts of the body of knowledge, with nasdanika.com as the original of each and copies elsewhere. The body of knowledge becomes an enterprise model, which says which concepts there are, how far each has come, where each is explained, and for whom over which channel. <<nbok-model>>.
 |===
 
+[#public-library]
+=== The Nasdanika Public Library
+
+[.sketch]#SKETCH#, in a repository of its own: https://github.com/Nasdanika-SDK/public-library.
+The book in it is _The Nasdanika Public Library: Compute, Storage and Networking for Models in Java_.
+
+It looks at typed domain models the way we look at cloud computing.
+There are a few primitives, compute, storage and networking, and two more for AI when the runtime has them.
+There are several providers of each, and patterns that put them together.
+One model and one program stay the same, and what changes is where they are:
+
+* *A file* in YAML, JSON or XMI, with Git for history. It is built.
+* [.planned]#PLANNED# *One process*, with a repository of Eclipse CDO inside the program and its database in one file.
+* [.planned]#PLANNED# *A server with clients*, those that stay and those that come, catch up with what has changed, and go.
+
+A library is an example that needs no explaining.
+It has books, members and loans, and the rule that two people cannot take home the same copy is enough to show what each setup does when two of them try.
+A book is also a document, which the document model can hold, and a library is a place where people look for something, so it has a use for search, for summaries and for assistants.
+
+The slice of the North Star is a donated book.
+Somebody leaves it at the door, an assistant proposes a title, authors, a genre and a summary, and a librarian accepts the proposal or corrects it.
+The assistant works on a branch, its proposal is a list of changes to typed objects, and what turns out to be wrong later can be found and taken back.
+
+Commands are added as the library needs them, and the practice of architecture is shown on it as it grows.
+It does not wait for the book on how the work is done, below.
+
+ifdef::editor-notes[]
+[IMPORTANT,caption="Editor's note"]
+====
+The author's, of 2026-12-30: the lens, the library as the example in the place of the International Banking System, a repository that people can clone, apart from the runtime, and books that are uploaded, indexed, classified and summarized.
+The assistant's own: the donated book as the slice, which the author agreed to the same day, and the title.
+====
+endif::[]
+
 [#method-book]
 === A book on how the work is done
 
 [.planned]#PLANNED#, a section at a time, with the title _From Markdown to Models_.
-When it is written is open: the International Banking System goes first and does not wait for it.
+When it is written is open: the Nasdanika Public Library goes first and does not wait for it.
 
 The SDK book says what there is and why, and a Zephyr Book says how one module is used.
-The International Banking System book will build one system.
+The book of the Nasdanika Public Library builds one system.
 None of them says how to do a piece of an architect's work: how to write down who an architecture is for, how to define the concepts of a business, how to describe a process, and how to make that process run.
 
 The book planned here does.
 It is organized by what an architect does, and not by module.
 It says why the work is done in a certain way, for example why an element records the file and the commit it came from, and what that gives compared with a page in a wiki, a slide or a drawing.
-The banking system book is its counterpart.
-This one says how to choose, and the other says what was chosen for one bank, and why.
+The book of the library is its counterpart.
+This one says how to choose, and the other says what was chosen for one library, and why.
 The older Nasdanika has a few pages of this kind, which it calls practices: how to use its products to reach a goal, and why they are the way they are.
 A section of the book is a practice in that sense.
 
@@ -272,7 +306,7 @@ An architect who wears all the hats gains from it too: a hat that nobody put on 
 
 ==== What a section has
 
-Each section is about one activity, and has the same parts: the question it answers; the levels, with what each gives and costs; what says to move; what comes in and what goes out; who judges what; how an assistant helps, for example by eliciting stakeholders and views from the notes of a meeting; where another tool is the better choice; and where the banking system book does it.
+Each section is about one activity, and has the same parts: the question it answers; the levels, with what each gives and costs; what says to move; what comes in and what goes out; who judges what; how an assistant helps, for example by eliciting stakeholders and views from the notes of a meeting; where another tool is the better choice; and where the book of the library does it.
 
 The chapter "AI-assisted domain design" of the _Meta Model_ book has most of these parts for one activity, and an agent skill that does its share of the work.
 That is the pattern.
@@ -309,7 +343,7 @@ A section is written when its activity has been done for real with released modu
 ==== The item
 
 Capability:: An architect finds out how to do a piece of work with the SDK, how much structure it deserves, and what to hand to an assistant.
-Demonstration:: One activity taken along its path on one example, from a page of Markdown to a model, with nothing written twice; then the same activity in the International Banking System.
+Demonstration:: One activity taken along its path on one example, from a page of Markdown to a model, with nothing written twice; then the same activity in the Nasdanika Public Library.
 Status:: [.planned]#PLANNED#.
 Depends on:: For documents, the document models and the reading of Markdown into them. For concepts, Meta. For stakeholders, the enterprise nano-model. For processes, `runtime.doc.diagram`, and `model.opgraph` for those that run.
 Value and effort:: It is what connects the modules for somebody who has a task and not a module in mind. It is large as a whole and small by section, and a section is useful alone.
@@ -320,7 +354,7 @@ ifdef::editor-notes[]
 ====
 The author's, of 2026-12-21: a book of its own on how tasks are performed with the SDK, with the four tasks of the second paragraph; the why, and the comparison with mainstream tools; levels, compared with those of language models and their effort; a design space with a path in it and not a point; occupancy on elements in Meta and inheritance of processes as ways to handle complexity; the banking system book following it, as the Java Pet Store did; assistance by AI for each section over time; and work packages for assistants and for an architect who changes hats.
 
-The author's, of 2026-12-24: the banking system goes first, and when this book is written is open.
+The author's, of 2026-12-24: the banking system goes first, and when this book is written is open. Since 2026-12-30 the Nasdanika Public Library is in the place of the banking system.
 
 The author's, later on 2026-12-21: the title; the order, which starts with stakeholders, roles, data and processes, where he sees the largest gap, and goes on to the architecture of systems; and no standard modeled literally, only what makes sense and has value.
 
@@ -920,7 +954,7 @@ A library can be a provider of a node later.
 ==== A demonstration, step by step
 
 . *Calculators of formulas and tables on a drawing.*
-An architecture drawn in Draw.io, the International Banking System's or a part of it, with a deterministic or random calculator on each component.
+An architecture drawn in Draw.io, that of the Nasdanika Public Library's systems or a part of it, with a deterministic or random calculator on each component.
 A load is set at the entry, the graph settles, and response time and capacity are shown on the drawing, as a distribution where calculators are random.
 It needs only the bindings and waypoints that exist.
 . *Calculators from load tests, whose answer is known.*
@@ -1062,8 +1096,8 @@ A local model adds what rules do not: it says why a charge looks unusual, propos
 An orchestrator outside, if one is used at all, sees findings and never transactions.
 A finding is a notice and not advice: what to do with idle cash is the person's decision.
 
-The International Banking System is where it is shown to others, with the dispute of a card transaction as the slice.
-The agent that runs a dispute plans over references, and a worker inside reads the transactions.
+The Nasdanika Public Library is where it is shown to others: who has borrowed what is nobody else's business.
+An agent that plans what to buy or what to remind of works with references, and a worker inside reads the loans.
 
 [#model-tuning]
 ==== Fine-tuning, when it is needed
@@ -1116,7 +1150,7 @@ A fine-tuned model does not have to be used with Nasdanika.
 An organization may run it on its own platform, behind an application the SDK knows nothing about.
 Then what Nasdanika delivers is the training set, as it delivers documents and diagrams to the teams that build (<<direction-audience>>).
 
-The case is an insights dashboard for the customers of the International Banking System, with widgets such as spending trends and recurring fees.
+The case is an insights dashboard for the customers of a made-up bank, with widgets such as spending trends and recurring fees.
 Where a policy does not allow a hosted model to see some of the data, the models that see it run on premises, and they are small.
 
 *The domain is captured once.*
@@ -1248,8 +1282,8 @@ Ollama, the server of llama.cpp and vLLM speak the OpenAI API.
 
 . *Classifications and tokens.* Classifications on features of Ecore and Meta, the sanitizer's mappings applied to views for agents, and tokens mapped back on the way out. Shown on a model of a cloud account worked on by an assistant outside the boundary.
 . *A model inside.* A local server through the provider for the OpenAI API, deployments as subjects of IAM, and a language model requested by clearance.
-. *Orchestrator and workers.* References, findings as a model, the check before they cross, and the session as the record. Shown on the author's ledger, then in the dispute of a card transaction.
-. *Training sets.* Training and evaluation sets generated from a metamodel, its documentation and examples, checked, recorded with how they were made, and traced entry by entry to the elements they came from, for a model used anywhere. Several configurations, by depth and by weights per kind of element, selected from one pool and compared on one evaluation set. Then the site for review, with tracing both ways and the reverse direction on the pages of the metamodel's documentation. It does not wait for the steps above. Shown on the insights dashboard of the International Banking System.
+. *Orchestrator and workers.* References, findings as a model, the check before they cross, and the session as the record. Shown on the author's ledger, then on the loans of the Nasdanika Public Library.
+. *Training sets.* Training and evaluation sets generated from a metamodel, its documentation and examples, checked, recorded with how they were made, and traced entry by entry to the elements they came from, for a model used anywhere. Several configurations, by depth and by weights per kind of element, selected from one pool and compared on one evaluation set. Then the site for review, with tracing both ways and the reverse direction on the pages of the metamodel's documentation. It does not wait for the steps above. Shown on the insights dashboard of <<training-sets>>.
 . *Fine-tuning.* Datasets generated and checked, an adapter trained outside, recorded in the catalog and evaluated against the base model with documentation retrieved for the view. When a domain's documentation outgrows a small model's context, or the third step shows the need.
 
 ==== The item

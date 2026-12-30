@@ -247,7 +247,7 @@ What this adds is pluggable filters chosen by evaluation, access declared as fea
 ===== The item
 
 [horizontal]
-Demonstration:: First, before inference: the computation above over the International Banking System, compiled to `lang` against the projection of its declaration, failing at compilation when it sets `firstName` or reads transactions. It is close to the first demonstration of <<opgraph>>, a condition in CEL and in Java with a feature that a policy hides. Then a session of the inference model with the call allowed and refused, each call recorded with its intent.
+Demonstration:: First, before inference: the computation above over a small model of a bank, compiled to `lang` against the projection of its declaration, failing at compilation when it sets `firstName` or reads transactions. It is close to the first demonstration of <<opgraph>>, a condition in CEL and in Java with a feature that a policy hides. Then a session of the inference model with the call allowed and refused, each call recorded with its intent.
 Value and effort:: The value is in audit and scope for agents that hold tools over business data. Access declarations are small on top of `lang` and its Java front end, since a declaration is one more policy filter, and they can be released before inference. A filter that adds and records text is small once the tool model and inference exist.
 How to help:: Bring a computation that your agents do over business data, with the features it needs, and tell us which purposes your organization can already point to: tickets, requests, process activities.
 

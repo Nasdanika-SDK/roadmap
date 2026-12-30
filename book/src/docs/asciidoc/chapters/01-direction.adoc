@@ -29,7 +29,7 @@ Change recording and telemetry, kept as models beside the model, give the finer 
 The destination is agentic work on bounded, typed models: inference that runs in the JVM, with tool calls recorded as models, state in Git, the safety of a transaction, and the same behavior on a laptop, in a container and in a build.
 
 The smallest demonstration that would be believed is one agentic workflow whose state is in Git and can be rolled back.
-The candidate is the dispute of a card transaction in the Nasdanika International Banking System, the reference application that grows with the platform.
+The candidate is a donated book in the Nasdanika Public Library, the reference application that grows with the platform: an assistant reads the book and proposes how to catalog it, a librarian accepts the proposal or corrects it, and any of it can be taken back.
 
 The North Star is what keeps gradient ascent from stopping on a local maximum.
 A step can be valuable and cheap and still lead away from it.
@@ -131,7 +131,7 @@ A module comes from it into the SDK as a small library, and its integrations com
 Nothing is moved because it exists.
 
 *Demonstrate on one example.*
-New capabilities are shown in the Nasdanika International Banking System where a bank would plausibly need them, and in the module's own book where it would not.
+New capabilities are shown in the Nasdanika Public Library where a library would plausibly need them, and in the module's own book where it would not.
 
 === Where things stand
 
@@ -207,7 +207,7 @@ Then the model tower, the "business" models that build on each other floor by fl
 The runtime is released quarterly.
 The next release is planned for February 2027, tentatively.
 Its highest priority is generated documentation, of models, metamodels and diagrams: <<next-transition>> says why and what it takes.
-It is to be shown first on the ledger of a made-up household, which needs no explaining, and then on architecture, in the International Banking System.
+It is to be shown first on the ledger of a made-up household, which needs no explaining, and then on architecture, in the Nasdanika Public Library.
 The first commands for it are in the same release.
 The architecture skill and a model as files for any assistant stand on that documentation and come next, reading before writing, since writing needs changes to be applied to a model (<<designed-and-waiting>>).
 Inference does not have to be in that release.

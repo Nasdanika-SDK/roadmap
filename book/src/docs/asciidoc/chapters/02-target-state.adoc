@@ -242,8 +242,8 @@ That is why documentation is the first transition, below.
 
 *It is too wide to build as layers.*
 Five sections, each of them a product somewhere, for one maintainer.
-A transition state is therefore a slice and not a layer: one concept, one process, one system, taken through as many sections as the state covers, in the International Banking System.
-The dispute of a card transaction is the slice, as it is for the North Star.
+A transition state is therefore a slice and not a layer: one concept, one process, one system, taken through as many sections as the state covers, in the Nasdanika Public Library.
+A donated book is the slice, as it is for the North Star.
 
 *Three things are unproven.*
 A release of a model for a coordinate has been reasoned about and never built, and it needs region arithmetic first.
@@ -310,10 +310,10 @@ The pattern is the same everywhere: build a model, and generate its documentatio
 Two examples are to show it, in this order.
 
 * *The ledger of a household.* The accounting model (<<accounting-model>>) was built in December 2026 for this reason first, with three years of synthetic data in the runtime's `tests/accounting`. Everybody knows what an account, a statement and a paycheck are, so a reader looks at what is generated and not at what it is about. The model and its data are there, and Nasdanika Explorer shows them on a screen. Its documentation is [.planned]#PLANNED#.
-* *An architecture.* The practice of architecture stands on the same pattern, with a system in place of a ledger: its elements, who answers for them, how far along they are, and documentation generated for each audience. The example is the International Banking System, and it starts after the modules of this release are in place.
+* *An architecture.* The practice of architecture stands on the same pattern, with a system in place of a ledger: its elements, who answers for them, how far along they are, and documentation generated for each audience. The example is the Nasdanika Public Library (<<public-library>>), whose catalog, circulation and search are systems with owners.
 
 [.planned]#PLANNED# *The first commands* are part of this release: to create the <<doc-stubs,stubs>> of a diagram, and to generate its documentation.
-Others are added as the banking system needs them.
+Others are added as the library needs them.
 
 [#metamodel-documentation]
 ==== Metamodel documentation
@@ -436,7 +436,7 @@ Its prototype graduated to the runtime's `explorer` module in December 2026.
 
 * The reference of each of the runtime's models is in its book, generated with each build. Those of the core model are.
 * The household ledger is published in more than one format, generated from one model with nothing written twice.
-* One architecture diagram of the International Banking System is documented element by element, with stubs written in the explorer, and published as a chapter and as Markdown.
+* One architecture diagram of the Nasdanika Public Library is documented element by element, with stubs written in the explorer, and published as a chapter and as Markdown.
 * An assistant given that Markdown answers a question about the diagram that it could not answer from the picture.
 
 ifdef::editor-notes[]
