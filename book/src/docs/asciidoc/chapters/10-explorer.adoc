@@ -96,7 +96,8 @@ The released runtime has the wiring that lets `explore` receive what `model` sup
 * [.planned]#PLANNED# *Commands by type.* What can be done with the selected element depends on its class, and the key bar shows it. This is the commander's "any tree, with commands by type", in the screen that fits it better.
 * [.planned]#PLANNED# *Search and filter* in the tree, and going to an element by its path or id.
 * [.planned]#PLANNED# *Links in a view.* A view that mentions another element lets the reader go to it, and come back.
-* [.planned]#PLANNED# *The `explore` command,* and a base terminal command under it and the commander, as <<terminal>> describes.
+* [.planned]#PLANNED# *The `explore` command,* and a base terminal command under it and the commander, as <<terminal>> describes. The Nasdanika Public Library has one of its own, the first explorer over something that is in a server and that others change meanwhile: <<views-and-outputs>>.
+* [.planned]#PLANNED# *A label apart from the path,* so that the address of an element stays when its name is corrected.
 * [.planned]#PLANNED# *A tree kind* in the widget module, extracted from this prototype.
 
 ifdef::editor-notes[]

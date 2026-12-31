@@ -15,6 +15,14 @@ They are here so that the first cut of the book has its history, and only what i
 |Date |Decision |Chapters
 
 |2026-12-31
+|The last one of the year, from the author: the terminal explorer of the Nasdanika Public Library, read only, is first, as one more demo of the runtime's explorer. It is built, by the assistant: a tree of places, views that read the library while they are drawn, and the command `explore` for every setup. It is the first explorer over a server, and it found what the others could not: a tree that cannot be read ended the program. The runtime's explorer keeps the tree now and says what is wrong. The runtime also tells the H2 database not to delay its writes, so that a server that is killed loses nothing it has confirmed.
+|<<designed-and-waiting>>, <<explorer>>, <<items>>
+
+|2026-12-31
+|Last on this day, from the author: widgets, volumes and several outputs for the Nasdanika Public Library, later. A terminal explorer and a web site, in plain HTML with Bootstrap and in React, all read only first and fed by the same widgets and trees. HTML from Markdown, by a command that goes under whatever produces Markdown, and a command to save. Maybe AsciiDoc too, with HTML and PDF by AsciidoctorJ in a module of its own. What is generic is in the runtime, and the library reuses it. The assistant's additions: the tree is a volume, as it is for the explorer; a site is a volume of pages, live when it is served and static when it is copied; the format of a text is a type, because commands are put together before a document is loaded; and one `save` for models and texts. A trial says that AsciidoctorJ works from a named module when most of its jars are on the class path.
+|<<designed-and-waiting>>, <<widgets>>, <<explorer>>, <<items>>
+
+|2026-12-31
 |Later on this day: the Nasdanika Public Library has a command line, for a server and for desks that lend its books. Visitors, a web page of the catalog, and files in Git with two clones and a build server are next.
 |<<designed-and-waiting>>
 

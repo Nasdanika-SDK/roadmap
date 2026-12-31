@@ -89,6 +89,9 @@ The others serve systems that are built with Nasdanika.
 |[.planned]#PLANNED# Commands over what is built
 |`drawio render` and `drawio video`, SVG and diagram generation, and `http`, `https` and `webdav` to serve a volume. The handlers and the APIs exist, and the commands are small. The first commands of the next release are for the documentation of diagrams, <<documentation-shown>>, and these are added as they are needed.
 
+|[.planned]#PLANNED# Commands on texts and sites
+|HTML from Markdown, HTML and PDF from AsciiDoc, a text saved to a file, and a volume copied or served, each under whatever supplies its input. The Nasdanika Public Library is their first user. <<views-and-outputs>>.
+
 |[.planned]#PLANNED# `nsdk install` and profiles
 |An installation extended from Maven coordinates, through the mirrors an organization has configured and nothing else, with profiles that compose.
 
@@ -205,6 +208,8 @@ They can be tried in a terminal: a server, and any number of desks that lend its
 The commands of the desk are the same in every setup, and they are not listed anywhere.
 A command says that it needs a library, a setup says that it has one, and the runtime's command line puts them together by type.
 
+It can also be looked at on a screen, with the tree and the pages that a web site is to have as well: <<views-and-outputs>>.
+
 A library is an example that needs no explaining.
 It has books, members and loans, and the rule that two people cannot take home the same copy is enough to show what each setup does when two of them try.
 A book is also a document, which the document model can hold, and a library is a place where people look for something, so it has a use for search, for summaries and for assistants.
@@ -221,6 +226,160 @@ ifdef::editor-notes[]
 ====
 The author's, of 2026-12-30: the lens, the library as the example in the place of the International Banking System, a repository that people can clone, apart from the runtime, and books that are uploaded, indexed, classified and summarized.
 The assistant's own: the donated book as the slice, which the author agreed to the same day, and the title.
+====
+endif::[]
+
+[#views-and-outputs]
+=== One tree, one set of views, several outputs
+
+[.planned]#PLANNED#, first in the Nasdanika Public Library, where the first output exists: the terminal explorer, read only.
+
+The library can be tried in a terminal, with a command for each thing that is done at the desk.
+It is also to be looked at, in three ways, and what is looked at is written once:
+
+* *A terminal explorer,* the library's own green screen, although it need not be green: the catalog, the members and their loans as a tree, and a page about what is selected in it. This one is built: `library connect explore`, and the same for a file and for a repository in one process.
+* *A web site* with the same pages, as plain HTML with Bootstrap and as React.
+* *Text:* a page as Markdown or AsciiDoc, turned into HTML or PDF, and saved, copied or served.
+
+All of them only read at first.
+
+==== What the library writes
+
+A tree, and a view for each kind of thing in it.
+Everything else is the runtime's, and works for whoever has a tree and views.
+
+The tree is a `GenericVolume`, which is what the explorer takes today (<<explorer>>), so there is no need for a second interface for trees.
+The runtime has four such trees already, one in the explorer and three in its tests: the modules of a JVM, a repository of what JVMs are made of, a ledger, and the work of a project.
+The views are widgets, which name no format (<<widgets>>).
+The kinds they ask for exist for a terminal, Markdown, HTML, Bootstrap, React and React Bootstrap.
+
+[cols="1,3,3",options="header"]
+|===
+|Output |What is there |What is missing
+
+|A screen
+|The explorer, and the kinds of the terminal
+|Nothing for the library, which has a command `explore` of its own. The command in the runtime, for whatever has a tree and views
+
+|A live site
+|The kinds of HTML and Bootstrap, and a handler that serves a volume over HTTP
+|A page around a view, with the tree as its navigation
+
+|A site as files
+|The same volume of pages
+|A command that copies one volume into another
+
+|React
+|The kinds of React and React Bootstrap
+|The same page around a view
+
+|Text
+|The kinds of Markdown
+|Kinds of AsciiDoc, and commands that take a text
+|===
+
+So a site is a volume whose pages are made when somebody asks for them.
+Served, it is live. Copied, it is a static site.
+The views and the pages are the same, and the difference is one command.
+
+Three things need a design, because the trees that exist could do without them:
+
+* *A label is not a path.* An entry of a volume has a path and no label, and the explorer shows the last segment of the path. The address of a book should stay when a typing error in its title is corrected, so a page needs an address made of ids, and the reader needs to see the title.
+* *A link is a place in the tree.* A page about a book mentions its authors. On a screen the link goes to their place in the tree, on a site it is a relative address, and in a Markdown file too. This is the locator that <<widgets>> plans for AsciiDoc, and every output needs it.
+* *A place is not an object.* What is read from the library is good for as long as a command of its realm runs. So the tree holds places, such as "the book with this id", and a view reads the library while it is drawn. One page is then one read, and agrees with itself. The explorer is built like this, and it is also why it goes on when the server has been away. A site that is copied while the desk is open agrees with itself only if all its pages are made in one read.
+
+==== Text that says what it is
+
+A command that makes HTML from Markdown should go under anything that produces Markdown.
+The document nano-model keeps a text with the name of its format, and that name is not enough here.
+Commands are put together by the types that they declare, before any of them runs, and the format of a document is known when it has been loaded.
+
+So the format has to be in the type: a small family of texts in the runtime, with Markdown, AsciiDoc and HTML below a text of any format, each with the address that its relative links start from.
+A command that loads a document can only say that it supplies a text, and gets the commands that work for every text.
+
+[cols="2,2,3",options="header"]
+|===
+|Command |Goes under |What it does
+
+|`html`
+|Markdown
+|Supplies HTML. Flexmark, which reads Markdown in the runtime, writes HTML as well, so there is no new dependency.
+
+|`html`, `pdf`
+|AsciiDoc
+|Supplies HTML or a PDF, with AsciidoctorJ, in a module of its own.
+
+|`save`
+|Any text
+|Writes it to a file.
+
+|`copy`, `serve`
+|A volume
+|Writes its files somewhere else, or answers HTTP requests with them.
+|===
+
+In the library it could look like this:
+
+[source,text]
+----
+library connect catalog explore
+library connect catalog site serve
+library connect catalog site copy docs
+library connect catalog page books/origin save origin.md
+library connect catalog page books/origin html save origin.html
+----
+
+`catalog` takes a library and supplies its tree with the views, and `site` and `page` take what `catalog` supplies.
+The lines are a design.
+What exists is `library connect explore`, without a `catalog` between the two, because there is only one command so far that needs the tree.
+
+Two things follow for what the runtime has:
+
+* *One `save`.* There is a `save` for models already. A command that supplies a model and a text would get two commands with one name, which picocli refuses. So there should be one, which takes either.
+* *The converter comes before the command.* A summary of a book is Markdown inside a page, and the HTML formats of the widgets show Markdown as plain text and report that they cannot convert it. A converter that is found as a capability serves a page first and the command second, and who does not use Markdown does not get Flexmark. HTML inside Markdown is escaped, because Flexmark lets it through by default and a text may come from somebody who has left a book at the door.
+
+It does not replace the document model as the way between formats (<<document-markdown>>).
+That is for documents, with sections, tables and charts. This is for a text that goes into a page or a file as it is.
+
+==== AsciiDoc
+
+AsciiDoc is for what is published as a book: numbered chapters, cross-references, and a PDF.
+A text or a volume of AsciiDoc files can be saved, copied or served without anything else.
+HTML and PDF need Asciidoctor, and AsciidoctorJ brings a Ruby runtime with it.
+A small trial on 2026-12-31, with AsciidoctorJ 3.0.1 and its PDF converter 2.3.27, says what that costs:
+
+* 31 jars and 40 MB, about two seconds to start, and about three and a half for the first PDF, of one page.
+* A named module can use it when its API is on the module path and its other jars are on the class path, with the modules `jdk.unsupported` and `java.sql` added. With all of its jars on the module path it does not start, unless all of them are named as root modules.
+* A text can include files. In the secure mode of Asciidoctor it does not, and that is the mode for a text from outside. A book in a volume has files that include each other, and they have to be read from the volume.
+
+So it is a module that is added when it is needed, and nothing else in the runtime depends on it.
+
+==== And then it can be changed
+
+When the pages are right, a book is lent and returned from the screen and from the browser.
+An action says what it needs: a book, a member, a day.
+The command line asks for them as options, a screen and a page as a form, and the program behind them is the one that lends books today, so what is refused in one place is refused in all of them.
+
+The server tells its clients about every commit.
+A screen that is open when another desk lends the last copy can show it without being asked, which is what the bindings of the widgets are for.
+
+Before the first form on a web page there has to be an answer to who is asking.
+
+==== The items
+
+Capability:: A tree and views, written once for a model, looked at in a terminal, in a browser and as text, read only first and interactive later. Generic commands that turn a text into another format, save it, and copy or serve a volume.
+Demonstration:: The Nasdanika Public Library, in each of its setups: its explorer, its site served live and copied to files, and the page of a book as Markdown and as HTML, from the same views. A test compares what the outputs say.
+Status:: [.sketch]#SKETCH#: `nbok.library.views`, with the tree, the views and the terminal explorer in the repository of the library. A test compares the screens in all setups, and another writes a view as Markdown. [.planned]#PLANNED#: the rest of it, `runtime.site`, `runtime.text`, `runtime.text.asciidoctor`. The explorer of the runtime, the kinds and the handler that they stand on are in the runtime's development version.
+Depends on:: The runtime's `widget`, `volume`, `explorer` and `cli` modules and its HTML and React formats. Interactive screens need `runtime.widget.interaction`.
+Value and effort:: High for medium. Most of the parts exist, and each of them is shown alone today. Here they are shown together, on something that everybody knows. AsciidoctorJ is medium for small, and only for those who publish.
+How to help:: Say which page of the library you would open first, and what you would want to do there. Try the views of <<widgets>> on a model of your own.
+
+ifdef::editor-notes[]
+[IMPORTANT,caption="Editor's note"]
+====
+The author's, of 2026-12-31: widgets, volumes and several outputs for the library; a terminal explorer, read only first and then interactive, its own green screen; a web site in plain HTML with Bootstrap and in React, read only first, from the same widgets and tree providers; Markdown to HTML with the text format of the document model as what wires a renderer to anything that produces Markdown, and a command to save; maybe AsciiDoc as a text or a volume, with HTML and PDF by AsciidoctorJ in a module of its own; and generic commands in the runtime, which the library reuses.
+
+The assistant's own: a volume as the tree provider; the site as a volume that is served or copied; labels, links and places as what needs a design; the format as a type, because a name is known too late for the wiring; one `save` for models and texts; the converter before the command; the lines of the command line; and the trial of AsciidoctorJ, on Windows with JDK 25 and one page of text.
 ====
 endif::[]
 
