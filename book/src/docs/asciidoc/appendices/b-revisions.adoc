@@ -14,6 +14,14 @@ They are here so that the first cut of the book has its history, and only what i
 |===
 |Date |Decision |Chapters
 
+|2026-12-31
+|Later on this day: the Nasdanika Public Library has a command line, for a server and for desks that lend its books. Visitors, a web page of the catalog, and files in Git with two clones and a build server are next.
+|<<designed-and-waiting>>
+
+|2026-12-31
+|The setups of the Nasdanika Public Library with a repository of Eclipse CDO are built: in one process, with a server and its clients, and a client that comes at night and catches up. The program that lends books has not changed. The next ones are files in Git with two clones and a build server, and visitors.
+|<<designed-and-waiting>>
+
 |2026-12-30
 |The author: the Nasdanika Public Library takes the place of the International Banking System as the example that grows with the platform. The banking system may come later, or never. A library is familiar to more people, the runtime's books use one in their examples already, and a book is a document. The library is a repository of its own, to be cloned and changed, with a book that looks at models in terms of compute, storage and networking: _The Nasdanika Public Library: Compute, Storage and Networking for Models in Java_. It is started: the model, the program that lends books, and the first setup, a file. A repository of Eclipse CDO, in one process and behind a server, is next. The slice of the North Star is a donated book in the place of the dispute of a card transaction, proposed by the assistant and agreed to by the author. The assistant's notes: examples that need a bank's data keep it, as a made-up bank and not as a system that is promised; and findings that cross a line are to be shown on loans, since who has borrowed what is private too.
 |<<direction>>, <<target-state>>, <<taking-part>>, <<designed-and-waiting>>, <<runtime-models>>, <<model-tower>>, <<items>>

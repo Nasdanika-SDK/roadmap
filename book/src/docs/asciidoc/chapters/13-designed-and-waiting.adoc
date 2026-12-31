@@ -193,9 +193,17 @@ There are a few primitives, compute, storage and networking, and two more for AI
 There are several providers of each, and patterns that put them together.
 One model and one program stay the same, and what changes is where they are:
 
-* *A file* in YAML, JSON or XMI, with Git for history. It is built.
-* [.planned]#PLANNED# *One process*, with a repository of Eclipse CDO inside the program and its database in one file.
-* [.planned]#PLANNED# *A server with clients*, those that stay and those that come, catch up with what has changed, and go.
+* *A file* in YAML, JSON or XMI, with Git for history.
+* *One process*, with a repository of Eclipse CDO inside the program and its database in one file.
+* *A server with clients*, those that stay and those that come, catch up with what has changed, and go.
+
+All of them are built, and compared by the same tests and by measurements.
+What the comparison shows is that the unit of a conflict decides: a file is always in one piece, so two people who borrow different books are in each other's way, and in a repository they are not.
+The price of the smaller unit is that a rule about many objects is no longer safe by itself.
+
+They can be tried in a terminal: a server, and any number of desks that lend its books.
+The commands of the desk are the same in every setup, and they are not listed anywhere.
+A command says that it needs a library, a setup says that it has one, and the runtime's command line puts them together by type.
 
 A library is an example that needs no explaining.
 It has books, members and loans, and the rule that two people cannot take home the same copy is enough to show what each setup does when two of them try.
