@@ -7,7 +7,7 @@ Demonstration:: The model of a policy in the runtime's `models/core-book`, which
 Status:: Graduated in December 2026 to the runtime's `models/core`, module `org.nasdanika.sdk.runtime.models.core`, a package for each. They are in the runtime's development version, 2027.2.0-SNAPSHOT, and not yet in a release. Charts as SVG graduated the same month, to `models/svg/chart`. Most of what acts on the models is [.planned]#PLANNED#.
 Depends on:: The runtime's core model, which they are now a part of.
 Value and effort:: High, and each is small. Every model above the core gets them for nothing, and several models in the tower shrink on them. What is left is the larger part of the effort: a nano-model is structure, and an engine that applies changes or decides about access is not small.
-How to help:: Read the one closest to your work and say which word is wrong. For the document nano-model, and the enterprise nano-model that it is built on, that is worth the most before the release of February 2027. For the others, say what you need them for: need is what decides which is next.
+How to help:: Read the one closest to your work and say which word is wrong. For the document nano-model, and the enterprise nano-model that it is built on, that is worth the most before the release of January 2027. For the others, say what you need them for: need is what decides which is next.
 
 The nano-models were a sketch in this repository until December 2026, in a module of their own.
 They have graduated: the Xcore files and the tests are in the runtime's `models/core`, and what this chapter showed of them, with its listings, is now their Zephyr Book, _Core Model_, in `models/core-book`.
@@ -103,7 +103,7 @@ endif::[]
 [#nano-model-order]
 === What comes first
 
-The release of February 2027 is about the document nano-model.
+The release of January 2027 is about the document nano-model.
 It brings what documentation needs: the documentation of an element as documents, which is done (<<core-documents>>), and the readers and writers that are not there yet (<<document-model-release>>).
 It also brings an outer model, in which a document and its sections can have owners, coordinates and stages, which is done: <<outer-model>>.
 The enterprise nano-model, which a document is built on, and the chart nano-model, which is built on a document, get what that takes.
@@ -163,7 +163,7 @@ It may go from the nano-models where neither holds.
 ifdef::editor-notes[]
 [IMPORTANT,caption="Editor's note"]
 ====
-Which nano-models keep their reference class is undecided. For the document nano-model, `FrameReference`, it is to be decided before the release of February 2027, and for the others with their rework.
+Which nano-models keep their reference class is undecided. For the document nano-model, `FrameReference`, it is to be decided before the release of January 2027, and for the others with their rework.
 They have one wherever the pattern would put one, so that each can be judged where it stands.
 The field note on cross-resource containment is the evidence for doing without.
 ====
@@ -285,7 +285,7 @@ That is not carried over.
 ifdef::editor-notes[]
 [IMPORTANT,caption="Editor's note"]
 ====
-Open: whether a viewpoint should refer to channels; and the names `Representation` and `RepresentationElement`, for which "widget" has been suggested. The names are to be settled before the release of February 2027, since a section and a block of the document nano-model extend them.
+Open: whether a viewpoint should refer to channels; and the names `Representation` and `RepresentationElement`, for which "widget" has been suggested. The names are to be settled before the release of January 2027, since a section and a block of the document nano-model extend them.
 The split of representation and representation element may also be finer than anything needs.
 ====
 endif::[]
@@ -479,7 +479,7 @@ Writing them on the nano-models below them is [.planned]#PLANNED#, and it is a r
 
 Each should be smaller afterwards than it is now, which is the test that the nano-models below it are right.
 
-That comes after related, occupancy and kind are reworked, and not in the release of February 2027: <<nano-model-order>>.
+That comes after related, occupancy and kind are reworked, and not in the release of January 2027: <<nano-model-order>>.
 
 [#iam-conditions]
 ==== Conditions in IAM

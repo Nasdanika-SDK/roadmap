@@ -205,7 +205,7 @@ The models of the runtime itself, such as the command line and inference, come n
 Then the model tower, the "business" models that build on each other floor by floor, and the technology models that load what is in other systems.
 
 The runtime is released quarterly.
-The next release is planned for February 2027, tentatively.
+The next release is planned for January 2027, tentatively.
 Its highest priority is generated documentation, of models, metamodels and diagrams: <<next-transition>> says why and what it takes.
 It is to be shown first on the ledger of a made-up household, which needs no explaining, and then on architecture, in the Nasdanika Public Library.
 The first commands for it are in the same release.

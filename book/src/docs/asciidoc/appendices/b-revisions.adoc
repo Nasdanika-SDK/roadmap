@@ -15,6 +15,10 @@ They are here so that the first cut of the book has its history, and only what i
 |Date |Decision |Chapters
 
 |2026-12-31
+|The author: the next release of the runtime is planned for January 2027 and not for February, still tentatively. Only the month has changed in the chapters. Earlier entries that speak of the release of February 2027 are left as they were.
+|<<direction>>, <<target-state>>, <<core-nano-models>>
+
+|2026-12-31
 |The author: a published repository of Nasdanika's assets is one of the first applications of Eclipse CDO, and the first item about it here. It is updated with each release, so it has a history. Three steps are for the release 2027.1.0: the comparison of scans as a module of the runtime, a small Maven model with a scan of the runtime's releases, joined to the Java modules in their jars, and a page "What has changed in this release". What is written about Nasdanika, tools for assistants, commands, search and a chat come later. The assistant's proposals, some of which the author has not looked at in detail: the repository is made from sources and never edited by hand, what is published is a page and a file and not a server, and the version of a module is an attribute, since the time is in the repository. The Maven model of the tower, generated from the schema of the POM, waits behind the small one.
 |<<designed-and-waiting>>, <<model-tower>>, <<items>>, <<glossary>>
 

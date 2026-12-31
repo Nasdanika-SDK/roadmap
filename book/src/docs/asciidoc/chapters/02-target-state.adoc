@@ -301,7 +301,7 @@ Each state gives them something: Markdown overviews with the first, schemas with
 [#next-transition]
 === The first transition: documentation
 
-The next release of the runtime is planned for February 2027, tentatively, and its highest priority is generated documentation.
+The next release of the runtime is planned for January 2027, tentatively, and its highest priority is generated documentation.
 
 [#documentation-shown]
 ==== What it is shown on
