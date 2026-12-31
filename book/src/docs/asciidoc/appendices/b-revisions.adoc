@@ -15,6 +15,10 @@ They are here so that the first cut of the book has its history, and only what i
 |Date |Decision |Chapters
 
 |2026-12-31
+|The author: a published repository of Nasdanika's assets is one of the first applications of Eclipse CDO, and the first item about it here. It is updated with each release, so it has a history. Three steps are for the release 2027.1.0: the comparison of scans as a module of the runtime, a small Maven model with a scan of the runtime's releases, joined to the Java modules in their jars, and a page "What has changed in this release". What is written about Nasdanika, tools for assistants, commands, search and a chat come later. The assistant's proposals, some of which the author has not looked at in detail: the repository is made from sources and never edited by hand, what is published is a page and a file and not a server, and the version of a module is an attribute, since the time is in the repository. The Maven model of the tower, generated from the schema of the POM, waits behind the small one.
+|<<designed-and-waiting>>, <<model-tower>>, <<items>>, <<glossary>>
+
+|2026-12-31
 |The last one of the year, from the author: the terminal explorer of the Nasdanika Public Library, read only, is first, as one more demo of the runtime's explorer. It is built, by the assistant: a tree of places, views that read the library while they are drawn, and the command `explore` for every setup. It is the first explorer over a server, and it found what the others could not: a tree that cannot be read ended the program. The runtime's explorer keeps the tree now and says what is wrong. The runtime also tells the H2 database not to delay its writes, so that a server that is killed loses nothing it has confirmed.
 |<<designed-and-waiting>>, <<explorer>>, <<items>>
 

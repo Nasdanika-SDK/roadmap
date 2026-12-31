@@ -164,7 +164,7 @@ Each row is a model to migrate, and none has a date.
 |Maven +
 `maven.xcore`
 |The Maven project model, generated from its schema: modules and their dependencies, as assets with computed ownership and vulnerabilities traced through dependencies.
-|Loaded through a volume, with the threat facet contributed by the threat floor.
+|A small model, written by hand, takes its place first: a module, what it depends on, its license and the Java module in its jar, scanned into a repository that has the history (<<assets-repository>>). The threat facet is contributed by the threat floor later.
 
 |TIBCO BusinessWorks 5 +
 `bw5.xcore`

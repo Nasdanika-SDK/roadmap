@@ -55,6 +55,9 @@ The others serve systems that are built with Nasdanika.
 |[.planned]#PLANNED# System volumes
 |A system presented as a volume of models, so that it can be browsed, copied as a snapshot and compared with the next one. A running JVM first, then the resources of a cloud account, and the sources an architect pulls from: the issue tracker, the wiki, the people hierarchy and the source repositories.
 
+|[.planned]#PLANNED# Scans as a part of the runtime
+|What turns a scan into a commit of what has changed, in a repository of Eclipse CDO, for anything that has a model and a scanner. It is shown on the modules of two JDKs in the runtime's tests. <<assets-repository>>.
+
 |[.planned]#PLANNED# A Git volume
 |A repository at a ref as a volume, local or over the GitHub and GitLab APIs without a clone. The Draw.io API in the runtime resolves links to pages and elements of other documents, and lets a program map logical URIs. The volume is what such a URI can be mapped to: a name stands for a repository, a ref and a folder, in one place. When the neighbor's repository moves, the mapping changes and the diagrams do not. Next to a submodule, a subtree and a released artifact, it is one more way for architectures to build on each other.
 
@@ -171,6 +174,9 @@ The others serve systems that are built with Nasdanika.
 
 |[.sketch]#SKETCH# The Nasdanika Public Library, a repository and a book
 |One model of a library and one program that lends its books, in one setup after another: a file, a repository in the same process, a server with clients. It is there to be cloned and changed, and it is the example that grows with the platform. <<public-library>>.
+
+|[.planned]#PLANNED# A repository of Nasdanika's assets
+|Maven modules, the Java modules in them and what they depend on, with a commit for each release, and later commands, models and what is written about them. A page that says what has changed in a release is generated from it. <<assets-repository>>.
 
 |[.planned]#PLANNED# A book on how the work is done
 |How an architect does a piece of work with the SDK: stakeholders and views, concepts, processes, and processes that run. For each, how much structure is enough, what says that it is time for more, and what to hand to an assistant. When it is written is open. <<method-book>>.
@@ -380,6 +386,142 @@ ifdef::editor-notes[]
 The author's, of 2026-12-31: widgets, volumes and several outputs for the library; a terminal explorer, read only first and then interactive, its own green screen; a web site in plain HTML with Bootstrap and in React, read only first, from the same widgets and tree providers; Markdown to HTML with the text format of the document model as what wires a renderer to anything that produces Markdown, and a command to save; maybe AsciiDoc as a text or a volume, with HTML and PDF by AsciidoctorJ in a module of its own; and generic commands in the runtime, which the library reuses.
 
 The assistant's own: a volume as the tree provider; the site as a volume that is served or copied; labels, links and places as what needs a design; the format as a type, because a name is known too late for the wiring; one `save` for models and texts; the converter before the command; the lines of the command line; and the trial of AsciidoctorJ, on Windows with JDK 25 and one page of text.
+====
+endif::[]
+
+[#assets-repository]
+=== A repository of Nasdanika's assets
+
+[.planned]#PLANNED#, with the first three steps for the release 2027.1.0.
+
+The runtime has modules for Eclipse CDO, a repository for models with transactions, history and branches.
+What that is good for is shown on something that every Java developer knows.
+The runtime's `tests/jvm` scans the modules of one JDK and then of another, the second scan becomes a commit of what has changed, and `java.util.List` can say what has become of it between Java 17 and Java 25.
+The chapter "What has changed since the last scan" of the Zephyr Book _Models in a Repository_ describes it.
+
+This item does the same with what Nasdanika is made of: its Java modules, and the Maven modules that they come in, with everything these depend on.
+Later the commands, the models, and what is written about all of it, in books, stories, articles and posts.
+The repository is updated with each release and published with it, so its history is the history of Nasdanika.
+
+It is documentation, and it is an example.
+Whoever looks after many systems can see in it what a repository of theirs would be like: what there is, what needs what, where it is described, and what has changed since the last time.
+
+==== What it answers
+
+A list of modules, of commands or of books is a page, and there are such pages.
+A page does not answer the questions that go from one list to another, and those about time:
+
+* What did this release bring into an application, and through which module did it come?
+* Since when does a module need this library, and what did it need before?
+* Which module has no chapter in any book?
+* Which chapter or story names a class or a command that is gone?
+* Which command is there because of which module?
+
+So the first edition has two kinds of assets that refer to each other, Maven modules and the Java modules in their jars, and not one kind in full.
+
+==== What is in it
+
+[cols="1,2,3",options="header"]
+|===
+|Asset |What is there |What is planned
+
+|Java modules
+|The runtime's JVM model, and the scanner in its `tests/jvm`, which reads class files and loads no class
+|Nasdanika's own modules with all their types, methods and fields. Those of the JDK and of other libraries as modules only, with a name and a version. With all members the JDK alone has 350,000 objects, and it is not Nasdanika's.
+
+|Maven modules
+|`maven.xcore` in <<model-tower>>, generated from the schema of the POM, with everything that a POM can say
+|A small model, written by hand: a module, what it depends on, its license, and the Java module in its jar.
+
+|What is written, and where
+|The design in <<nbok-model>>
+|The same design and no second model: a work is a view, and a publication is a message over a channel. Summaries and references, without the content. This repository is where it meets the modules.
+
+|Commands
+|The draft of the CLI model in <<runtime-models>>
+|When that model is on the SDK. The draft has a date in each snapshot of a command line. In a repository the date is that of the commit.
+
+|Models
+|Meta, with its catalogs of packages
+|After the others. The interfaces generated from a model are Java types, so the scan of the Java modules has them already.
+|===
+
+*The version of a module is an attribute.*
+In a model without time, a module contains its versions.
+Here each release would then add new elements next to the old ones, and nothing would ever have changed.
+With one element for a group and an artifact, and the version as an attribute, the history of the element says it, as it does for `java.util.List`.
+Where two versions are in use at the same time, that is not enough to tell them apart, and that is a case for later.
+
+*Occupancy and roles have a place in the model, and the first scan does not fill it.*
+They answer another question than the history does.
+A commit says when something was recorded.
+An occupancy says when it holds: who maintains a module, until when a version is supported, which version is in which environment.
+A POM says little of that.
+
+==== Made from sources, and not a source
+
+A jar on Maven Central never changes, and what is written is listed in files in Git.
+So the repository can be made again at any time.
+It needs no backup, and nothing has to be migrated when a model changes, which these models will.
+The price is that nobody edits it by hand.
+In the demonstration with the JDKs, what people add to an element is still there after the next scan.
+Here it goes into the files that the repository is made from.
+
+It has a history from the first day.
+The build reads the releases from Maven Central one after another, beginning with 2026.11.0, and makes a commit for each.
+The time of a commit is the time of the scan, so its comment names the release.
+
+What is published is a page and a file, and nobody has to run a server:
+
+* *A page on the site of the runtime,* "What has changed in this release", generated from the repository: modules that are new or gone, and dependencies that have come, gone or changed their version, each with the module that it came through. It is the first of several.
+* *The repository itself,* a database in one file, to download and to open with the explorer.
+
+==== Scans as a part of the runtime
+
+What makes a commit of a scan is the comparison with what is stored.
+It is in `tests/jvm` today and becomes a module of the runtime, so that whoever has something else to scan needs a model of it and a scanner, and nothing more.
+It needs two things for that:
+
+* *A rule for what makes two elements the same.* Today it is the identifier, or the name where there is none, in the same place.
+* *References that lead out of a scan.* A Maven module refers to a Java module, which another scan has found. The reference has to be turned to the element in the repository, by its identifier.
+
+==== The order
+
+. *Scans as a part of the runtime,* the comparison as a module.
+. *Maven modules:* the small model, and a scan of the runtime's releases with the Java modules in their jars, a commit for each, with the explorer over it.
+. *The page* "What has changed in this release".
+. *What is written,* with references to modules.
+. *Tools for assistants,* to find an element, to read it and to ask for its history. An assistant that somebody has already can use them, and nothing has to be hosted.
+. *Commands,* with the CLI model.
+. *Search by keywords,* with Lucene and an index that is made with each release. What is found is an element and not a page. Search by similarity needs embeddings, so it waits for inference.
+. *A chat,* which is a page around the same tools.
+
+The first three are for 2027.1.0.
+Each step is of use if nothing follows it.
+The others wait for what the table and the list say, and may change places.
+
+The Nasdanika Public Library (<<public-library>>) stands on the same repository of Eclipse CDO, and shows its other half.
+There people change a model together, and here programs write down what they have found.
+
+Open: which jars of other libraries have no module descriptor, and what identifies them; how the scanner is told to go down to the members in some modules and not in others, which is one setting for a whole scan today; and where the build of the repository is, in the runtime or on its site.
+
+==== The item
+
+Capability:: A scan of anything that has a model becomes a commit of what has changed, with references to what other scans have found. Nasdanika's Maven and Java modules are in one repository with a commit for each release, and later its commands, its models and what is written about them.
+Demonstration:: The runtime's releases in the explorer, where a dependency says since when it is there and through which module it came. The page "What has changed in this release" on the site of the runtime, generated from the same repository.
+Status:: [.planned]#PLANNED#: `runtime.cdo.scan`, `model.maven` and `nbok.assets`, for 2027.1.0 as far as the first three steps go. The modules for CDO, the scanner of Java modules, the comparison and the explorer that they start from are in the runtime's development version, the scanner and the comparison in its tests.
+Depends on:: The runtime's CDO modules, its JVM model and its explorer. Later steps need `nbok.model`, `model.cli`, `model.tool` and `runtime.mcp` for tools, and `runtime.inference` for similarity and for a chat.
+Value and effort:: High for medium. The parts exist for Java modules, and the second scanner is what makes them general. The page is worth having even if nobody opens the repository.
+How to help:: Say what you would scan first where you work, and what you would ask it. Say what you look for in the notes of a release and do not find.
+
+ifdef::editor-notes[]
+[IMPORTANT,caption="Editor's note"]
+====
+The author's, of 2026-12-31: a published repository of Nasdanika's assets as one of the first applications of CDO, updated with each release so that it has a history; the kinds of assets, with what is written as summaries and references and without the content; a Maven model of our own with occupancy and roles; documentation sites served or generated from it; search, likely with Lucene, by keywords and by similarity; and Generative AI, a chat first. Also the first three steps for 2027.1.0 and this section as the first item about CDO here, both proposed by the assistant and agreed to the same day.
+
+The assistant's own: the repository as something made from sources and not edited; the releases on Maven Central as its first commits; a page and a file, and no server; the version as an attribute; the comparison of scans as a module; tools for assistants before search, and a chat last.
+
+Read for this section: the scanner and the comparison in the runtime's `tests/jvm`, and the drafts of the Maven and CLI models. The number of objects in a JDK is from the runtime's book, for JDK 17. Nothing of the item was built or tried.
 ====
 endif::[]
 
@@ -742,7 +884,7 @@ And it shows that a domain can be described with models that exist, a body of kn
 . *Copies:* dev.to has an interface for posting, which a command can use. The other copies are made by hand.
 . *Capabilities:* concepts become capabilities when the capability floor is on the SDK, and their status is computed from providers and evidence instead of being written down.
 
-Open: where the data lives, in the repository of nasdanika.com or in one of its own; whether the stakeholders and viewpoints are drawn in Draw.io and mapped to the model or written as text; and whether the stories on nasdanika.com and the stories repository become one.
+Open: where the data lives, in the repository of nasdanika.com or in one of its own, in both cases as files in Git from which the repository of <<assets-repository>> can be made; whether the stakeholders and viewpoints are drawn in Draw.io and mapped to the model or written as text; and whether the stories on nasdanika.com and the stories repository become one.
 
 ==== The item
 

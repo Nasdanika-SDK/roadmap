@@ -11,6 +11,8 @@ Binding:: A value that can be read now and followed as it changes: a supplier, a
 
 Catalog:: Definitions published together as a resource that other models refer to: kinds, changes, dimensions, examples, stakeholders.
 
+CDO:: Connected Data Objects, the model repository of Eclipse: models are kept as objects in a database, with transactions, branches and the history of every object. The runtime's CDO modules are built on it.
+
 Channel:: A way of delivering a view: e-mail, a site, a repository, MCP, print. A channel accepts formats.
 
 Change:: A change to a model as data: a selector that finds what to change, and a value, possibly computed. A plan that can be reviewed before it is applied.
